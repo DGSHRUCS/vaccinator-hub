@@ -130,6 +130,30 @@ To make a supervisor an editor too: **Manage** → **People** → change their r
 - **Claude API:** the assistant uses Claude Opus 5.5, Anthropic's current default model. Each question runs a few searches, so a typical answer costs roughly **US 5–20 cents**, depending on how much text it reads. That's an estimate, so check **Usage** in the Anthropic console after a week. To cut costs a lot, open `supabase/functions/ask/index.ts` in Supabase, change `const MODEL = "claude-opus-5-5";` to `"claude-haiku-5-5"`, and redeploy. Answers will be less thorough.
 - To change the daily question limit, edit `DAILY_LIMIT` in the same file.
 
+## Roles
+
+| Role | Can do |
+|---|---|
+| **Vaccinator** | Library, Training, Ask. Sees only their own quiz scores and assessments. |
+| **Supervisor** | Everything above, plus Manage (uploads), Training → Team progress (everyone's scores, add assessments out of 100, download to Excel) and Training → Edit modules. |
+| **Admin** | Everything a supervisor can do, plus changing roles in Manage → People. |
+
+The first account created becomes the admin.
+
+## Videos
+
+Upload videos to YouTube as **Unlisted**, then in **Manage → Add a YouTube video or web link** paste the link. It plays inside the hub. YouTube links go to **Video Testimonials** unless you choose another category. Keep written consent from anyone who appears in a testimonial.
+
+## Urdu
+
+The **English | اردو** switch at the top changes the whole interface to Urdu. Titles and descriptions you add show in Urdu when you fill in the optional Urdu fields (in Manage → Edit the directory, and in Edit modules). The Urdu interface wording is in `index.html`, in the block that starts `const UR = {`; edit any line there to improve a translation.
+
+## Upgrading an existing hub to version 2
+
+1. Supabase → **SQL Editor** → **New query** → paste all of `supabase/setup.sql` → **Run**. Your documents, accounts and progress are kept, and the old "editor" role becomes **admin**.
+2. GitHub → open `index.html` → pencil icon → select all, paste the new version → **Commit changes**.
+3. Wait 1–2 minutes, then open the site and press **Ctrl + Shift + R**.
+
 ## Updating the app later
 
 - **Documents, training modules and people** are all managed inside the app (Manage and Training tabs). No GitHub changes needed.
@@ -142,7 +166,9 @@ To make a supervisor an editor too: **Manage** → **People** → change their r
 | "This hub isn't connected yet" | `config.js` still has the placeholders (step 6). |
 | Can't sign in after creating an account | Turn off **Confirm email** (step 5), or click the link in the confirmation email. |
 | Forgot-password link opens the wrong page | Check **Site URL** and **Redirect URLs** (step 5). |
-| No **Manage** tab | You're not an editor. In Supabase → **Table Editor** → `profiles`, set your `role` to `editor`. |
+| No **Manage** tab | You're a vaccinator. In Supabase → **Table Editor** → `profiles`, set your `role` to `admin`. |
+| Quizzes say "answers couldn't be checked" | `setup.sql` hasn't been run since the update. Run it again (see "Upgrading an existing hub"). |
+| A YouTube video says it can't be played here | In YouTube Studio, open the video → **Details** → **Show more** → turn on **Allow embedding**. |
 | Ask says "couldn't be reached" | The function isn't deployed or isn't named `ask` (step 8). |
 | Ask says the API key was rejected | Check the `ANTHROPIC_API_KEY` secret (step 8) and that your Anthropic account has credit. |
 | A PDF shows "No readable text" | It's a scanned image. Run it through OCR (for example, Adobe Acrobat → *Scan & OCR*) and upload it again using **Replace file**. |

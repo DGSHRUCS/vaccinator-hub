@@ -1,12 +1,13 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Vaccinator Resource Hub</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=Public+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=Public+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap">
 <style>
 :root {
   --bg: #f3f6f5; --surface: #ffffff; --surface-2: #e8eeec; --ink: #12302d; --ink-soft: #4b6461;
@@ -16,6 +17,7 @@
   --font-display: "Familjen Grotesk", "Segoe UI", system-ui, sans-serif;
   --font-body: "Public Sans", "Segoe UI", system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+  --font-urdu: "Noto Nastaliq Urdu";
   --radius: 10px;
   color-scheme: light;
 }
@@ -38,17 +40,32 @@ button, input, select, textarea { font: inherit; color: inherit; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 img { max-width: 100%; }
 
+/* Urdu: Nastaliq font, taller lines, right-to-left */
+html[lang="ur"] body, html[lang="ur"] h1, html[lang="ur"] h2, html[lang="ur"] h3, html[lang="ur"] button,
+html[lang="ur"] input, html[lang="ur"] select, html[lang="ur"] textarea { font-family: var(--font-urdu), var(--font-body); letter-spacing: 0; }
+html[lang="ur"] body { line-height: 2.05; }
+html[lang="ur"] h1, html[lang="ur"] h2, html[lang="ur"] h3 { line-height: 1.9; }
+html[lang="ur"] .small, html[lang="ur"] .eyebrow, html[lang="ur"] .kind, html[lang="ur"] .meta, html[lang="ur"] .trsum,
+html[lang="ur"] .brand p, html[lang="ur"] .rail .count { font-family: var(--font-urdu), var(--font-mono); letter-spacing: 0; text-transform: none; }
+html[lang="ur"] .rail h2, html[lang="ur"] .team th { text-transform: none; letter-spacing: 0; }
+[lang="ur"] input, [lang="ur"] textarea, input[lang="ur"], textarea[lang="ur"] { font-family: var(--font-urdu), var(--font-body); }
+
 .top { position: sticky; top: 0; z-index: 5; background: var(--band); color: var(--band-ink); padding-top: env(safe-area-inset-top, 0px); }
-.top .wrap { display: flex; align-items: center; gap: 12px 24px; flex-wrap: wrap; padding-block: 14px; }
-.brand { display: flex; align-items: center; gap: 12px; margin-right: auto; min-width: 0; }
+.top .wrap { display: flex; align-items: center; gap: 12px 20px; flex-wrap: wrap; padding-block: 12px; }
+.brand { display: flex; align-items: center; gap: 12px; margin-inline-end: auto; min-width: 0; }
 .brand h1 { font-size: 20px; font-weight: 700; color: var(--band-ink); }
 .brand p { margin: 0; font-size: 12px; color: var(--band-soft); font-family: var(--font-mono); }
 .tabs { display: flex; gap: 4px; background: rgba(255,255,255,0.07); padding: 4px; border-radius: 999px; }
-.tabs button { border: 0; background: transparent; color: var(--band-soft); padding: 7px 16px; border-radius: 999px; cursor: pointer; font-weight: 600; font-size: 14px; }
+.tabs button { border: 0; background: transparent; color: var(--band-soft); padding: 7px 15px; border-radius: 999px; cursor: pointer; font-weight: 600; font-size: 14px; }
 .tabs button:hover { color: var(--band-ink); }
 .tabs button[aria-selected="true"] { background: var(--band-ink); color: var(--band); }
 .who { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--band-soft); }
 .who button { background: transparent; border: 1px solid var(--band-soft); color: var(--band-ink); border-radius: 999px; padding: 4px 12px; cursor: pointer; font-size: 13px; }
+.rolepill { font-size: 11px; font-weight: 600; padding: 2px 9px; border-radius: 999px; background: rgba(255,255,255,0.12); color: var(--band-ink); }
+.lang { display: flex; border: 1px solid var(--band-soft); border-radius: 999px; overflow: hidden; }
+.lang button { border: 0; background: transparent; color: var(--band-soft); padding: 3px 11px; cursor: pointer; font-size: 13px; }
+.lang button[lang="ur"] { font-family: var(--font-urdu), var(--font-body); font-size: 13px; line-height: 1.6; padding-block: 0; }
+.lang button[aria-pressed="true"] { background: var(--band-ink); color: var(--band); font-weight: 600; }
 
 main { padding-block: 28px 64px; }
 .notice { border: 1px solid var(--line); background: var(--surface); border-radius: var(--radius); padding: 14px 18px; color: var(--ink-soft); }
@@ -66,10 +83,11 @@ main { padding-block: 28px 64px; }
 .lib { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 32px; align-items: start; }
 .rail { position: sticky; top: 92px; display: flex; flex-direction: column; gap: 2px; }
 .rail h2 { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-soft); font-family: var(--font-body); font-weight: 600; margin-bottom: 8px; }
-.rail button { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; text-align: left; border: 0; background: transparent; padding: 7px 10px; border-radius: 8px; cursor: pointer; color: var(--ink); }
+.rail button { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; text-align: start; border: 0; background: transparent; padding: 7px 10px; border-radius: 8px; cursor: pointer; color: var(--ink); }
 .rail button:hover { background: var(--surface-2); }
 .rail button[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
 .rail .count { font-family: var(--font-mono); font-size: 12px; color: var(--ink-soft); }
+.rail hr { border: 0; border-top: 1px solid var(--line); margin: 6px 10px; }
 .searchbar { display: flex; gap: 10px; margin-bottom: 18px; }
 .searchbar input { flex: 1; min-width: 0; padding: 11px 14px; border: 1px solid var(--line); background: var(--surface); border-radius: var(--radius); }
 .listhead { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 10px; }
@@ -78,8 +96,9 @@ main { padding-block: 28px 64px; }
 .items { display: flex; flex-direction: column; border-top: 1px solid var(--line); }
 .item { display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; gap: 14px; align-items: start; padding: 16px 4px; border-bottom: 1px solid var(--line); }
 .badge { font-family: var(--font-mono); font-size: 11px; font-weight: 500; text-align: center; padding: 6px 0; border-radius: 6px; background: var(--surface-2); color: var(--ink-soft); border: 1px solid var(--line); }
-.badge.pdf { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+.badge.pdf, .badge.img { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
 .badge.link { background: var(--warn-soft); color: var(--warn); border-color: transparent; }
+.badge.video { background: var(--danger-soft); color: var(--danger); border-color: transparent; }
 .item h3 { font-size: 17px; font-weight: 600; line-height: 1.3; overflow-wrap: anywhere; }
 .item p { margin: 4px 0 0; color: var(--ink-soft); font-size: 14px; max-width: 65ch; overflow-wrap: anywhere; }
 .meta { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 8px; font-family: var(--font-mono); font-size: 12px; color: var(--ink-soft); }
@@ -94,29 +113,43 @@ main { padding-block: 28px 64px; }
 .empty { padding: 40px 20px; text-align: center; color: var(--ink-soft); border: 1px dashed var(--line); border-radius: var(--radius); background: var(--surface); }
 .empty h3 { color: var(--ink); font-size: 18px; margin-bottom: 6px; }
 
+/* Videos and pictures */
+.media { margin-top: 12px; max-width: 560px; }
+.media iframe, .media video { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 8px; background: #000; }
+.yt { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; padding: 0; border: 0; border-radius: 8px; overflow: hidden; background: #000; cursor: pointer; }
+.yt img { display: block; width: 100%; height: 100%; object-fit: cover; opacity: 0.85; transition: opacity 0.2s; }
+.yt:hover img { opacity: 1; }
+.yt .play { position: absolute; inset: 0; margin: auto; width: 64px; height: 64px; }
+.thumb { display: inline-block; padding: 0; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); cursor: zoom-in; max-width: 100%; }
+.thumb img { display: block; max-height: 240px; width: auto; max-width: 100%; border-radius: 7px; }
+dialog.lightbox { border: 0; padding: 12px; border-radius: 12px; background: var(--surface); color: var(--ink); max-width: min(96vw, 1100px); max-height: 94vh; }
+dialog.lightbox::backdrop { background: rgba(0, 0, 0, 0.8); }
+.lightbox img { display: block; max-width: 100%; max-height: calc(94vh - 90px); margin: 0 auto; border-radius: 8px; }
+.lbbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 10px; }
+
 /* Ask */
 .chat { max-width: 820px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; }
 .chathead { display: flex; justify-content: space-between; align-items: end; gap: 12px; flex-wrap: wrap; }
 .chathead h2 { font-size: 26px; }
 .chathead p { margin: 4px 0 0; color: var(--ink-soft); max-width: 60ch; }
 .log { display: flex; flex-direction: column; gap: 16px; }
-.msg.user { align-self: flex-end; background: var(--accent); color: var(--accent-ink); padding: 10px 15px; border-radius: 16px 16px 4px 16px; max-width: 85%; white-space: pre-wrap; overflow-wrap: anywhere; }
-.msg.bot { background: var(--surface); border: 1px solid var(--line); padding: 14px 18px; border-radius: 4px 16px 16px 16px; overflow-wrap: anywhere; }
+.msg.user { align-self: flex-end; background: var(--accent); color: var(--accent-ink); padding: 10px 15px; border-radius: 16px; border-end-end-radius: 4px; max-width: 85%; white-space: pre-wrap; overflow-wrap: anywhere; }
+.msg.bot { background: var(--surface); border: 1px solid var(--line); padding: 14px 18px; border-radius: 16px; border-start-start-radius: 4px; overflow-wrap: anywhere; }
 .msg.bot p { margin: 0 0 10px; }
 .msg.bot p:last-child, .msg.bot ul:last-child, .msg.bot ol:last-child { margin-bottom: 0; }
-.msg.bot ul, .msg.bot ol { margin: 0 0 10px; padding-left: 22px; }
+.msg.bot ul, .msg.bot ol { margin: 0 0 10px; padding-inline-start: 22px; }
 .msg.bot h4 { font-family: var(--font-display); font-size: 16px; margin: 12px 0 6px; }
 .cite { display: inline-flex; font-family: var(--font-mono); font-size: 11.5px; background: var(--accent-soft); color: var(--accent); padding: 1px 7px; border-radius: 999px; text-decoration: none; white-space: nowrap; max-width: 260px; overflow: hidden; text-overflow: ellipsis; vertical-align: 1px; }
 .status { font-size: 13px; color: var(--ink-soft); font-style: italic; }
-.status::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); margin-right: 8px; animation: pulse 1.2s ease-in-out infinite; }
+.status::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); margin-inline-end: 8px; animation: pulse 1.2s ease-in-out infinite; }
 @keyframes pulse { 50% { opacity: 0.25; } }
-@media (prefers-reduced-motion: reduce) { .status::before { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .status::before { animation: none; } .yt img { transition: none; } }
 .err { color: var(--danger); font-size: 14px; }
 .suggest { display: flex; flex-wrap: wrap; gap: 8px; }
-.suggest button { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 7px 14px; cursor: pointer; font-size: 14px; text-align: left; }
+.suggest button { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 7px 14px; cursor: pointer; font-size: 14px; text-align: start; }
 .suggest button:hover { border-color: var(--accent); color: var(--accent); }
 .composer { position: sticky; bottom: 0; padding-block: 12px calc(12px + env(safe-area-inset-bottom, 0px)); background: linear-gradient(transparent, var(--bg) 30%); }
-.composer form { display: flex; gap: 10px; align-items: end; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 8px 8px 8px 14px; }
+.composer form { display: flex; gap: 10px; align-items: end; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 8px; padding-inline-start: 14px; }
 .composer textarea { flex: 1; min-width: 0; border: 0; background: transparent; resize: none; padding: 6px 0; max-height: 160px; outline: none; }
 .composer form:focus-within { border-color: var(--accent); }
 .scope { font-size: 13px; color: var(--ink-soft); display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 8px; }
@@ -126,7 +159,7 @@ main { padding-block: 28px 64px; }
 .manage { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; }
 .panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
 .panel h2 { font-size: 19px; }
-.panel .hint { margin: -8px 0 0; color: var(--ink-soft); font-size: 13px; }
+.panel .hint, .hint { margin: -8px 0 0; color: var(--ink-soft); font-size: 13px; }
 .full-row { grid-column: 1 / -1; }
 label.field { display: flex; flex-direction: column; gap: 5px; font-size: 13px; font-weight: 600; color: var(--ink-soft); }
 label.field input, label.field select, label.field textarea { font-weight: 400; color: var(--ink); padding: 9px 11px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); }
@@ -137,13 +170,17 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
 .queue div { display: flex; justify-content: space-between; gap: 10px; padding: 6px 10px; background: var(--bg); border-radius: 6px; }
 .queue span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
 .queue .ok { color: var(--ok); } .queue .bad { color: var(--danger); }
-.erow { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1.2fr) auto; gap: 10px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.erow { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1.2fr) auto; gap: 8px 10px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); }
 .erow input, .erow select { width: 100%; padding: 7px 9px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); min-width: 0; }
 .erow .desc { grid-column: 1 / 3; }
-.erow .actions { grid-row: 1 / 3; grid-column: 3; flex-direction: column; align-items: stretch; }
+.erow .actions { grid-row: 1 / span 4; grid-column: 3; flex-direction: column; align-items: stretch; }
 .erow .sub { grid-column: 1 / 3; font-family: var(--font-mono); font-size: 11.5px; color: var(--ink-soft); }
 
 /* Training */
+.subnav { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-bottom: 24px; border-bottom: 1px solid var(--line); }
+.subnav button { border: 0; background: none; padding: 8px 2px; margin-bottom: -1px; border-bottom: 2px solid transparent; cursor: pointer; font-weight: 600; color: var(--ink-soft); }
+.subnav button:hover { color: var(--ink); }
+.subnav button[aria-selected="true"] { color: var(--accent); border-bottom-color: var(--accent); }
 .tr-head { display: flex; justify-content: space-between; align-items: end; gap: 12px 20px; flex-wrap: wrap; margin-bottom: 20px; }
 .tr-head h2 { font-size: 26px; }
 .tr-head p { margin: 4px 0 0; color: var(--ink-soft); max-width: 62ch; }
@@ -154,6 +191,7 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
 .mod.open { cursor: pointer; }
 .mod.open:hover { border-color: var(--accent); }
 .mod.locked { opacity: 0.6; }
+.mod.soon { border-style: dashed; }
 .mod h3 { font-size: 18px; line-height: 1.3; overflow-wrap: anywhere; }
 .mod p { margin: 0; color: var(--ink-soft); font-size: 14px; overflow-wrap: anywhere; }
 .mod .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
@@ -161,13 +199,14 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
 .pill { font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px; white-space: nowrap; background: var(--surface-2); color: var(--ink-soft); }
 .pill.done { background: var(--accent); color: var(--accent-ink); }
 .pill.prog { background: var(--accent-soft); color: var(--accent); }
+.pill.fail { background: var(--danger-soft); color: var(--danger); }
 .bar { height: 6px; background: var(--surface-2); border-radius: 999px; overflow: hidden; }
 .bar i { display: block; height: 100%; background: var(--accent); border-radius: 999px; transition: width 0.4s ease; }
 @media (prefers-reduced-motion: reduce) { .bar i { transition: none; } }
 .small { font-family: var(--font-mono); font-size: 12px; color: var(--ink-soft); }
 .track { list-style: none; margin: 24px 0 0; padding: 0; display: flex; flex-direction: column; max-width: 780px; }
 .step { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 16px; position: relative; padding-bottom: 22px; }
-.step::before { content: ""; position: absolute; left: 16px; top: 36px; bottom: 2px; width: 2px; background: var(--line); }
+.step::before { content: ""; position: absolute; inset-inline-start: 16px; top: 36px; bottom: 2px; width: 2px; background: var(--line); }
 .step:last-child::before { display: none; }
 .step.done::before { background: var(--accent); }
 .dot { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-family: var(--font-mono); font-size: 13px; border: 2px solid var(--line); background: var(--surface); color: var(--ink-soft); }
@@ -180,6 +219,10 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
 .sbody { margin-top: 10px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; display: flex; flex-direction: column; gap: 12px; }
 .sbody .instr { white-space: pre-wrap; margin: 0; max-width: 65ch; overflow-wrap: anywhere; }
 .sbody .actions { justify-content: flex-start; }
+.qblock { display: flex; flex-direction: column; gap: 8px; padding-bottom: 14px; margin-bottom: 14px; border-bottom: 1px dashed var(--line); }
+.qblock .qtext { margin: 0; font-weight: 600; }
+.qblock.wrong .qtext { color: var(--danger); }
+.qblock.wrong .opts label:has(input:checked) { border-color: var(--danger); background: var(--danger-soft); }
 .opts { display: flex; flex-direction: column; gap: 8px; }
 .opts label { display: flex; gap: 10px; align-items: flex-start; padding: 9px 12px; border: 1px solid var(--line); border-radius: 8px; cursor: pointer; background: var(--bg); }
 .opts label:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
@@ -188,37 +231,63 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
 .feedback { font-size: 14px; color: var(--warn); margin: 0; }
 .complete-card { margin-top: 18px; max-width: 780px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; background: var(--accent-soft); border-radius: var(--radius); padding: 16px 18px; }
 .complete-card strong { display: block; font-family: var(--font-display); font-size: 18px; color: var(--accent); }
+.complete-card .btn { margin-inline-start: auto; }
 .sedits { display: flex; flex-direction: column; gap: 12px; }
 .sedit { border: 1px solid var(--line); border-radius: 8px; padding: 14px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; background: var(--bg); }
 .sedit .full { grid-column: 1 / -1; }
 .sedit .shd { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
 .sedit label.field input, .sedit label.field select, .sedit label.field textarea { background: var(--surface); }
+.qedit { grid-column: 1 / -1; border: 1px dashed var(--line); border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 10px; background: var(--surface); }
+.qedit .shd { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.grid2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
 .iconbtn { border: 1px solid var(--line); background: var(--surface); border-radius: 6px; padding: 3px 9px; cursor: pointer; font-size: 13px; }
 .iconbtn:hover { border-color: var(--accent); }
+.iconbtn:disabled { opacity: 0.4; cursor: default; }
+.mrow { display: grid; grid-template-columns: 96px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.mrow:last-child { border-bottom: 0; }
+.mrow strong { display: block; overflow-wrap: anywhere; }
 .tablewrap { overflow-x: auto; }
 .team { border-collapse: collapse; width: 100%; font-size: 14px; }
-.team th, .team td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.team th, .team td { text-align: start; padding: 9px 12px; border-bottom: 1px solid var(--line); white-space: nowrap; vertical-align: top; }
 .team th { font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-soft); font-weight: 600; }
 .team td.num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.team td.wrap { white-space: normal; min-width: 200px; max-width: 360px; overflow-wrap: anywhere; }
 .team .yes { color: var(--accent); font-weight: 600; }
 .team select { padding: 4px 6px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); }
+.team tr.click { cursor: pointer; }
+.team tr.click:hover td, .team tr.click:focus-visible td { background: var(--surface-2); }
+.team .link { color: var(--accent); font-weight: 600; }
+.score { font-family: var(--font-mono); font-weight: 600; font-variant-numeric: tabular-nums; }
+.score.pass { color: var(--ok); } .score.fail { color: var(--danger); }
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 170px), 1fr)); gap: 12px; margin-bottom: 24px; }
+.tile { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; }
+.tile b { display: block; font-family: var(--font-display); font-size: 26px; font-variant-numeric: tabular-nums; line-height: 1.2; }
+.tile span { font-size: 13px; color: var(--ink-soft); }
+.stack { display: flex; flex-direction: column; gap: 20px; }
+.asform { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+.asform .full { grid-column: 1 / -1; }
+.asform .actions { justify-content: flex-start; }
 
 @media (max-width: 820px) {
-  .sedit { grid-template-columns: minmax(0, 1fr); }
+  .sedit, .grid2 { grid-template-columns: minmax(0, 1fr); }
   .lib { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .rail { position: static; flex-direction: row; overflow-x: auto; padding-bottom: 4px; }
-  .rail h2 { display: none; }
+  .rail h2, .rail hr { display: none; }
   .rail button { flex: none; border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; }
   .manage { grid-template-columns: minmax(0, 1fr); }
   .erow { grid-template-columns: minmax(0, 1fr); }
   .erow .desc, .erow .sub { grid-column: auto; }
   .erow .actions { grid-row: auto; grid-column: auto; flex-direction: row; justify-content: flex-start; }
+  .asform { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .asform .wide { grid-column: 1 / -1; }
 }
 @media (max-width: 560px) {
   .item { grid-template-columns: 44px minmax(0, 1fr); }
   .item .actions { grid-column: 2; justify-content: flex-start; }
-  .tabs { width: 100%; }
-  .tabs button { flex: 1; padding: 7px 6px; }
+  .tabs { width: 100%; overflow-x: auto; }
+  .tabs button { flex: 1; padding: 7px 8px; }
+  .mrow { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .mrow .actions { justify-content: flex-start; }
 }
 </style>
 </head>
@@ -234,16 +303,21 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
         <rect x="11" y="19" width="12" height="10" rx="1.5" fill="var(--accent)"/>
       </svg>
       <div>
-        <h1>Vaccinator Resource Hub</h1>
-        <p>Documents · Training · Job aids</p>
+        <h1 data-t>Vaccinator Resource Hub</h1>
+        <p data-t>Documents · Training · Job aids</p>
       </div>
     </div>
-    <div class="who" id="who" hidden><span id="who-name"></span><button type="button" id="sign-out">Sign out</button></div>
+    <div class="lang" role="group" aria-label="Language / زبان">
+      <button type="button" data-lang="en" lang="en" aria-pressed="true">English</button>
+      <button type="button" data-lang="ur" lang="ur" aria-pressed="false">اردو</button>
+    </div>
+    <div class="who" id="who" hidden><span id="who-name"></span><span class="rolepill" id="who-role"></span><button type="button" id="sign-out" data-t>Sign out</button></div>
     <nav class="tabs" id="tabs" role="tablist" aria-label="Sections" hidden>
-      <button role="tab" id="tab-library" data-view="library" aria-selected="true">Library</button>
-      <button role="tab" id="tab-training" data-view="training" aria-selected="false">Training</button>
-      <button role="tab" id="tab-ask" data-view="ask" aria-selected="false">Ask</button>
-      <button role="tab" id="tab-manage" data-view="manage" aria-selected="false" hidden>Manage</button>
+      <button role="tab" id="tab-library" data-view="library" aria-selected="true" data-t>Library</button>
+      <button role="tab" id="tab-performance" data-view="performance" aria-selected="false" data-t>Performance</button>
+      <button role="tab" id="tab-training" data-view="training" aria-selected="false" data-t>Training</button>
+      <button role="tab" id="tab-ask" data-view="ask" aria-selected="false" data-t>Ask</button>
+      <button role="tab" id="tab-manage" data-view="manage" aria-selected="false" hidden data-t>Manage</button>
     </nav>
   </div>
 </header>
@@ -256,9 +330,9 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
     <div class="auth">
       <form class="panel" id="auth-form">
         <h2 id="auth-title">Sign in</h2>
-        <label class="field" for="au-name" id="au-name-wrap" hidden>Full name<input id="au-name" autocomplete="name"></label>
-        <label class="field" for="au-email" id="au-email-wrap">Email<input id="au-email" type="email" autocomplete="email" required></label>
-        <label class="field" for="au-pass" id="au-pass-wrap">Password<input id="au-pass" type="password" autocomplete="current-password" minlength="6"></label>
+        <label class="field" for="au-name" id="au-name-wrap" hidden><span data-t>Full name</span><input id="au-name" autocomplete="name"></label>
+        <label class="field" for="au-email" id="au-email-wrap"><span data-t>Email</span><input id="au-email" type="email" autocomplete="email" required dir="ltr"></label>
+        <label class="field" for="au-pass" id="au-pass-wrap"><span data-t>Password</span><input id="au-pass" type="password" autocomplete="current-password" minlength="6" dir="ltr"></label>
         <p class="err" id="au-err" hidden></p>
         <p class="msg-ok" id="au-ok" hidden></p>
         <button class="btn primary" type="submit" id="au-submit">Sign in</button>
@@ -271,11 +345,19 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
     <div class="lib">
       <aside class="rail" id="rail" aria-label="Categories"></aside>
       <div>
-        <div class="searchbar"><input id="q" type="search" placeholder="Search titles and descriptions" aria-label="Search the library"></div>
+        <div class="searchbar"><input id="q" type="search" data-tp="Search titles and descriptions" placeholder="Search titles and descriptions" aria-label="Search the library"></div>
         <div class="listhead"><h2 id="list-title">All resources</h2><span id="list-count"></span></div>
         <div class="items" id="items"></div>
         <div class="empty" id="lib-empty" hidden></div>
       </div>
+    </div>
+  </section>
+
+  <section id="view-performance" role="tabpanel" hidden>
+    <div class="tr-head"><div><h2 data-t>Performance</h2><p data-t>Coverage numbers and other performance metrics will appear here.</p></div></div>
+    <div class="mods">
+      <div class="mod soon"><span class="eyebrow" data-t>Coming soon</span><h3 data-t>Coverage</h3><p data-t>Children vaccinated, coverage against targets and dropout rates.</p></div>
+      <div class="mod soon"><span class="eyebrow" data-t>Coming soon</span><h3 data-t>Other metrics</h3><p data-t>Sessions held, defaulters traced and more.</p></div>
     </div>
   </section>
 
@@ -287,18 +369,18 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
     <div class="chat">
       <div class="chathead">
         <div>
-          <h2>Ask the library</h2>
-          <p>Answers come from the PDFs and text files in this hub, with page references you can open. Always confirm doses and schedules against the source page.</p>
+          <h2 data-t>Ask the library</h2>
+          <p data-t>Answers come from the PDFs and text files in this hub, with page references you can open. Always confirm doses and schedules against the source page.</p>
         </div>
-        <button class="btn" id="new-chat" type="button">New chat</button>
+        <button class="btn" id="new-chat" type="button" data-t>New chat</button>
       </div>
       <div class="log" id="log" aria-live="polite"></div>
       <div class="suggest" id="suggest"></div>
       <div class="composer">
-        <div class="scope"><label for="scope-sel">Search in</label><select id="scope-sel"><option value="">All documents</option></select></div>
+        <div class="scope"><label for="scope-sel" data-t>Search in</label><select id="scope-sel"><option value="">All documents</option></select></div>
         <form id="ask-form">
-          <textarea id="ask-input" rows="1" placeholder="Ask about schedules, cold chain, AEFI, technique…" aria-label="Your question"></textarea>
-          <button class="btn primary" id="ask-btn" type="submit">Send</button>
+          <textarea id="ask-input" rows="1" data-tp="Ask about schedules, cold chain, AEFI, technique…" placeholder="Ask about schedules, cold chain, AEFI, technique…" aria-label="Your question"></textarea>
+          <button class="btn primary" id="ask-btn" type="submit" data-t>Send</button>
         </form>
       </div>
     </div>
@@ -307,36 +389,37 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
   <section id="view-manage" role="tabpanel" hidden>
     <div class="manage">
       <div class="panel">
-        <h2>Upload documents</h2>
-        <p class="hint">Any file up to 50 MB. The assistant can read PDFs and text files. Save Word and PowerPoint files as PDF if you want the assistant to search them.</p>
+        <h2 data-t>Upload documents</h2>
+        <p class="hint" data-t>Any file up to 50 MB. The assistant can read PDFs and text files. Pictures go to Infographics unless you choose another category. For videos, add a YouTube link instead.</p>
         <div class="drop" id="drop" tabindex="0" role="button" aria-label="Choose files to upload">
-          <strong>Drop files here</strong>or click to choose
+          <strong data-t>Drop files here</strong><span data-t>or click to choose</span>
           <input type="file" id="file-input" multiple hidden>
         </div>
         <div class="queue" id="queue"></div>
-        <label class="field" for="up-cat">Category<input id="up-cat" list="cat-list" placeholder="Choose or type a category"></label>
-        <label class="field" for="up-desc">Description (optional)<textarea id="up-desc" rows="2" placeholder="What this covers and who it's for"></textarea></label>
-        <button class="btn primary" id="up-btn" type="button" disabled>Upload</button>
+        <label class="field" for="up-cat"><span data-t>Category</span><input id="up-cat" list="cat-list" data-tp="Choose or type a category" placeholder="Choose or type a category"></label>
+        <label class="field" for="up-desc"><span data-t>Description (optional)</span><textarea id="up-desc" rows="2" data-tp="What this covers and who it's for" placeholder="What this covers and who it's for"></textarea></label>
+        <button class="btn primary" id="up-btn" type="button" disabled data-t>Upload</button>
       </div>
       <div class="panel">
-        <h2>Add a web link</h2>
-        <p class="hint">For resources hosted elsewhere, like a ministry or WHO page or an online course.</p>
+        <h2 data-t>Add a YouTube video or web link</h2>
+        <p class="hint" data-t>Paste a YouTube link (Unlisted videos work) and it plays inside the hub. Other links open the website.</p>
         <form id="link-form" style="display:flex;flex-direction:column;gap:14px">
-          <label class="field" for="ln-title">Title<input id="ln-title" required placeholder="e.g. WHO Immunization in Practice"></label>
-          <label class="field" for="ln-url">Address<input id="ln-url" type="url" required placeholder="https://"></label>
-          <label class="field" for="ln-cat">Category<input id="ln-cat" list="cat-list" placeholder="Choose or type a category"></label>
-          <label class="field" for="ln-desc">Description (optional)<textarea id="ln-desc" rows="2"></textarea></label>
-          <button class="btn primary" type="submit">Add link</button>
+          <label class="field" for="ln-url"><span data-t>Address</span><input id="ln-url" type="url" required placeholder="https://youtu.be/…" dir="ltr"></label>
+          <label class="field" for="ln-title"><span data-t>Title</span><input id="ln-title" required data-tp="e.g. A mother explains why she vaccinates on time" placeholder="e.g. A mother explains why she vaccinates on time"></label>
+          <label class="field" for="ln-title-ur"><span data-t>Title in Urdu (optional)</span><input id="ln-title-ur" lang="ur" dir="rtl"></label>
+          <label class="field" for="ln-cat"><span data-t>Category</span><input id="ln-cat" list="cat-list" data-tp="Choose or type a category" placeholder="Choose or type a category"></label>
+          <label class="field" for="ln-desc"><span data-t>Description (optional)</span><textarea id="ln-desc" rows="2"></textarea></label>
+          <button class="btn primary" type="submit" data-t>Add link</button>
         </form>
       </div>
       <div class="panel full-row">
-        <h2>Edit the directory</h2>
-        <p class="hint">Rename, recategorize, replace a file with a newer version, or remove it.</p>
+        <h2 data-t>Edit the directory</h2>
+        <p class="hint" data-t>Rename, recategorize, add Urdu titles, replace a file with a newer version, or remove it.</p>
         <div id="edit-rows"></div>
       </div>
-      <div class="panel full-row">
-        <h2>People</h2>
-        <p class="hint">Everyone who has created an account. Editors can upload, edit the directory and build training modules.</p>
+      <div class="panel full-row" id="people-panel" hidden>
+        <h2 data-t>People</h2>
+        <p class="hint" data-t>Everyone who has created an account. Supervisors can upload materials, build modules and assess vaccinators. Admins can also change roles.</p>
         <div class="tablewrap" id="people"></div>
       </div>
     </div>
@@ -344,30 +427,200 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
   </section>
 </main>
 
+<dialog id="lightbox" class="lightbox">
+  <img alt="">
+  <div class="lbbar"><strong data-lb-title></strong><span class="actions"><a class="btn" data-lb-open target="_blank" rel="noopener" data-t>Open original</a><button class="btn" type="button" data-lb-close data-t>Close</button></span></div>
+</dialog>
+
 <script src="config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
 (() => {
-  const CATEGORIES = [
-    "Immunization schedules", "Vaccine information sheets", "Cold chain & storage",
-    "Administration technique", "Adverse events (AEFI)", "Training materials",
-    "Job aids & checklists", "Forms & reporting", "Policies & guidelines"
-  ];
-  const SUGGESTIONS = [
-    "What should I do if the vaccine carrier temperature goes above 8 °C?",
-    "Summarize the steps for reporting and managing an AEFI",
-    "Which documents cover the routine immunization schedule?",
-    "What are the contraindications listed for measles-rubella vaccine?"
-  ];
-  const EXT_TYPES = {
-    pdf: "application/pdf", png: "image/png", jpg: "image/jpeg", jpeg: "image/jpeg", gif: "image/gif", webp: "image/webp",
-    mp4: "video/mp4", webm: "video/webm", txt: "text/plain", md: "text/markdown", csv: "text/csv", json: "application/json",
-    doc: "application/msword", docx: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-    ppt: "application/vnd.ms-powerpoint", pptx: "application/vnd.openxmlformats-officedocument.presentationml.presentation",
-    xls: "application/vnd.ms-excel", xlsx: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+  /* ---------- Urdu translations (edit any line to improve the wording) ---------- */
+  const UR = {
+    // header and tabs
+    "Vaccinator Resource Hub": "ویکسینیٹر ریسورس ہب",
+    "Documents · Training · Job aids": "دستاویزات · تربیت · جاب ایڈز",
+    "Sign out": "سائن آؤٹ",
+    "Library": "لائبریری", "Performance": "کارکردگی", "Training": "تربیت", "Ask": "سوال پوچھیں", "Manage": "انتظام",
+    "Vaccinator": "ویکسینیٹر", "Supervisor": "سپروائزر", "Admin": "ایڈمن",
+    // sign in
+    "Sign in": "سائن ان کریں",
+    "Create your account": "اپنا اکاؤنٹ بنائیں",
+    "Reset your password": "اپنا پاس ورڈ دوبارہ ترتیب دیں",
+    "Choose a new password": "نیا پاس ورڈ منتخب کریں",
+    "Create account": "اکاؤنٹ بنائیں",
+    "Send reset link": "ری سیٹ لنک بھیجیں",
+    "Save new password": "نیا پاس ورڈ محفوظ کریں",
+    "Full name": "پورا نام", "Email": "ای میل", "Password": "پاس ورڈ",
+    "New here?": "نئے ہیں؟", "Create an account": "اکاؤنٹ بنائیں", "Forgot password?": "پاس ورڈ بھول گئے؟",
+    "Already have an account?": "پہلے سے اکاؤنٹ ہے؟",
+    "Check your email and click the confirmation link, then sign in.": "اپنی ای میل دیکھیں اور تصدیقی لنک پر کلک کریں، پھر سائن ان کریں۔",
+    "If that email has an account, a reset link is on its way.": "اگر اس ای میل کا اکاؤنٹ موجود ہے تو ری سیٹ لنک بھیج دیا گیا ہے۔",
+    // library
+    "Categories": "زمرے", "All resources": "تمام وسائل",
+    "Training Material": "تربیتی مواد", "Video Testimonials": "ویڈیو تاثرات", "Infographics": "انفوگرافکس",
+    "Job aids & checklists": "جاب ایڈز اور چیک لسٹس", "Immunization schedules": "حفاظتی ٹیکوں کے شیڈول",
+    "Vaccine information sheets": "ویکسین معلوماتی شیٹس", "Cold chain & storage": "کولڈ چین اور ذخیرہ",
+    "Administration technique": "ٹیکہ لگانے کا طریقہ", "Adverse events (AEFI)": "مضر اثرات (AEFI)",
+    "Forms & reporting": "فارمز اور رپورٹنگ", "Policies & guidelines": "پالیسیاں اور رہنما اصول", "Uncategorized": "بغیر زمرہ",
+    "Search titles and descriptions": "عنوانات اور تفصیلات میں تلاش کریں",
+    "1 item": "1 آئٹم", "{n} items": "{n} آئٹمز",
+    "Loading the library…": "لائبریری لوڈ ہو رہی ہے…",
+    "{n} pp": "{n} صفحات", "Updated {d}": "اپ ڈیٹ: {d}", "Added {d}": "شامل: {d}",
+    "No readable text (scanned?)": "پڑھنے کے قابل متن نہیں (اسکین شدہ؟)",
+    "Open": "کھولیں", "Visit": "ویب سائٹ دیکھیں", "Open on YouTube": "یوٹیوب پر کھولیں", "Ask about this": "اس بارے میں پوچھیں",
+    "Play video": "ویڈیو چلائیں", "View full size": "پورے سائز میں دیکھیں", "Close": "بند کریں", "Open original": "اصل فائل کھولیں",
+    "The library is empty": "لائبریری خالی ہے",
+    "Protocols, training slides, vaccine information sheets and job aids will appear here once a supervisor uploads them.": "پروٹوکول، تربیتی سلائیڈز، ویکسین معلوماتی شیٹس اور جاب ایڈز یہاں نظر آئیں گی جب سپروائزر انہیں اپ لوڈ کرے گا۔",
+    "Nothing here yet": "یہاں ابھی کچھ نہیں",
+    "Nothing has been added to this category yet.": "اس زمرے میں ابھی کچھ شامل نہیں کیا گیا۔",
+    "Nothing matches": "کوئی نتیجہ نہیں ملا",
+    "Try a different word or pick another category.": "کوئی اور لفظ آزمائیں یا دوسرا زمرہ منتخب کریں۔",
+    "Summarize the key points of \"{title}\" that a vaccinator needs in the field.": "\"{title}\" کے وہ اہم نکات بتائیں جن کی ویکسینیٹر کو فیلڈ میں ضرورت ہوتی ہے۔",
+    "The library couldn't load. Reload the page to try again.": "لائبریری لوڈ نہیں ہو سکی۔ دوبارہ کوشش کے لیے صفحہ ری لوڈ کریں۔",
+    // performance
+    "Coverage numbers and other performance metrics will appear here.": "کوریج کے اعداد و شمار اور کارکردگی کے دیگر پیمانے یہاں نظر آئیں گے۔",
+    "Coming soon": "جلد آ رہا ہے", "Coverage": "کوریج", "Other metrics": "دیگر پیمانے",
+    "Children vaccinated, coverage against targets and dropout rates.": "ٹیکے لگوانے والے بچے، ہدف کے مقابلے میں کوریج اور ڈراپ آؤٹ کی شرح۔",
+    "Sessions held, defaulters traced and more.": "منعقدہ سیشنز، تلاش کیے گئے ڈیفالٹرز اور بہت کچھ۔",
+    // ask
+    "Ask the library": "لائبریری سے پوچھیں",
+    "Answers come from the PDFs and text files in this hub, with page references you can open. Always confirm doses and schedules against the source page.": "جوابات اس ہب کی PDF اور ٹیکسٹ فائلوں سے آتے ہیں، صفحے کے حوالوں کے ساتھ جنہیں آپ کھول سکتے ہیں۔ خوراک اور شیڈول کی ہمیشہ اصل صفحے سے تصدیق کریں۔",
+    "New chat": "نئی گفتگو", "Search in": "اس میں تلاش کریں", "All documents": "تمام دستاویزات",
+    "Ask about schedules, cold chain, AEFI, technique…": "شیڈول، کولڈ چین، AEFI یا طریقہ کار کے بارے میں پوچھیں…",
+    "Send": "بھیجیں", "Searching the documents…": "دستاویزات میں تلاش ہو رہی ہے…",
+    "The assistant couldn't be reached. Try again in a moment.": "اسسٹنٹ سے رابطہ نہیں ہو سکا۔ تھوڑی دیر بعد دوبارہ کوشش کریں۔",
+    // manage
+    "Upload documents": "دستاویزات اپ لوڈ کریں",
+    "Any file up to 50 MB. The assistant can read PDFs and text files. Pictures go to Infographics unless you choose another category. For videos, add a YouTube link instead.": "50 MB تک کوئی بھی فائل۔ اسسٹنٹ PDF اور ٹیکسٹ فائلیں پڑھ سکتا ہے۔ تصاویر انفوگرافکس میں جاتی ہیں جب تک آپ کوئی اور زمرہ نہ چنیں۔ ویڈیوز کے لیے اس کے بجائے یوٹیوب لنک شامل کریں۔",
+    "Drop files here": "فائلیں یہاں چھوڑیں", "or click to choose": "یا منتخب کرنے کے لیے کلک کریں",
+    "Category": "زمرہ", "Choose or type a category": "زمرہ منتخب کریں یا لکھیں",
+    "Description (optional)": "تفصیل (اختیاری)", "What this covers and who it's for": "اس میں کیا شامل ہے اور یہ کس کے لیے ہے",
+    "Upload": "اپ لوڈ کریں",
+    "Add a YouTube video or web link": "یوٹیوب ویڈیو یا ویب لنک شامل کریں",
+    "Paste a YouTube link (Unlisted videos work) and it plays inside the hub. Other links open the website.": "یوٹیوب لنک پیسٹ کریں (ان لسٹڈ ویڈیوز بھی چلتی ہیں)، ویڈیو ہب کے اندر ہی چلے گی۔ دوسرے لنکس ویب سائٹ کھولتے ہیں۔",
+    "Address": "لنک", "Title": "عنوان",
+    "e.g. A mother explains why she vaccinates on time": "مثلاً: ایک ماں بتاتی ہیں کہ وہ وقت پر ٹیکے کیوں لگواتی ہیں",
+    "Title in Urdu (optional)": "اردو میں عنوان (اختیاری)",
+    "Add link": "لنک شامل کریں",
+    "Edit the directory": "ڈائریکٹری میں ترمیم کریں",
+    "Rename, recategorize, add Urdu titles, replace a file with a newer version, or remove it.": "نام بدلیں، زمرہ تبدیل کریں، اردو عنوان شامل کریں، فائل کو نئے ورژن سے بدلیں، یا اسے ہٹا دیں۔",
+    "Nothing here yet.": "یہاں ابھی کچھ نہیں۔",
+    "Save": "محفوظ کریں", "Replace file": "فائل تبدیل کریں", "Delete": "حذف کریں", "Confirm delete": "حذف کرنے کی تصدیق کریں",
+    "Description": "تفصیل", "Title in Urdu": "اردو میں عنوان", "Description in Urdu": "اردو میں تفصیل",
+    "Saved": "محفوظ ہو گیا", "Deleting…": "حذف ہو رہا ہے…", "Replaced": "تبدیل ہو گیا", "Indexing…": "انڈیکس ہو رہا ہے…",
+    "Uploading…": "اپ لوڈ ہو رہا ہے…", "Added": "شامل ہو گیا", "Added (no text found)": "شامل ہو گیا (متن نہیں ملا)",
+    "Reading page {i} of {n}": "صفحہ {i} از {n} پڑھا جا رہا ہے", "Upload failed": "اپ لوڈ ناکام", "Replace failed": "تبدیلی ناکام",
+    "Over 50 MB. Compress it or split it into parts.": "50 MB سے بڑی ہے۔ اسے کمپریس کریں یا حصوں میں تقسیم کریں۔",
+    "People": "افراد",
+    "Everyone who has created an account. Supervisors can upload materials, build modules and assess vaccinators. Admins can also change roles.": "ہر وہ شخص جس نے اکاؤنٹ بنایا ہے۔ سپروائزر مواد اپ لوڈ کر سکتے ہیں، ماڈیول بنا سکتے ہیں اور ویکسینیٹرز کا جائزہ لے سکتے ہیں۔ ایڈمن کردار بھی تبدیل کر سکتے ہیں۔",
+    "Name": "نام", "Joined": "شمولیت", "Role": "کردار", "No one yet.": "ابھی کوئی نہیں۔",
+    "You can't change your own role": "آپ اپنا کردار خود تبدیل نہیں کر سکتے",
+    "The role couldn't be changed: ": "کردار تبدیل نہیں ہو سکا: ",
+    "The link couldn't be added: ": "لنک شامل نہیں ہو سکا: ",
+    "Enter a full web address starting with https://": "https:// سے شروع ہونے والا مکمل ویب ایڈریس درج کریں",
+    // training
+    "Modules": "ماڈیولز", "Team progress": "ٹیم کی پیش رفت", "Edit modules": "ماڈیولز میں ترمیم",
+    "Loading training…": "تربیت لوڈ ہو رہی ہے…",
+    "Work through each module in order. Steps unlock one at a time, and your progress is saved to your account.": "ہر ماڈیول ترتیب سے مکمل کریں۔ مراحل ایک ایک کر کے کھلتے ہیں، اور آپ کی پیش رفت آپ کے اکاؤنٹ میں محفوظ ہوتی ہے۔",
+    "{d} of {n} modules complete": "{n} میں سے {d} ماڈیول مکمل",
+    "No training modules yet": "ابھی کوئی تربیتی ماڈیول نہیں",
+    "Modules will appear here once your supervisor sets them up.": "جب آپ کا سپروائزر ماڈیول تیار کرے گا تو وہ یہاں نظر آئیں گے۔",
+    "Create the first module in Edit modules.": "پہلا ماڈیول «ماڈیولز میں ترمیم» میں بنائیں۔",
+    "Module {n}": "ماڈیول {n}",
+    "Completed": "مکمل", "Locked": "مقفل", "In progress": "جاری", "Not started": "شروع نہیں ہوا",
+    "{d} of {n} steps": "{n} میں سے {d} مراحل",
+    "Finish module {n} first": "پہلے ماڈیول {n} مکمل کریں",
+    "← All modules": "→ تمام ماڈیولز", "← Back to modules": "→ ماڈیولز پر واپس", "← Team progress": "→ ٹیم کی پیش رفت",
+    "Edit module": "ماڈیول میں ترمیم کریں",
+    "{d} of {n} steps complete": "{n} میں سے {d} مراحل مکمل",
+    "Module complete": "ماڈیول مکمل", "Finished {d}.": "{d} کو مکمل کیا۔",
+    "The next module is now unlocked.": "اگلا ماڈیول اب کھل گیا ہے۔",
+    "You've completed every module.": "آپ نے تمام ماڈیول مکمل کر لیے ہیں۔",
+    "Next module": "اگلا ماڈیول",
+    "This module has no steps yet.": "اس ماڈیول میں ابھی کوئی مرحلہ نہیں۔",
+    "Read": "پڑھیں", "Watch": "دیکھیں", "Practice task": "عملی کام", "Quiz": "کوئز", "Step": "مرحلہ",
+    "done {d}": "مکمل: {d}", "best score {s}%": "بہترین اسکور {s}%",
+    "Review: {t}": "دوبارہ دیکھیں: {t}", "Watch: {t}": "دیکھیں: {t}", "Open: {t}": "کھولیں: {t}",
+    "The linked document was removed from the Library.": "منسلک دستاویز لائبریری سے ہٹا دی گئی ہے۔",
+    "Mark as done": "مکمل کے طور پر نشان لگائیں",
+    "Question {n} of {total}": "سوال {n} از {total}",
+    "Pass mark: {p}%": "کامیابی کے لیے کم از کم: {p}%",
+    "Submit answers": "جوابات جمع کرائیں",
+    "Answer every question first.": "پہلے ہر سوال کا جواب دیں۔",
+    "Your answers couldn't be checked. Try again.": "آپ کے جوابات چیک نہیں ہو سکے۔ دوبارہ کوشش کریں۔",
+    "You scored {score}% ({c} of {n} correct). You need {p}% to pass. Look again at the questions marked in red and try again.": "آپ کا اسکور {score}% ہے ({n} میں سے {c} درست)۔ کامیابی کے لیے {p}% درکار ہے۔ سرخ نشان والے سوالات دوبارہ دیکھیں اور پھر کوشش کریں۔",
+    "Review “{t}” before trying again.": "دوبارہ کوشش سے پہلے “{t}” دیکھیں۔",
+    "I've completed this task": "میں نے یہ کام مکمل کر لیا ہے",
+    "Play the video to unlock this step.": "یہ مرحلہ کھولنے کے لیے ویڈیو چلائیں۔",
+    "Open the document to unlock this step.": "یہ مرحلہ کھولنے کے لیے دستاویز کھولیں۔",
+    "Your progress couldn't be saved. Check your connection and try again.": "آپ کی پیش رفت محفوظ نہیں ہو سکی۔ اپنا کنکشن چیک کریں اور دوبارہ کوشش کریں۔",
+    // scores
+    "My scores": "میرے اسکور", "Quiz results": "کوئز کے نتائج", "Supervisor assessments": "سپروائزر کے جائزے",
+    "No quizzes taken yet.": "ابھی کوئی کوئز نہیں دیا۔", "No assessments yet.": "ابھی کوئی جائزہ نہیں۔",
+    "Module": "ماڈیول", "Best score": "بہترین اسکور", "Attempts": "کوششیں", "Result": "نتیجہ",
+    "Passed": "کامیاب", "Not passed yet": "ابھی کامیاب نہیں", "Date": "تاریخ", "Assessment": "جائزہ", "Score": "اسکور",
+    "By": "جائزہ کار", "Comments": "تبصرے", "File": "فائل", "Open file": "فائل کھولیں", "Last attempt": "آخری کوشش",
+    // team
+    "Every vaccinator's training, quiz scores and supervisor assessments. Click a name to see details or add an assessment.": "ہر ویکسینیٹر کی تربیت، کوئز اسکور اور سپروائزر کے جائزے۔ تفصیل دیکھنے یا جائزہ شامل کرنے کے لیے نام پر کلک کریں۔",
+    "Download (Excel)": "ڈاؤن لوڈ (ایکسل)",
+    "No vaccinators have signed up yet.": "ابھی کسی ویکسینیٹر نے اکاؤنٹ نہیں بنایا۔",
+    "Modules done": "مکمل ماڈیولز", "Quiz average": "کوئز اوسط", "Latest assessment": "تازہ ترین جائزہ", "Last active": "آخری سرگرمی",
+    "{d} of {n}": "{n} میں سے {d}",
+    "Assessment average": "جائزوں کی اوسط", "Assessments": "جائزے",
+    "Training progress": "تربیتی پیش رفت", "Status": "حیثیت", "Steps": "مراحل", "Completed on": "تکمیل کی تاریخ",
+    "Add an assessment": "جائزہ شامل کریں",
+    "Assessment title": "جائزے کا عنوان",
+    "e.g. Field observation, injection technique": "مثلاً: فیلڈ مشاہدہ، ٹیکہ لگانے کا طریقہ",
+    "Score out of 100": "100 میں سے اسکور",
+    "Attach a file (optional)": "فائل منسلک کریں (اختیاری)",
+    "Save assessment": "جائزہ محفوظ کریں", "Saving…": "محفوظ ہو رہا ہے…",
+    "Enter a score from 0 to 100.": "0 سے 100 تک اسکور درج کریں۔",
+    "Give the assessment a title.": "جائزے کا عنوان لکھیں۔",
+    "The assessment couldn't be saved: ": "جائزہ محفوظ نہیں ہو سکا: ",
+    // edit modules
+    "Create, edit and reorder the training modules. Vaccinators complete them in this order.": "تربیتی ماڈیول بنائیں، ان میں ترمیم کریں اور ترتیب دیں۔ ویکسینیٹر انہیں اسی ترتیب سے مکمل کرتے ہیں۔",
+    "New module": "نیا ماڈیول", "{n} steps": "{n} مراحل", "{n} quizzes": "{n} کوئز", "Edit": "ترمیم",
+    "No modules yet. Click New module to create the first one.": "ابھی کوئی ماڈیول نہیں۔ پہلا ماڈیول بنانے کے لیے «نیا ماڈیول» پر کلک کریں۔",
+    "Module title": "ماڈیول کا عنوان", "e.g. Cold chain basics": "مثلاً: کولڈ چین کی بنیادی باتیں",
+    "Module title in Urdu (optional)": "اردو میں ماڈیول کا عنوان (اختیاری)",
+    "What vaccinators will learn": "ویکسینیٹر کیا سیکھیں گے",
+    "What they will learn, in Urdu (optional)": "وہ کیا سیکھیں گے، اردو میں (اختیاری)",
+    "completed in this order": "اسی ترتیب سے مکمل کیے جائیں گے",
+    "+ Read": "+ پڑھیں", "+ Watch": "+ دیکھیں", "+ Practice task": "+ عملی کام", "+ Quiz": "+ کوئز",
+    "Delete module": "ماڈیول حذف کریں", "Confirm: delete module": "تصدیق: ماڈیول حذف کریں",
+    "Cancel": "منسوخ کریں", "Save module": "ماڈیول محفوظ کریں",
+    "Step {n}": "مرحلہ {n}", "Remove": "ہٹائیں", "Type": "قسم", "Step title": "مرحلے کا عنوان",
+    "Step title in Urdu (optional)": "اردو میں مرحلے کا عنوان (اختیاری)",
+    "Instructions (optional)": "ہدایات (اختیاری)", "Instructions in Urdu (optional)": "اردو میں ہدایات (اختیاری)",
+    "Document to review if wrong (optional)": "غلط جواب پر دیکھنے کے لیے دستاویز (اختیاری)",
+    "Linked document or video": "منسلک دستاویز یا ویڈیو", "None": "کوئی نہیں",
+    "Pass mark (%)": "کامیابی کے نمبر (%)",
+    "Question {n}": "سوال {n}", "Question": "سوال",
+    "Answer options, one per line. Put * before the correct one.": "جواب کے اختیارات، ہر سطر میں ایک۔ درست جواب سے پہلے * لگائیں۔",
+    "+ Add question": "+ سوال شامل کریں",
+    "Give the module a title.": "ماڈیول کا عنوان لکھیں۔", "Add at least one step.": "کم از کم ایک مرحلہ شامل کریں۔",
+    "Step {n} needs a title.": "مرحلہ {n} کا عنوان درکار ہے۔",
+    "Step {n}, question {q}: write the question.": "مرحلہ {n}، سوال {q}: سوال لکھیں۔",
+    "Step {n}, question {q}: give at least two answer options.": "مرحلہ {n}، سوال {q}: کم از کم دو اختیارات دیں۔",
+    "Step {n}, question {q}: mark exactly one option with * as correct.": "مرحلہ {n}، سوال {q}: صرف ایک اختیار کو * لگا کر درست نشان زد کریں۔",
+    "The module couldn't be saved: ": "ماڈیول محفوظ نہیں ہو سکا: "
   };
-  const MAX_BYTES = 50 * 1024 * 1024;
-  const BUCKET = "resources";
+  const SUGGESTIONS = {
+    en: [
+      "What should I do if the vaccine carrier temperature goes above 8 °C?",
+      "Summarize the steps for reporting and managing an AEFI",
+      "Which documents cover the routine immunization schedule?",
+      "What are the contraindications listed for measles-rubella vaccine?"
+    ],
+    ur: [
+      "اگر ویکسین کیریئر کا درجہ حرارت 8 ڈگری سے اوپر چلا جائے تو مجھے کیا کرنا چاہیے؟",
+      "AEFI کی رپورٹنگ اور انتظام کے مراحل کا خلاصہ بتائیں",
+      "معمول کے حفاظتی ٹیکوں کے شیڈول کے بارے میں کون سی دستاویزات ہیں؟",
+      "خسرہ روبیلا ویکسین کے لیے کون سی ممانعتیں درج ہیں؟"
+    ]
+  };
 
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -375,6 +628,24 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
     get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } },
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
   };
+
+  let LANG = store.get("vh-lang") === "ur" ? "ur" : "en";
+  const t = (s, v) => {
+    let o = (LANG === "ur" && UR[s]) || s;
+    if (v) o = o.replace(/\{(\w+)\}/g, (m, k) => (v[k] ?? m));
+    return o;
+  };
+  const L = (o, f) => (LANG === "ur" && o && o[f + "_ur"]) || (o && o[f]) || "";
+  function applyStatic() {
+    const h = document.documentElement;
+    h.lang = LANG; h.dir = LANG === "ur" ? "rtl" : "ltr";
+    document.title = t("Vaccinator Resource Hub");
+    document.querySelectorAll("[data-t]").forEach((el) => { if (!el.dataset.t) el.dataset.t = el.textContent.trim(); el.textContent = t(el.dataset.t); });
+    document.querySelectorAll("[data-tp]").forEach((el) => { el.placeholder = t(el.dataset.tp); });
+    document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === LANG)));
+  }
+  applyStatic();
+
   function banner(msg, warn) {
     const b = $("banner");
     b.hidden = !msg; b.className = "notice" + (warn ? " warn" : ""); b.textContent = msg || "";
@@ -388,14 +659,32 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
   }
   const sb = window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY);
 
-  const S = {
-    user: null, me: null, isEditor: false, started: false,
-    resources: [], urls: {}, urlsAt: 0, cat: "All", q: "", turns: [], pending: [], people: []
+  const PINNED = ["Training Material", "Video Testimonials", "Infographics"];
+  const CATEGORIES = [...PINNED,
+    "Job aids & checklists", "Immunization schedules", "Vaccine information sheets", "Cold chain & storage",
+    "Administration technique", "Adverse events (AEFI)", "Forms & reporting", "Policies & guidelines"];
+  const EXT_TYPES = {
+    pdf: "application/pdf", png: "image/png", jpg: "image/jpeg", jpeg: "image/jpeg", gif: "image/gif", webp: "image/webp",
+    mp4: "video/mp4", webm: "video/webm", txt: "text/plain", md: "text/markdown", csv: "text/csv", json: "application/json",
+    doc: "application/msword", docx: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    ppt: "application/vnd.ms-powerpoint", pptx: "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+    xls: "application/vnd.ms-excel", xlsx: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
   };
-  const T = { modules: [], progress: { done: {}, modules_done: {} }, all: [], open: null, editing: null, loaded: false };
+  const MAX_BYTES = 50 * 1024 * 1024;
+  const BUCKET = "resources", ABUCKET = "assessments";
+  const ROLES = { vaccinator: "Vaccinator", supervisor: "Supervisor", admin: "Admin" };
+
+  const S = {
+    user: null, me: null, role: "vaccinator", isStaff: false, isAdmin: false, started: false,
+    resources: [], urls: {}, urlsAt: 0, aurls: {}, cat: "All", q: "", turns: [], pending: [], people: []
+  };
+  const T = {
+    modules: [], progress: { done: {}, modules_done: {} }, all: [], quiz: [], assess: [],
+    open: null, editing: null, loaded: false, sub: "modules", person: null
+  };
 
   /* ---------- views ---------- */
-  const VIEWS = ["library", "training", "ask", "manage"];
+  const VIEWS = ["library", "performance", "training", "ask", "manage"];
   function show(view) {
     $("view-auth").hidden = true;
     if (!VIEWS.includes(view) || $("tab-" + view).hidden) view = "library";
@@ -407,6 +696,16 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
   }
   document.querySelectorAll(".tabs button").forEach((b) => b.addEventListener("click", () => show(b.dataset.view)));
 
+  document.querySelectorAll("[data-lang]").forEach((b) => b.onclick = () => {
+    LANG = b.dataset.lang; store.set("vh-lang", LANG); rerender();
+  });
+  function rerender() {
+    applyStatic();
+    if (!S.started) { if (!$("view-auth").hidden) showAuth(authMode); return; }
+    renderWho(); renderLibrary(); renderScope(); renderManage(); renderPeople(); renderChat();
+    if (T.editing) renderEditor(); else renderTraining();
+  }
+
   /* ---------- auth ---------- */
   let authMode = "signin";
   function showAuth(mode) {
@@ -415,8 +714,8 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
     $("tabs").hidden = true; $("who").hidden = true;
     $("view-auth").hidden = false;
     const titles = { signin: "Sign in", signup: "Create your account", forgot: "Reset your password", reset: "Choose a new password" };
-    $("auth-title").textContent = titles[authMode];
-    $("au-submit").textContent = { signin: "Sign in", signup: "Create account", forgot: "Send reset link", reset: "Save new password" }[authMode];
+    $("auth-title").textContent = t(titles[authMode]);
+    $("au-submit").textContent = t({ signin: "Sign in", signup: "Create account", forgot: "Send reset link", reset: "Save new password" }[authMode]);
     $("au-name-wrap").hidden = authMode !== "signup";
     $("au-email-wrap").hidden = authMode === "reset";
     $("au-email").required = authMode !== "reset";
@@ -426,8 +725,8 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
     $("au-err").hidden = true; $("au-ok").hidden = true;
     const sw = $("au-switch");
     sw.innerHTML = authMode === "signin"
-      ? `New here? <button type="button" data-m="signup">Create an account</button> · <button type="button" data-m="forgot">Forgot password?</button>`
-      : authMode === "reset" ? "" : `Already have an account? <button type="button" data-m="signin">Sign in</button>`;
+      ? `${t("New here?")} <button type="button" data-m="signup">${t("Create an account")}</button> · <button type="button" data-m="forgot">${t("Forgot password?")}</button>`
+      : authMode === "reset" ? "" : `${t("Already have an account?")} <button type="button" data-m="signin">${t("Sign in")}</button>`;
     sw.querySelectorAll("button").forEach((b) => b.onclick = () => showAuth(b.dataset.m));
   }
   $("auth-form").onsubmit = async (e) => {
@@ -440,10 +739,10 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
       if (authMode === "signin") res = await sb.auth.signInWithPassword({ email, password });
       else if (authMode === "signup") {
         res = await sb.auth.signUp({ email, password, options: { data: { full_name: $("au-name").value.trim() }, emailRedirectTo: location.origin + location.pathname } });
-        if (!res.error && !res.data.session) { ok.hidden = false; ok.textContent = "Check your email and click the confirmation link, then sign in."; }
+        if (!res.error && !res.data.session) { ok.hidden = false; ok.textContent = t("Check your email and click the confirmation link, then sign in."); }
       } else if (authMode === "forgot") {
         res = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname });
-        if (!res.error) { ok.hidden = false; ok.textContent = "If that email has an account, a reset link is on its way."; }
+        if (!res.error) { ok.hidden = false; ok.textContent = t("If that email has an account, a reset link is on its way."); }
       } else {
         res = await sb.auth.updateUser({ password });
         if (!res.error) { history.replaceState(null, "", location.pathname); startApp(res.data.user); }
@@ -462,6 +761,11 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
     }, 0);
   });
 
+  function renderWho() {
+    $("who-name").textContent = S.me.full_name || S.user.email;
+    $("who-role").textContent = t(ROLES[S.role] || "Vaccinator");
+  }
+
   async function startApp(user) {
     if (S.started) return;
     S.started = true;
@@ -469,25 +773,28 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
     let { data: me } = await sb.from("profiles").select("*").eq("id", user.id).maybeSingle();
     if (!me) { await new Promise((r) => setTimeout(r, 800)); ({ data: me } = await sb.from("profiles").select("*").eq("id", user.id).maybeSingle()); }
     S.me = me || { full_name: "", role: "vaccinator" };
-    S.isEditor = S.me.role === "editor";
-    $("who-name").textContent = S.me.full_name || user.email;
+    S.role = S.me.role === "editor" ? "admin" : (ROLES[S.me.role] ? S.me.role : "vaccinator");
+    S.isStaff = S.role === "supervisor" || S.role === "admin";
+    S.isAdmin = S.role === "admin";
+    renderWho();
     $("who").hidden = false; $("tabs").hidden = false;
-    $("tab-manage").hidden = !S.isEditor;
-    S.turns = (store.get("vh-chat") || []).filter((t) => t && t.content);
+    $("tab-manage").hidden = !S.isStaff;
+    $("people-panel").hidden = !S.isAdmin;
+    S.turns = (store.get("vh-chat") || []).filter((x) => x && x.content);
     show((location.hash || "").slice(1) || "library");
     renderChat();
-    await Promise.all([loadResources(), loadModules(), loadProgress()]);
-    if (S.isEditor) { loadTeam(); loadPeople(); }
+    await Promise.all([loadResources(), loadModules(), loadProgress(), loadScores()]);
+    if (S.isStaff) loadTeam();
   }
 
   /* ---------- data ---------- */
   async function loadResources() {
     const { data, error } = await sb.from("resources").select("*").order("added_at", { ascending: false });
-    if (error) { flash("The library couldn't load. Reload the page to try again."); return; }
+    if (error) { flash(t("The library couldn't load. Reload the page to try again.")); return; }
     S.resources = data || [];
     await signUrls(true);
     S.loaded = true;
-    renderLibrary(); renderManage(); renderScope(); renderTraining();
+    renderLibrary(); renderManage(); renderScope(); if (!T.editing) renderTraining();
   }
   async function signUrls(force) {
     if (!force && Date.now() - S.urlsAt < 4 * 3600e3) return;
@@ -502,23 +809,52 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
   async function loadModules() {
     const { data } = await sb.from("modules").select("*").order("sort_order");
     T.modules = data || []; T.loaded = true;
-    renderTraining();
+    if (!T.editing) renderTraining();
   }
   async function loadProgress() {
     const { data } = await sb.from("progress").select("*").eq("user_id", S.user.id).maybeSingle();
     T.progress = data || { done: {}, modules_done: {} };
-    renderTraining();
+    if (!T.editing) renderTraining();
+  }
+  // Quiz scores and assessments. The database only returns your own, unless you are a supervisor or admin.
+  async function loadScores(quiet) {
+    const [q, a] = await Promise.all([
+      sb.from("quiz_summary").select("*"),
+      sb.from("assessments").select("*").order("assessed_on", { ascending: false }).order("created_at", { ascending: false })
+    ]);
+    T.quiz = q.data || []; T.assess = a.data || [];
+    const paths = T.assess.filter((x) => x.file_path).map((x) => x.file_path);
+    S.aurls = {};
+    if (paths.length) {
+      const { data } = await sb.storage.from(ABUCKET).createSignedUrls(paths, 6 * 3600);
+      for (const d of data || []) if (d.signedUrl) S.aurls[d.path] = d.signedUrl;
+    }
+    if (!quiet && !T.editing) renderTraining();
   }
   async function loadTeam() {
-    const [{ data: prog }, { data: ppl }] = await Promise.all([sb.from("progress").select("*"), sb.from("profiles").select("id,full_name,email,role,created_at").order("created_at")]);
+    const [{ data: prog }, { data: ppl }] = await Promise.all([
+      sb.from("progress").select("*"),
+      sb.from("profiles").select("id,full_name,email,role,created_at").order("created_at")
+    ]);
     T.all = prog || []; S.people = ppl || [];
-    renderTeam(); renderPeople();
+    if (!T.editing) renderTraining();
+    renderPeople();
   }
-  const loadPeople = loadTeam;
 
   /* ---------- helpers ---------- */
   const byId = (id) => S.resources.find((r) => r.id === id);
-  const kindOf = (r) => r.kind === "link" ? "LINK"
+  function ytId(url) {
+    try {
+      const u = new URL(url);
+      const h = u.hostname.replace(/^(www|m)\./, "");
+      let id = null;
+      if (h === "youtu.be") id = u.pathname.slice(1).split("/")[0];
+      else if (h === "youtube.com" || h.endsWith(".youtube.com") || h === "youtube-nocookie.com")
+        id = u.searchParams.get("v") || (u.pathname.match(/^\/(?:embed|shorts|live|v)\/([^/?#]+)/) || [])[1];
+      return id && /^[\w-]{11}$/.test(id) ? id : null;
+    } catch { return null; }
+  }
+  const kindOf = (r) => r.kind === "link" ? (ytId(r.url) ? "VIDEO" : "LINK")
     : r.content_type === "application/pdf" ? "PDF"
     : (r.content_type || "").startsWith("image/") ? "IMG"
     : (r.content_type || "").startsWith("video/") ? "VIDEO"
@@ -526,66 +862,149 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
   const hrefOf = (r, page) => r.kind === "link" ? r.url
     : (S.urls[r.storage_path] || "#") + (page && r.content_type === "application/pdf" ? "#page=" + page : "");
   const fmtSize = (b) => !b ? "" : b > 1048576 ? (b / 1048576).toFixed(1) + " MB" : Math.max(1, Math.round(b / 1024)) + " KB";
-  const fmtDate = (iso) => { try { return iso ? new Date(iso).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" }) : ""; } catch { return ""; } };
+  const fmtDate = (iso) => {
+    try {
+      if (!iso) return "";
+      const d = new Date(/^\d{4}-\d{2}-\d{2}$/.test(iso) ? iso + "T00:00:00" : iso);
+      return d.toLocaleDateString(LANG === "ur" ? "ur-PK" : undefined, { day: "numeric", month: "short", year: "numeric" });
+    } catch { return ""; }
+  };
+  const today = () => new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
   const titleFromFile = (name) => name.replace(/\.[^.]+$/, "").replace(/[_-]+/g, " ").replace(/\s+/g, " ").trim();
   const typeOf = (f) => f.type || EXT_TYPES[(f.name.split(".").pop() || "").toLowerCase()] || "application/octet-stream";
   const safeName = (n) => n.normalize("NFKD").replace(/[^\w.\-]+/g, "_").slice(-120) || "file";
+  const catLabel = (c) => t(c || "Uncategorized");
+  const avg = (a) => a.length ? Math.round(a.reduce((x, y) => x + y, 0) / a.length) : null;
+  const pct = (n) => n == null ? "—" : n + "%";
   const openLink = (r, page, label, cls) => {
     const a = document.createElement("a");
     a.className = cls || "btn"; a.href = hrefOf(r, page); a.target = "_blank"; a.rel = "noopener"; a.textContent = label;
     return a;
   };
+  function armDelete(btn, label, confirmLabel, run) {
+    btn.onclick = async () => {
+      if (!btn.classList.contains("armed")) {
+        btn.classList.add("armed"); btn.textContent = confirmLabel;
+        setTimeout(() => { btn.classList.remove("armed"); btn.textContent = label; }, 4000);
+        return;
+      }
+      btn.disabled = true;
+      await run();
+    };
+  }
+
+  // A YouTube player, an uploaded video, or a picture that opens full size. onUse runs when someone plays or opens it.
+  function mediaEl(r, onUse) {
+    const yt = r.kind === "link" ? ytId(r.url) : null;
+    const type = r.content_type || "";
+    const wrap = document.createElement("div");
+    wrap.className = "media";
+    if (yt) {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "yt"; b.setAttribute("aria-label", t("Play video") + ": " + L(r, "title"));
+      b.innerHTML = `<img src="https://i.ytimg.com/vi/${yt}/hqdefault.jpg" alt="" loading="lazy">
+        <svg class="play" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="rgba(0,0,0,0.65)"/><path d="M26 20l20 12-20 12z" fill="#fff"/></svg>`;
+      b.onclick = () => {
+        const f = document.createElement("iframe");
+        f.src = `https://www.youtube-nocookie.com/embed/${yt}?autoplay=1&rel=0&playsinline=1`;
+        f.title = L(r, "title");
+        f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+        f.allowFullscreen = true;
+        f.referrerPolicy = "strict-origin-when-cross-origin";
+        b.replaceWith(f);
+        if (onUse) onUse();
+      };
+      wrap.appendChild(b);
+      return wrap;
+    }
+    if (r.storage_path && type.startsWith("video/")) {
+      const v = document.createElement("video");
+      v.controls = true; v.preload = "metadata"; v.playsInline = true; v.src = S.urls[r.storage_path] || "";
+      if (onUse) v.addEventListener("play", onUse, { once: true });
+      wrap.appendChild(v);
+      return wrap;
+    }
+    if (r.storage_path && type.startsWith("image/")) {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "thumb"; b.setAttribute("aria-label", t("View full size") + ": " + L(r, "title"));
+      b.innerHTML = `<img src="${esc(S.urls[r.storage_path] || "")}" alt="${esc(L(r, "title"))}" loading="lazy">`;
+      b.onclick = () => { openLightbox(r); if (onUse) onUse(); };
+      wrap.appendChild(b);
+      return wrap;
+    }
+    return null;
+  }
+  function openLightbox(r) {
+    const d = $("lightbox"), src = S.urls[r.storage_path] || "";
+    const img = d.querySelector("img");
+    img.src = src; img.alt = L(r, "title");
+    d.querySelector("[data-lb-title]").textContent = L(r, "title");
+    d.querySelector("[data-lb-open]").href = src;
+    d.showModal();
+  }
+  $("lightbox").querySelector("[data-lb-close]").onclick = () => $("lightbox").close();
+  $("lightbox").addEventListener("click", (e) => { if (e.target === $("lightbox")) $("lightbox").close(); });
 
   /* ---------- library ---------- */
   function renderLibrary() {
     const counts = {};
     for (const r of S.resources) counts[r.category || "Uncategorized"] = (counts[r.category || "Uncategorized"] || 0) + 1;
-    const cats = [...new Set([...CATEGORIES.filter((c) => counts[c]), ...Object.keys(counts).sort()])];
-    if (S.cat !== "All" && !counts[S.cat]) S.cat = "All";
+    const others = [...new Set([...CATEGORIES.filter((c) => counts[c] && !PINNED.includes(c)), ...Object.keys(counts).filter((c) => !CATEGORIES.includes(c)).sort()])];
+    if (S.cat !== "All" && !PINNED.includes(S.cat) && !counts[S.cat]) S.cat = "All";
     const rail = $("rail");
-    rail.innerHTML = "<h2>Categories</h2>";
+    rail.innerHTML = `<h2>${t("Categories")}</h2>`;
     const mk = (label, n) => {
       const b = document.createElement("button");
       b.type = "button"; b.setAttribute("aria-pressed", String(S.cat === label));
-      b.innerHTML = `<span>${esc(label === "All" ? "All resources" : label)}</span><span class="count">${n}</span>`;
+      b.innerHTML = `<span>${esc(label === "All" ? t("All resources") : catLabel(label))}</span><span class="count">${n}</span>`;
       b.onclick = () => { S.cat = label; renderLibrary(); };
       rail.appendChild(b);
     };
     mk("All", S.resources.length);
-    cats.forEach((c) => mk(c, counts[c]));
+    PINNED.forEach((c) => mk(c, counts[c] || 0));
+    if (others.length) rail.appendChild(document.createElement("hr"));
+    others.forEach((c) => mk(c, counts[c]));
 
     const q = S.q.trim().toLowerCase();
     const list = S.resources.filter((r) =>
       (S.cat === "All" || (r.category || "Uncategorized") === S.cat) &&
-      (!q || [r.title, r.description, r.category, r.file_name].join(" ").toLowerCase().includes(q)));
-    $("list-title").textContent = S.cat === "All" ? "All resources" : S.cat;
-    $("list-count").textContent = S.loaded ? `${list.length} item${list.length === 1 ? "" : "s"}` : "";
+      (!q || [r.title, r.title_ur, r.description, r.description_ur, r.category, r.file_name].join(" ").toLowerCase().includes(q)));
+    $("list-title").textContent = S.cat === "All" ? t("All resources") : catLabel(S.cat);
+    $("list-count").textContent = S.loaded ? (list.length === 1 ? t("1 item") : t("{n} items", { n: list.length })) : "";
     const items = $("items");
-    items.innerHTML = S.loaded ? "" : `<div class="empty"><p>Loading the library…</p></div>`;
+    items.innerHTML = S.loaded ? "" : `<div class="empty"><p>${t("Loading the library…")}</p></div>`;
     for (const r of list) {
       const k = kindOf(r);
+      const yt = r.kind === "link" && ytId(r.url);
       const el = document.createElement("article");
       el.className = "item";
       let host = "";
-      if (r.kind === "link") { try { host = new URL(r.url).hostname; } catch {} }
+      if (r.kind === "link" && !yt) { try { host = new URL(r.url).hostname; } catch {} }
       const meta = [
-        `<span class="cat">${esc(r.category || "Uncategorized")}</span>`,
-        r.page_count ? `<span>${r.page_count} pp</span>` : "",
+        `<span class="cat">${esc(catLabel(r.category))}</span>`,
+        r.page_count ? `<span>${t("{n} pp", { n: r.page_count })}</span>` : "",
         r.size_bytes ? `<span>${fmtSize(r.size_bytes)}</span>` : "",
         host ? `<span>${esc(host)}</span>` : "",
-        `<span>${r.updated_at ? "Updated " + fmtDate(r.updated_at) : "Added " + fmtDate(r.added_at)}</span>`,
-        r.content_type === "application/pdf" && !r.has_text ? `<span style="color:var(--warn)">No readable text (scanned?)</span>` : ""
+        `<span>${r.updated_at ? t("Updated {d}", { d: fmtDate(r.updated_at) }) : t("Added {d}", { d: fmtDate(r.added_at) })}</span>`,
+        r.content_type === "application/pdf" && !r.has_text ? `<span style="color:var(--warn)">${t("No readable text (scanned?)")}</span>` : ""
       ].filter(Boolean).join("");
+      const desc = L(r, "description");
       el.innerHTML = `
         <div class="badge ${k.toLowerCase()}">${k}</div>
-        <div style="min-width:0"><h3>${esc(r.title)}</h3>${r.description ? `<p>${esc(r.description)}</p>` : ""}<div class="meta">${meta}</div></div>
+        <div style="min-width:0"><h3>${esc(L(r, "title"))}</h3>${desc ? `<p>${esc(desc)}</p>` : ""}<div class="meta">${meta}</div></div>
         <div class="actions"></div>`;
+      const md = mediaEl(r);
+      if (md) el.children[1].appendChild(md);
       const acts = el.querySelector(".actions");
-      acts.appendChild(openLink(r, null, r.kind === "link" ? "Visit" : "Open"));
+      acts.appendChild(openLink(r, null, yt ? t("Open on YouTube") : r.kind === "link" ? t("Visit") : t("Open")));
       if (r.has_text) {
         const ask = document.createElement("button");
-        ask.className = "btn"; ask.type = "button"; ask.textContent = "Ask about this";
-        ask.onclick = () => { $("scope-sel").value = r.id; show("ask"); $("ask-input").value = `Summarize the key points of "${r.title}" that a vaccinator needs in the field.`; autosize(); $("ask-input").focus(); };
+        ask.className = "btn"; ask.type = "button"; ask.textContent = t("Ask about this");
+        ask.onclick = () => {
+          $("scope-sel").value = r.id; show("ask");
+          $("ask-input").value = t("Summarize the key points of \"{title}\" that a vaccinator needs in the field.", { title: L(r, "title") });
+          autosize(); $("ask-input").focus();
+        };
         acts.appendChild(ask);
       }
       items.appendChild(el);
@@ -593,8 +1012,10 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
     const empty = $("lib-empty");
     empty.hidden = list.length > 0 || !S.loaded;
     empty.innerHTML = !S.resources.length
-      ? `<h3>The library is empty</h3><p>Protocols, training slides, vaccine information sheets and job aids will appear here once an editor uploads them.</p>`
-      : `<h3>Nothing matches</h3><p>Try a different word or pick another category.</p>`;
+      ? `<h3>${t("The library is empty")}</h3><p>${t("Protocols, training slides, vaccine information sheets and job aids will appear here once a supervisor uploads them.")}</p>`
+      : !q && S.cat !== "All"
+        ? `<h3>${t("Nothing here yet")}</h3><p>${t("Nothing has been added to this category yet.")}</p>`
+        : `<h3>${t("Nothing matches")}</h3><p>${t("Try a different word or pick another category.")}</p>`;
   }
   $("q").addEventListener("input", (e) => { S.q = e.target.value; renderLibrary(); });
   // Signed file links expire after 6 hours; refresh them when someone returns to the tab.
@@ -622,9 +1043,9 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
     for (let i = 1; i <= doc.numPages; i++) {
       onPage(i, doc.numPages);
       const tc = await (await doc.getPage(i)).getTextContent();
-      let t = "";
-      for (const it of tc.items) t += (it.str || "") + (it.hasEOL ? "\n" : " ");
-      pages.push({ p: i, t: t.replace(/[ \t]+/g, " ").replace(/\n{3,}/g, "\n\n").replace(/\u0000/g, "").trim() });
+      let s = "";
+      for (const it of tc.items) s += (it.str || "") + (it.hasEOL ? "\n" : " ");
+      pages.push({ p: i, t: s.replace(/[ \t]+/g, " ").replace(/\n{3,}/g, "\n\n").replace(/\u0000/g, "").trim() });
     }
     return { pages, numPages: doc.numPages };
   }
@@ -634,7 +1055,7 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
     return pages;
   }
   async function readText(file, type, note) {
-    if (type === "application/pdf") return extractPdf(file, (i, n) => note(`Reading page ${i} of ${n}`));
+    if (type === "application/pdf") return extractPdf(file, (i, n) => note(t("Reading page {i} of {n}", { i, n })));
     if (type.startsWith("text/") || type === "application/json") return { pages: chunkText((await file.text()).replace(/\u0000/g, "")), numPages: null };
     return { pages: [], numPages: null };
   }
@@ -646,10 +1067,10 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
     }
   }
   async function uploadFile(file, note) {
-    if (file.size > MAX_BYTES) throw new Error("Over 50 MB. Compress it or split it into parts.");
+    if (file.size > MAX_BYTES) throw new Error(t("Over 50 MB. Compress it or split it into parts."));
     const type = typeOf(file);
     const { pages, numPages } = await readText(file, type, note);
-    note("Uploading…");
+    note(t("Uploading…"));
     const path = `${crypto.randomUUID()}/${safeName(file.name)}`;
     const { error } = await sb.storage.from(BUCKET).upload(path, file, { contentType: type, upsert: false });
     if (error) throw error;
@@ -674,14 +1095,15 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
 
   $("up-btn").onclick = async () => {
     $("up-btn").disabled = true;
-    const category = $("up-cat").value.trim() || "Uncategorized";
+    const chosen = $("up-cat").value.trim();
     const description = $("up-desc").value.trim();
     for (const p of S.pending) {
       if (p.done) continue;
       const note = (s) => { p.status = s; p.cls = ""; setQueue(); };
       try {
         const up = await uploadFile(p.file, note);
-        note("Indexing…");
+        note(t("Indexing…"));
+        const category = chosen || (up.type.startsWith("image/") ? "Infographics" : up.type.startsWith("video/") ? "Video Testimonials" : "Uncategorized");
         const { data: row, error } = await sb.from("resources").insert({
           title: titleFromFile(p.file.name), file_name: p.file.name, category, description, kind: "file",
           storage_path: up.path, content_type: up.type, size_bytes: p.file.size, page_count: up.numPages, has_text: up.hasText
@@ -689,9 +1111,9 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
         if (error) throw error;
         await writePages(row.id, up.pages);
         p.done = true; p.cls = "ok";
-        p.status = up.type === "application/pdf" && !up.hasText ? "Added (no text found)" : "Added";
+        p.status = up.type === "application/pdf" && !up.hasText ? t("Added (no text found)") : t("Added");
       } catch (e) {
-        p.done = true; p.cls = "bad"; p.status = e.message || "Upload failed";
+        p.done = true; p.cls = "bad"; p.status = e.message || t("Upload failed");
       }
       setQueue();
     }
@@ -702,12 +1124,12 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
   $("link-form").onsubmit = async (e) => {
     e.preventDefault();
     const url = $("ln-url").value.trim();
-    try { const u = new URL(url); if (!/^https?:$/.test(u.protocol)) throw 0; } catch { $("ln-url").setCustomValidity("Enter a full web address starting with https://"); $("ln-url").reportValidity(); return; }
+    try { const u = new URL(url); if (!/^https?:$/.test(u.protocol)) throw 0; } catch { $("ln-url").setCustomValidity(t("Enter a full web address starting with https://")); $("ln-url").reportValidity(); return; }
     const { error } = await sb.from("resources").insert({
-      title: $("ln-title").value.trim(), url, kind: "link",
-      category: $("ln-cat").value.trim() || "Uncategorized", description: $("ln-desc").value.trim()
+      title: $("ln-title").value.trim(), title_ur: $("ln-title-ur").value.trim() || null, url, kind: "link",
+      category: $("ln-cat").value.trim() || (ytId(url) ? "Video Testimonials" : "Uncategorized"), description: $("ln-desc").value.trim()
     });
-    if (error) return flash("The link couldn't be added: " + error.message);
+    if (error) return flash(t("The link couldn't be added: ") + error.message);
     e.target.reset();
     loadResources();
   };
@@ -715,44 +1137,42 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
 
   function renderManage() {
     $("cat-list").innerHTML = [...new Set([...CATEGORIES, ...S.resources.map((r) => r.category).filter(Boolean)])].map((c) => `<option value="${esc(c)}">`).join("");
-    if (!S.isEditor) return;
+    if (!S.isStaff) return;
     const rows = $("edit-rows");
-    rows.innerHTML = S.resources.length ? "" : `<p class="hint" style="margin:0">Nothing here yet.</p>`;
+    rows.innerHTML = S.resources.length ? "" : `<p class="hint" style="margin:0">${t("Nothing here yet.")}</p>`;
     for (const r of S.resources) {
       const row = document.createElement("div");
       row.className = "erow";
       row.innerHTML = `
-        <input aria-label="Title" data-k="title" value="${esc(r.title)}">
-        <input aria-label="Category" data-k="category" list="cat-list" value="${esc(r.category || "")}">
+        <input aria-label="${esc(t("Title"))}" data-k="title" value="${esc(r.title)}" placeholder="${esc(t("Title"))}">
+        <input aria-label="${esc(t("Category"))}" data-k="category" list="cat-list" value="${esc(r.category || "")}">
         <div class="actions">
-          <button class="btn" type="button" data-a="save">Save</button>
-          ${r.kind === "link" ? "" : `<button class="btn" type="button" data-a="replace">Replace file</button>`}
-          <button class="btn danger" type="button" data-a="del">Delete</button>
+          <button class="btn" type="button" data-a="save">${t("Save")}</button>
+          ${r.kind === "link" ? "" : `<button class="btn" type="button" data-a="replace">${t("Replace file")}</button>`}
+          <button class="btn danger" type="button" data-a="del">${t("Delete")}</button>
         </div>
-        <input class="desc" aria-label="Description" data-k="description" value="${esc(r.description || "")}" placeholder="Description">
+        <input class="desc" aria-label="${esc(t("Description"))}" data-k="description" value="${esc(r.description || "")}" placeholder="${esc(t("Description"))}">
+        <input class="desc" aria-label="${esc(t("Title in Urdu"))}" data-k="title_ur" value="${esc(r.title_ur || "")}" placeholder="${esc(t("Title in Urdu"))}" lang="ur" dir="rtl">
+        <input class="desc" aria-label="${esc(t("Description in Urdu"))}" data-k="description_ur" value="${esc(r.description_ur || "")}" placeholder="${esc(t("Description in Urdu"))}" lang="ur" dir="rtl">
         <div class="sub">${kindOf(r)} · ${esc(r.file_name || r.url || "")} <span data-s></span></div>`;
       const status = row.querySelector("[data-s]");
       const say = (s) => { status.textContent = s ? "· " + s : ""; };
       const val = (k) => row.querySelector(`[data-k="${k}"]`).value.trim();
       row.querySelector('[data-a="save"]').onclick = async () => {
-        const { error } = await sb.from("resources").update({ title: val("title") || r.title, category: val("category") || "Uncategorized", description: val("description") }).eq("id", r.id);
+        const upd = { title: val("title") || r.title, category: val("category") || "Uncategorized", description: val("description"),
+          title_ur: val("title_ur") || null, description_ur: val("description_ur") || null };
+        const { error } = await sb.from("resources").update(upd).eq("id", r.id);
         if (error) return say(error.message);
-        say("Saved"); Object.assign(r, { title: val("title") || r.title, category: val("category") || "Uncategorized", description: val("description") });
+        say(t("Saved")); Object.assign(r, upd);
         renderLibrary(); renderScope();
       };
-      const del = row.querySelector('[data-a="del"]');
-      del.onclick = async () => {
-        if (!del.classList.contains("armed")) {
-          del.classList.add("armed"); del.textContent = "Confirm delete";
-          setTimeout(() => { del.classList.remove("armed"); del.textContent = "Delete"; }, 4000);
-          return;
-        }
-        del.disabled = true; say("Deleting…");
+      armDelete(row.querySelector('[data-a="del"]'), t("Delete"), t("Confirm delete"), async () => {
+        say(t("Deleting…"));
         if (r.storage_path) await sb.storage.from(BUCKET).remove([r.storage_path]);
         const { error } = await sb.from("resources").delete().eq("id", r.id);
-        if (error) { del.disabled = false; return say(error.message); }
+        if (error) { row.querySelector('[data-a="del"]').disabled = false; return say(error.message); }
         loadResources();
-      };
+      });
       const rep = row.querySelector('[data-a="replace"]');
       if (rep) rep.onclick = () => {
         const inp = document.createElement("input");
@@ -761,7 +1181,7 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
           const f = inp.files[0]; if (!f) return;
           try {
             const up = await uploadFile(f, say);
-            say("Indexing…");
+            say(t("Indexing…"));
             await sb.from("resource_pages").delete().eq("resource_id", r.id);
             await writePages(r.id, up.pages);
             const { error } = await sb.from("resources").update({
@@ -770,9 +1190,9 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
             }).eq("id", r.id);
             if (error) throw error;
             if (r.storage_path) await sb.storage.from(BUCKET).remove([r.storage_path]);
-            say("Replaced");
+            say(t("Replaced"));
             loadResources();
-          } catch (e) { say(e.message || "Replace failed"); }
+          } catch (e) { say(e.message || t("Replace failed")); }
         };
         inp.click();
       };
@@ -782,17 +1202,18 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
 
   function renderPeople() {
     const box = $("people");
-    if (!box) return;
-    if (!S.people.length) { box.innerHTML = `<p class="hint" style="margin:0">No one yet.</p>`; return; }
-    box.innerHTML = `<table class="team"><thead><tr><th>Name</th><th>Email</th><th>Joined</th><th>Role</th></tr></thead><tbody>${S.people.map((p) => `
-      <tr><td>${esc(p.full_name || "—")}</td><td>${esc(p.email || "")}</td><td class="num">${fmtDate(p.created_at)}</td>
-      <td><select data-id="${esc(p.id)}" aria-label="Role for ${esc(p.full_name || p.email)}" ${p.id === S.user.id ? "disabled title=\"You can't change your own role\"" : ""}>
-        <option value="vaccinator" ${p.role === "vaccinator" ? "selected" : ""}>Vaccinator</option>
-        <option value="editor" ${p.role === "editor" ? "selected" : ""}>Editor</option></select></td></tr>`).join("")}</tbody></table>`;
+    if (!box || !S.isAdmin) return;
+    if (!S.people.length) { box.innerHTML = `<p class="hint" style="margin:0">${t("No one yet.")}</p>`; return; }
+    box.innerHTML = `<table class="team"><thead><tr><th>${t("Name")}</th><th>${t("Email")}</th><th>${t("Joined")}</th><th>${t("Role")}</th></tr></thead><tbody>${S.people.map((p) => {
+      const role = p.role === "editor" ? "admin" : p.role;
+      return `<tr><td>${esc(p.full_name || "—")}</td><td>${esc(p.email || "")}</td><td class="num">${fmtDate(p.created_at)}</td>
+      <td><select data-id="${esc(p.id)}" aria-label="${esc(t("Role"))}: ${esc(p.full_name || p.email)}" ${p.id === S.user.id ? `disabled title="${esc(t("You can't change your own role"))}"` : ""}>
+        ${Object.entries(ROLES).map(([k, v]) => `<option value="${k}" ${role === k ? "selected" : ""}>${t(v)}</option>`).join("")}</select></td></tr>`;
+    }).join("")}</tbody></table>`;
     box.querySelectorAll("select").forEach((sel) => sel.onchange = async () => {
       const { error } = await sb.from("profiles").update({ role: sel.value }).eq("id", sel.dataset.id);
-      if (error) flash("The role couldn't be changed: " + error.message);
-      loadPeople();
+      if (error) flash(t("The role couldn't be changed: ") + error.message);
+      loadTeam();
     });
   }
 
@@ -801,8 +1222,9 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
     const cite = (s) => s.replace(/\[\[doc:([0-9a-f-]{36})(?:\|p(\d+))?\]\]/g, (m, id, pg) => {
       const r = byId(id);
       if (!r) return "";
-      const label = (r.title.length > 28 ? r.title.slice(0, 26) + "…" : r.title) + (pg ? " · p." + pg : "");
-      return `<a class="cite" href="${esc(hrefOf(r, pg))}" target="_blank" rel="noopener" title="${esc(r.title)}">${esc(label)}</a>`;
+      const title = L(r, "title");
+      const label = (title.length > 28 ? title.slice(0, 26) + "…" : title) + (pg ? " · p." + pg : "");
+      return `<a class="cite" href="${esc(hrefOf(r, pg))}" target="_blank" rel="noopener" title="${esc(title)}">${esc(label)}</a>`;
     });
     const inline = (s) => cite(esc(s).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>"));
     const out = []; let list = null;
@@ -825,16 +1247,17 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
   function addMsg(role, text) {
     const el = document.createElement("div");
     el.className = "msg " + (role === "user" ? "user" : "bot");
+    el.dir = "auto";
     if (role === "user") el.textContent = text; else el.innerHTML = mdToHtml(text);
     $("log").appendChild(el);
     return el;
   }
   function renderChat() {
     $("log").innerHTML = "";
-    for (const t of S.turns) addMsg(t.role, t.content);
+    for (const x of S.turns) addMsg(x.role, x.content);
     const sug = $("suggest");
     sug.innerHTML = ""; sug.hidden = S.turns.length > 0;
-    for (const s of SUGGESTIONS) {
+    for (const s of SUGGESTIONS[LANG]) {
       const b = document.createElement("button");
       b.type = "button"; b.textContent = s;
       b.onclick = () => { $("ask-input").value = s; send(); };
@@ -843,10 +1266,10 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
   }
   function renderScope() {
     const sel = $("scope-sel"), cur = sel.value;
-    sel.innerHTML = `<option value="">All documents</option>` + S.resources.filter((r) => r.has_text).map((r) => `<option value="${esc(r.id)}">${esc(r.title)}</option>`).join("");
+    sel.innerHTML = `<option value="">${t("All documents")}</option>` + S.resources.filter((r) => r.has_text).map((r) => `<option value="${esc(r.id)}">${esc(L(r, "title"))}</option>`).join("");
     sel.value = byId(cur) ? cur : "";
   }
-  function autosize() { const t = $("ask-input"); t.style.height = "auto"; t.style.height = Math.min(160, t.scrollHeight) + "px"; }
+  function autosize() { const x = $("ask-input"); x.style.height = "auto"; x.style.height = Math.min(160, x.scrollHeight) + "px"; }
   $("ask-input").addEventListener("input", autosize);
   $("ask-input").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(); } });
   $("ask-form").onsubmit = (e) => { e.preventDefault(); send(); };
@@ -863,13 +1286,13 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
     S.turns.push({ role: "user", content: text });
     addMsg("user", text);
     const bubble = addMsg("bot", "");
-    bubble.innerHTML = `<span class="status">Searching the documents…</span>`;
+    bubble.innerHTML = `<span class="status">${t("Searching the documents…")}</span>`;
     bubble.scrollIntoView({ block: "nearest", behavior: "smooth" });
     try {
       await signUrls(false);
       const { data, error } = await sb.functions.invoke("ask", { body: { messages: S.turns.slice(-12), scope: $("scope-sel").value || null } });
       if (error) {
-        let msg = "The assistant couldn't be reached. Try again in a moment.";
+        let msg = t("The assistant couldn't be reached. Try again in a moment.");
         try { const body = await error.context.json(); if (body?.error) msg = body.error; } catch {}
         throw new Error(msg);
       }
@@ -891,94 +1314,116 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
   const rid = () => Math.random().toString(36).slice(2, 10);
   const skey = (m, s) => m.id + ":" + s.id;
   const isDone = (m, s) => !!(T.progress.done || {})[skey(m, s)];
-  const stats = (m) => {
+  const stats = (m, p) => {
+    const done = (p || T.progress).done || {};
     const steps = m.steps || [];
-    const d = steps.filter((s) => isDone(m, s)).length;
+    const d = steps.filter((s) => done[skey(m, s)]).length;
     return { n: steps.length, d, complete: steps.length > 0 && d === steps.length, started: d > 0 };
   };
-  const locked = (i) => i > 0 && !stats(T.modules[i - 1]).complete && !S.isEditor;
+  const locked = (i) => i > 0 && !stats(T.modules[i - 1]).complete && !S.isStaff;
   const pad = (n) => String(n).padStart(2, "0");
+  // Quiz steps hold a list of questions. Older steps had one question and are read the same way.
+  const questionsOf = (s) => Array.isArray(s.questions) ? s.questions : s.question ? [{ question: s.question, options: s.options || [] }] : [];
+  const passOf = (s) => Math.min(100, Math.max(1, Number(s.passMark) || 80));
+  const quizRow = (uid, m, s) => T.quiz.find((r) => r.user_id === uid && r.module_id === m.id && r.step_id === s.id);
+  const findStep = (mid, sid) => { const m = T.modules.find((x) => x.id === mid); return m ? { m, s: (m.steps || []).find((x) => x.id === sid) } : null; };
 
   function renderTraining() {
     if (T.editing) return;
     const root = $("training-root");
-    if (!T.loaded) { root.innerHTML = `<div class="empty"><p>Loading training…</p></div>`; return; }
+    if (!T.loaded) { root.innerHTML = `<div class="empty"><p>${t("Loading training…")}</p></div>`; return; }
     const m = T.open && T.modules.find((x) => x.id === T.open);
-    if (m) renderModule(root, m); else { T.open = null; renderModuleList(root); }
+    if (m) return renderModule(root, m);
+    T.open = null;
+    root.innerHTML = (S.isStaff ? `<div class="subnav" role="tablist">${[["modules", "Modules"], ["team", "Team progress"], ["edit", "Edit modules"]].map(([k, v]) =>
+      `<button type="button" role="tab" data-sub="${k}" aria-selected="${T.sub === k}">${t(v)}</button>`).join("")}</div>` : "") + `<div id="tr-body"></div>`;
+    root.querySelectorAll("[data-sub]").forEach((b) => b.onclick = () => { T.sub = b.dataset.sub; T.person = null; renderTraining(); });
+    const body = $("tr-body");
+    if (S.isStaff && T.sub === "team") return T.person ? renderPerson(body, T.person) : renderTeam(body);
+    if (S.isStaff && T.sub === "edit") return renderEditList(body);
+    renderModuleList(body);
   }
 
   function renderModuleList(root) {
     const total = T.modules.length;
     const doneCount = T.modules.filter((m) => stats(m).complete).length;
     root.innerHTML = `
-      <div class="tr-head">
-        <div><h2>Training</h2><p>Work through each module in order. Steps unlock one at a time, and your progress is saved to your account.</p></div>
-        ${S.isEditor ? `<button class="btn primary" type="button" data-new>New module</button>` : ""}
-      </div>
-      ${total ? `<p class="trsum">${doneCount} of ${total} module${total === 1 ? "" : "s"} complete</p>` : ""}
+      <div class="tr-head"><div><h2>${t("Training")}</h2><p>${t("Work through each module in order. Steps unlock one at a time, and your progress is saved to your account.")}</p></div></div>
+      ${total ? `<p class="trsum">${t("{d} of {n} modules complete", { d: doneCount, n: total })}</p>` : ""}
       <div class="mods"></div>
-      ${S.isEditor ? `<div class="panel" style="margin-top:28px"><h2>Team progress</h2><p class="hint">Everyone who has completed at least one step. Only editors see this.</p><div class="tablewrap" id="team"></div></div>` : ""}`;
-    const nb = root.querySelector("[data-new]");
-    if (nb) nb.onclick = () => startEdit(null);
+      ${S.isStaff ? "" : `<div class="stack" style="margin-top:32px" id="my-scores"></div>`}`;
     const grid = root.querySelector(".mods");
-    if (!total) {
-      grid.outerHTML = `<div class="empty"><h3>No training modules yet</h3><p>${S.isEditor ? "Create the first module with New module. Link steps to documents in the Library, add practice tasks and quiz questions." : "Modules will appear here once your supervisor sets them up."}</p></div>`;
-    }
+    if (!total) grid.outerHTML = `<div class="empty"><h3>${t("No training modules yet")}</h3><p>${S.isStaff ? t("Create the first module in Edit modules.") : t("Modules will appear here once your supervisor sets them up.")}</p></div>`;
     T.modules.forEach((m, i) => {
       const st = stats(m), lk = locked(i);
       const card = document.createElement("article");
       card.className = "mod" + (lk ? " locked" : " open");
-      const pill = st.complete ? `<span class="pill done">Completed</span>` : lk ? `<span class="pill">Locked</span>` : st.started ? `<span class="pill prog">In progress</span>` : `<span class="pill">Not started</span>`;
+      const pill = st.complete ? `<span class="pill done">${t("Completed")}</span>` : lk ? `<span class="pill">${t("Locked")}</span>` : st.started ? `<span class="pill prog">${t("In progress")}</span>` : `<span class="pill">${t("Not started")}</span>`;
       const doneAt = (T.progress.modules_done || {})[m.id];
+      const desc = L(m, "description");
       card.innerHTML = `
-        <div class="row"><span class="eyebrow">Module ${pad(i + 1)}</span>${pill}</div>
-        <h3>${esc(m.title)}</h3>
-        ${m.description ? `<p>${esc(m.description)}</p>` : ""}
+        <div class="row"><span class="eyebrow">${t("Module {n}", { n: pad(i + 1) })}</span>${pill}</div>
+        <h3>${esc(L(m, "title"))}</h3>
+        ${desc ? `<p>${esc(desc)}</p>` : ""}
         <div class="foot">
           <div class="bar"><i style="width:${st.n ? (st.d / st.n) * 100 : 0}%"></i></div>
-          <div class="row"><span class="small">${st.d} of ${st.n} steps${st.complete && doneAt ? " · " + fmtDate(doneAt) : ""}</span>
-          ${lk ? `<span class="small">Finish module ${pad(i)} first</span>` : ""}
-          ${S.isEditor ? `<span class="actions"><button class="iconbtn" type="button" data-up aria-label="Move up" ${i === 0 ? "disabled" : ""}>↑</button><button class="iconbtn" type="button" data-down aria-label="Move down" ${i === total - 1 ? "disabled" : ""}>↓</button><button class="iconbtn" type="button" data-edit>Edit</button></span>` : ""}</div>
+          <div class="row"><span class="small">${t("{d} of {n} steps", { d: st.d, n: st.n })}${st.complete && doneAt ? " · " + fmtDate(doneAt) : ""}</span>
+          ${lk ? `<span class="small">${t("Finish module {n} first", { n: pad(i) })}</span>` : ""}</div>
         </div>`;
       if (!lk) {
         card.tabIndex = 0;
         const go = () => { T.open = m.id; renderTraining(); window.scrollTo({ top: 0 }); };
-        card.onclick = (e) => { if (!e.target.closest("button")) go(); };
+        card.onclick = go;
         card.onkeydown = (e) => { if (e.key === "Enter" && e.target === card) go(); };
-      }
-      if (S.isEditor) {
-        card.querySelector("[data-edit]").onclick = () => startEdit(m);
-        card.querySelector("[data-up]").onclick = () => swapOrder(i, i - 1);
-        card.querySelector("[data-down]").onclick = () => swapOrder(i, i + 1);
       }
       grid.appendChild(card);
     });
-    if (S.isEditor) renderTeam();
+    const mine = root.querySelector("#my-scores");
+    if (mine) {
+      mine.innerHTML = `
+        <div class="panel"><h2>${t("My scores")}</h2>
+          <h3 style="font-size:16px">${t("Quiz results")}</h3>${quizTable(S.user.id, false)}
+          <h3 style="font-size:16px;margin-top:8px">${t("Supervisor assessments")}</h3>${assessTable(T.assess.filter((a) => a.vaccinator_id === S.user.id), false)}
+        </div>`;
+    }
   }
 
-  async function swapOrder(a, b) {
-    const A = T.modules[a], B = T.modules[b];
-    if (!A || !B) return;
-    await sb.from("modules").update({ sort_order: B.sort_order }).eq("id", A.id);
-    await sb.from("modules").update({ sort_order: A.sort_order }).eq("id", B.id);
-    loadModules();
+  function quizTable(uid, withAttempts) {
+    const rows = T.quiz.filter((r) => r.user_id === uid).map((r) => ({ r, f: findStep(r.module_id, r.step_id) })).filter((x) => x.f && x.f.s);
+    if (!rows.length) return `<p class="hint" style="margin:0">${t("No quizzes taken yet.")}</p>`;
+    rows.sort((a, b) => T.modules.indexOf(a.f.m) - T.modules.indexOf(b.f.m));
+    return `<div class="tablewrap"><table class="team"><thead><tr><th>${t("Module")}</th><th>${t("Quiz")}</th><th>${t("Best score")}</th><th>${t("Result")}</th>${withAttempts ? `<th>${t("Attempts")}</th>` : ""}<th>${t("Last attempt")}</th></tr></thead><tbody>${rows.map(({ r, f }) => `
+      <tr><td class="wrap">${esc(L(f.m, "title"))}</td><td class="wrap">${esc(L(f.s, "title"))}</td>
+      <td><span class="score ${r.passed ? "pass" : "fail"}">${r.best}%</span></td>
+      <td>${r.passed ? `<span class="pill done">${t("Passed")}</span>` : `<span class="pill fail">${t("Not passed yet")}</span>`}</td>
+      ${withAttempts ? `<td class="num">${r.attempts}</td>` : ""}<td class="num">${fmtDate(r.last_at)}</td></tr>`).join("")}</tbody></table></div>`;
+  }
+
+  function assessTable(list, canDelete) {
+    if (!list.length) return `<p class="hint" style="margin:0">${t("No assessments yet.")}</p>`;
+    return `<div class="tablewrap"><table class="team"><thead><tr><th>${t("Date")}</th><th>${t("Assessment")}</th><th>${t("Score")}</th><th>${t("By")}</th><th>${t("Comments")}</th><th>${t("File")}</th>${canDelete ? "<th></th>" : ""}</tr></thead><tbody>${list.map((a) => `
+      <tr><td class="num">${fmtDate(a.assessed_on)}</td><td class="wrap">${esc(a.title)}</td><td><span class="score">${a.score}</span><span class="small"> / 100</span></td>
+      <td>${esc(a.assessor_name || "")}</td><td class="wrap" dir="auto">${esc(a.comments || "")}</td>
+      <td>${a.file_path && S.aurls[a.file_path] ? `<a href="${esc(S.aurls[a.file_path])}" target="_blank" rel="noopener">${t("Open file")}</a>` : ""}</td>
+      ${canDelete ? `<td><button class="btn danger" type="button" data-adel="${esc(a.id)}">${t("Delete")}</button></td>` : ""}</tr>`).join("")}</tbody></table></div>`;
   }
 
   function renderModule(root, m) {
     const i = T.modules.indexOf(m);
-    if (locked(i)) { T.open = null; return renderModuleList(root); }
+    if (locked(i)) { T.open = null; return renderTraining(); }
     const st = stats(m), steps = m.steps || [];
     const cur = steps.findIndex((s) => !isDone(m, s));
     const next = T.modules[i + 1];
+    const desc = L(m, "description");
     root.innerHTML = `
-      <button class="btn" type="button" data-back>← All modules</button>
+      <button class="btn" type="button" data-back>${t("← All modules")}</button>
       <div class="tr-head" style="margin-top:18px">
-        <div><span class="eyebrow">Module ${pad(i + 1)}</span><h2>${esc(m.title)}</h2>${m.description ? `<p>${esc(m.description)}</p>` : ""}</div>
-        ${S.isEditor ? `<button class="btn" type="button" data-edit>Edit module</button>` : ""}
+        <div><span class="eyebrow">${t("Module {n}", { n: pad(i + 1) })}</span><h2>${esc(L(m, "title"))}</h2>${desc ? `<p>${esc(desc)}</p>` : ""}</div>
+        ${S.isStaff ? `<button class="btn" type="button" data-edit>${t("Edit module")}</button>` : ""}
       </div>
       <div style="max-width:780px"><div class="bar"><i style="width:${st.n ? (st.d / st.n) * 100 : 0}%"></i></div>
-      <p class="small" style="margin:6px 0 0">${st.d} of ${st.n} steps complete</p></div>
-      ${st.complete ? `<div class="complete-card"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="var(--accent)"/><path d="M12 20.5l5.5 5.5L28.5 15" fill="none" stroke="var(--accent-ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><div><strong>Module complete</strong><span>Finished ${fmtDate((T.progress.modules_done || {})[m.id])}. ${next ? "The next module is now unlocked." : "You've completed every module."}</span></div>${next ? `<button class="btn primary" type="button" data-next style="margin-left:auto">Next module</button>` : ""}</div>` : ""}
+      <p class="small" style="margin:6px 0 0">${t("{d} of {n} steps complete", { d: st.d, n: st.n })}</p></div>
+      ${st.complete ? `<div class="complete-card"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="var(--accent)"/><path d="M12 20.5l5.5 5.5L28.5 15" fill="none" stroke="var(--accent-ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><div><strong>${t("Module complete")}</strong><span>${t("Finished {d}.", { d: fmtDate((T.progress.modules_done || {})[m.id]) })} ${next ? t("The next module is now unlocked.") : t("You've completed every module.")}</span></div>${next ? `<button class="btn primary" type="button" data-next>${t("Next module")}</button>` : ""}</div>` : ""}
       <ol class="track"></ol>`;
     root.querySelector("[data-back]").onclick = () => { T.open = null; renderTraining(); };
     const eb = root.querySelector("[data-edit]"); if (eb) eb.onclick = () => startEdit(m);
@@ -989,50 +1434,83 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
       const li = document.createElement("li");
       li.className = "step " + (done ? "done" : current ? "current" : "locked");
       const r = s.resourceId ? byId(s.resourceId) : null;
+      const qr = s.kind === "quiz" ? quizRow(S.user.id, m, s) : null;
       li.innerHTML = `
         <div class="dot" aria-hidden="true">${done ? "✓" : j + 1}</div>
-        <div style="min-width:0"><div class="shead"><h3>${esc(s.title)}</h3><span class="kind">${KINDS[s.kind] || "Step"}${done ? " · done " + fmtDate(T.progress.done[skey(m, s)]) : ""}</span></div></div>`;
+        <div style="min-width:0"><div class="shead"><h3>${esc(L(s, "title"))}</h3><span class="kind">${t(KINDS[s.kind] || "Step")}${done ? " · " + t("done {d}", { d: fmtDate(T.progress.done[skey(m, s)]) }) : ""}${qr ? " · " + t("best score {s}%", { s: qr.best }) : ""}</span></div></div>`;
       const col = li.lastElementChild;
-      if (done && r) col.appendChild(openLink(r, null, "Review: " + r.title, "small"));
+      if (done && r) col.appendChild(openLink(r, null, t("Review: {t}", { t: L(r, "title") }), "small"));
       if (current) col.appendChild(stepBody(m, s, r));
       track.appendChild(li);
     });
-    if (!steps.length) track.outerHTML = `<div class="empty" style="margin-top:20px"><p>This module has no steps yet.</p></div>`;
+    if (!steps.length) track.outerHTML = `<div class="empty" style="margin-top:20px"><p>${t("This module has no steps yet.")}</p></div>`;
   }
 
   function stepBody(m, s, r) {
     const box = document.createElement("div");
     box.className = "sbody";
-    box.innerHTML = `${s.instructions ? `<p class="instr">${esc(s.instructions)}</p>` : ""}<div data-res></div><div data-act></div>`;
-    if (s.resourceId) {
-      if (r) box.querySelector("[data-res]").appendChild(openLink(r, null, (s.kind === "watch" ? "Watch: " : "Open: ") + r.title));
-      else box.querySelector("[data-res]").innerHTML = `<p class="small">The linked document was removed from the Library.</p>`;
-    }
+    const instr = L(s, "instructions");
+    box.innerHTML = `${instr ? `<p class="instr">${esc(instr)}</p>` : ""}<div data-res></div><div data-act></div>`;
     const act = box.querySelector("[data-act]");
-    const markBtn = (enabled) => `<button class="btn primary" type="button" data-mark ${enabled ? "" : "disabled"}>Mark as done</button>`;
+    function unlock() {
+      const mb = act.querySelector("[data-mark]");
+      if (mb) mb.disabled = false;
+      act.querySelector("[data-hint]")?.remove();
+    }
+    if (s.resourceId && s.kind !== "quiz") {
+      const res = box.querySelector("[data-res]");
+      if (r) {
+        const md = mediaEl(r, unlock);
+        if (md) res.appendChild(md);
+        if (!md || r.content_type?.startsWith("image/")) {
+          const a = openLink(r, null, t(s.kind === "watch" ? "Watch: {t}" : "Open: {t}", { t: L(r, "title") }));
+          a.addEventListener("click", unlock);
+          if (md) a.style.marginTop = "8px";
+          res.appendChild(a);
+        }
+      } else res.innerHTML = `<p class="small">${t("The linked document was removed from the Library.")}</p>`;
+    } else if (!s.resourceId) box.querySelector("[data-res]").remove();
+    const markBtn = (enabled) => `<button class="btn primary" type="button" data-mark ${enabled ? "" : "disabled"}>${t("Mark as done")}</button>`;
     if (s.kind === "quiz") {
-      act.innerHTML = `
-        <p style="margin:0 0 10px;font-weight:600">${esc(s.question)}</p>
-        <div class="opts">${(s.options || []).map((o, k) => `<label><input type="radio" name="q-${esc(s.id)}" value="${k}"><span>${esc(o)}</span></label>`).join("")}</div>
-        <div class="actions" style="justify-content:flex-start;margin-top:12px"><button class="btn primary" type="button" data-check>Check answer</button></div>
-        <p class="feedback" data-fb hidden></p>`;
-      act.querySelector("[data-check]").onclick = async () => {
-        const sel = act.querySelector("input:checked");
+      const qs = questionsOf(s);
+      act.innerHTML = qs.map((q, qi) => `
+        <div class="qblock" data-q="${qi}">
+          <p class="qtext">${qs.length > 1 ? `<span class="small">${t("Question {n} of {total}", { n: qi + 1, total: qs.length })}</span><br>` : ""}${esc(q.question)}</p>
+          <div class="opts">${(q.options || []).map((o, k) => `<label><input type="radio" name="q-${esc(s.id)}-${qi}" value="${k}"><span>${esc(o)}</span></label>`).join("")}</div>
+        </div>`).join("") + `
+        <p class="small" style="margin:0 0 10px">${t("Pass mark: {p}%", { p: passOf(s) })}</p>
+        <div class="actions" style="justify-content:flex-start"><button class="btn primary" type="button" data-check>${t("Submit answers")}</button></div>
+        <p class="feedback" data-fb hidden style="margin-top:10px"></p>`;
+      const btn = act.querySelector("[data-check]");
+      btn.onclick = async () => {
         const fb = act.querySelector("[data-fb]");
-        if (!sel) { fb.hidden = false; fb.textContent = "Choose an answer first."; return; }
-        const { data: correct, error } = await sb.rpc("check_quiz_answer", { module_id: m.id, step_id: s.id, choice: Number(sel.value) });
-        if (error) { fb.hidden = false; fb.textContent = "Your answer couldn't be checked. Try again."; return; }
-        if (correct) completeStep(m, s);
-        else { fb.hidden = false; fb.textContent = r ? `Not quite. Review “${r.title}” and try again.` : "Not quite. Read the question again and try another answer."; }
+        const choices = qs.map((q, qi) => { const c = act.querySelector(`input[name="q-${CSS.escape(s.id)}-${qi}"]:checked`); return c ? Number(c.value) : null; });
+        act.querySelectorAll(".qblock").forEach((b) => b.classList.remove("wrong"));
+        if (choices.some((c) => c === null)) { fb.hidden = false; fb.textContent = t("Answer every question first."); return; }
+        btn.disabled = true;
+        const { data, error } = await sb.rpc("submit_quiz", { p_module: m.id, p_step: s.id, p_choices: choices });
+        btn.disabled = false;
+        if (error || !data) { fb.hidden = false; fb.textContent = t("Your answers couldn't be checked. Try again."); return; }
+        // Refresh scores without redrawing, so the feedback below stays on screen.
+        await loadScores(true);
+        if (data.passed) return completeStep(m, s);
+        for (const w of data.wrong || []) act.querySelector(`.qblock[data-q="${w}"]`)?.classList.add("wrong");
+        fb.hidden = false;
+        fb.textContent = t("You scored {score}% ({c} of {n} correct). You need {p}% to pass. Look again at the questions marked in red and try again.", { score: data.score, c: data.correct, n: data.total, p: data.pass_mark })
+          + (r ? " " + t("Review “{t}” before trying again.", { t: L(r, "title") }) : "");
+        if (r && !act.querySelector("[data-review]")) {
+          const a = openLink(r, null, t("Open: {t}", { t: L(r, "title") }));
+          a.dataset.review = ""; a.style.marginTop = "8px";
+          fb.after(a);
+        }
       };
     } else if (s.kind === "task") {
-      act.innerHTML = `<label class="check"><input type="checkbox" data-cb> I've completed this task</label><div class="actions" style="justify-content:flex-start;margin-top:12px">${markBtn(false)}</div>`;
+      act.innerHTML = `<label class="check"><input type="checkbox" data-cb> ${t("I've completed this task")}</label><div class="actions" style="justify-content:flex-start;margin-top:12px">${markBtn(false)}</div>`;
       act.querySelector("[data-cb]").onchange = (e) => { act.querySelector("[data-mark]").disabled = !e.target.checked; };
     } else {
       const needsOpen = !!r;
-      act.innerHTML = `<div class="actions" style="justify-content:flex-start">${markBtn(!needsOpen)}</div>${needsOpen ? `<p class="small" style="margin:8px 0 0">Open the ${s.kind === "watch" ? "video" : "document"} to unlock this step.</p>` : ""}`;
-      const res = box.querySelector("[data-res] a");
-      if (res) res.addEventListener("click", () => { act.querySelector("[data-mark]").disabled = false; act.querySelector("p")?.remove(); });
+      const isVideo = r && (kindOf(r) === "VIDEO");
+      act.innerHTML = `<div class="actions" style="justify-content:flex-start">${markBtn(!needsOpen)}</div>${needsOpen ? `<p class="small" data-hint style="margin:8px 0 0">${t(isVideo ? "Play the video to unlock this step." : "Open the document to unlock this step.")}</p>` : ""}`;
     }
     const mb = act.querySelector("[data-mark]");
     if (mb) mb.onclick = () => { mb.disabled = true; completeStep(m, s); };
@@ -1046,83 +1524,277 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
     if ((m.steps || []).every((x) => done[skey(m, x)])) modules_done[m.id] = now;
     const row = { user_id: S.user.id, done, modules_done, updated_at: now };
     const { error } = await sb.from("progress").upsert(row);
-    if (error) flash("Your progress couldn't be saved. Check your connection and try again.");
+    if (error) flash(t("Your progress couldn't be saved. Check your connection and try again."));
     else T.progress = row;
     renderTraining();
-    if (S.isEditor) loadTeam();
+    if (S.isStaff) loadTeam();
   }
 
-  function renderTeam() {
-    const box = $("team");
-    if (!box) return;
-    const people = T.all.filter((p) => Object.keys(p.done || {}).length);
-    if (!people.length) { box.innerHTML = `<p class="hint" style="margin:0">No one has started yet.</p>`; return; }
-    const names = Object.fromEntries(S.people.map((p) => [p.id, p.full_name || p.email]));
-    const head = `<tr><th>Vaccinator</th>${T.modules.map((m, i) => `<th title="${esc(m.title)}">M${pad(i + 1)}</th>`).join("")}<th>Modules done</th><th>Last activity</th></tr>`;
-    const rows = people.map((p) => {
-      const cells = T.modules.map((m) => {
-        const n = (m.steps || []).length, d = (m.steps || []).filter((s) => (p.done || {})[skey(m, s)]).length;
-        return n && d === n ? `<td class="num yes">✓</td>` : `<td class="num">${d}/${n}</td>`;
-      }).join("");
-      const md = T.modules.filter((m) => (p.modules_done || {})[m.id]).length;
-      return `<tr><td>${esc(names[p.user_id] || "Someone")}</td>${cells}<td class="num">${md} of ${T.modules.length}</td><td class="num">${fmtDate(p.updated_at)}</td></tr>`;
-    }).join("");
-    box.innerHTML = `<table class="team"><thead>${head}</thead><tbody>${rows}</tbody></table>`;
+  /* team progress (supervisors and admins) */
+  const vaccinators = () => S.people.filter((p) => p.role === "vaccinator");
+  function summary(uid) {
+    const p = T.all.find((x) => x.user_id === uid) || { done: {}, modules_done: {} };
+    const mids = new Set(T.modules.map((m) => m.id));
+    const q = T.quiz.filter((r) => r.user_id === uid && mids.has(r.module_id));
+    const as = T.assess.filter((a) => a.vaccinator_id === uid);
+    const times = [p.updated_at, ...q.map((r) => r.last_at), ...as.map((a) => a.created_at)].filter(Boolean).sort();
+    return {
+      p, q, as,
+      modsDone: T.modules.filter((m) => (p.modules_done || {})[m.id]).length,
+      quizAvg: avg(q.map((r) => r.best)),
+      latest: as[0] || null,
+      assessAvg: avg(as.map((a) => a.score)),
+      last: times.length ? times[times.length - 1] : null
+    };
+  }
+
+  function renderTeam(root) {
+    const people = vaccinators();
+    root.innerHTML = `
+      <div class="tr-head"><div><h2>${t("Team progress")}</h2><p>${t("Every vaccinator's training, quiz scores and supervisor assessments. Click a name to see details or add an assessment.")}</p></div>
+      ${people.length ? `<button class="btn" type="button" data-csv>${t("Download (Excel)")}</button>` : ""}</div>
+      <div class="panel" style="padding:8px 8px"><div class="tablewrap" id="team"></div></div>`;
+    const box = root.querySelector("#team");
+    if (!people.length) { box.innerHTML = `<p class="hint" style="margin:12px">${t("No vaccinators have signed up yet.")}</p>`; return; }
+    box.innerHTML = `<table class="team"><thead><tr><th>${t("Vaccinator")}</th><th>${t("Modules done")}</th><th>${t("Quiz average")}</th><th>${t("Latest assessment")}</th><th>${t("Last active")}</th></tr></thead><tbody>${people.map((p) => {
+      const s = summary(p.id);
+      return `<tr class="click" tabindex="0" data-pid="${esc(p.id)}">
+        <td><span class="link">${esc(p.full_name || p.email)}</span>${p.full_name ? `<div class="small">${esc(p.email || "")}</div>` : ""}</td>
+        <td class="num">${t("{d} of {n}", { d: s.modsDone, n: T.modules.length })}</td>
+        <td class="num">${pct(s.quizAvg)}</td>
+        <td class="num">${s.latest ? `${s.latest.score}/100 · ${fmtDate(s.latest.assessed_on)}` : "—"}</td>
+        <td class="num">${s.last ? fmtDate(s.last) : "—"}</td></tr>`;
+    }).join("")}</tbody></table>`;
+    box.querySelectorAll("[data-pid]").forEach((tr) => {
+      const go = () => { T.person = tr.dataset.pid; renderTraining(); window.scrollTo({ top: 0 }); };
+      tr.onclick = go;
+      tr.onkeydown = (e) => { if (e.key === "Enter") go(); };
+    });
+    root.querySelector("[data-csv]").onclick = downloadCsv;
+  }
+
+  function downloadCsv() {
+    const head = ["Name", "Email", "Modules done", "Modules total", ...T.modules.map((m, i) => `M${pad(i + 1)} ${m.title}`),
+      "Quiz average (%)", "Quizzes taken", "Latest assessment", "Latest assessment score", "Latest assessment date", "Assessment average", "Assessments", "Last active"];
+    const rows = [head];
+    for (const p of vaccinators()) {
+      const s = summary(p.id);
+      rows.push([p.full_name || "", p.email || "", s.modsDone, T.modules.length,
+        ...T.modules.map((m) => { const st = stats(m, s.p); return st.complete ? "Done" : `${st.d}/${st.n}`; }),
+        s.quizAvg ?? "", s.q.length, s.latest?.title || "", s.latest?.score ?? "", s.latest?.assessed_on || "",
+        s.assessAvg ?? "", s.as.length, s.last ? s.last.slice(0, 10) : ""]);
+    }
+    const cell = (v) => {
+      let x = String(v ?? "");
+      if (/^[=+\-@]/.test(x)) x = "'" + x;
+      return /[",\n\r]/.test(x) ? `"${x.replace(/"/g, '""')}"` : x;
+    };
+    const csv = "﻿" + rows.map((r) => r.map(cell).join(",")).join("\r\n");
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+    a.download = `team-progress-${today()}.csv`;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  }
+
+  function renderPerson(root, pid) {
+    const p = S.people.find((x) => x.id === pid);
+    if (!p) { T.person = null; return renderTeam(root); }
+    const s = summary(pid);
+    root.innerHTML = `
+      <button class="btn" type="button" data-back>${t("← Team progress")}</button>
+      <div class="tr-head" style="margin-top:18px"><div><span class="eyebrow">${t("Vaccinator")}</span><h2>${esc(p.full_name || p.email)}</h2><p>${esc(p.email || "")}</p></div></div>
+      <div class="tiles">
+        <div class="tile"><b>${s.modsDone}<span class="small"> / ${T.modules.length}</span></b><span>${t("Modules done")}</span></div>
+        <div class="tile"><b>${pct(s.quizAvg)}</b><span>${t("Quiz average")}</span></div>
+        <div class="tile"><b>${s.assessAvg == null ? "—" : s.assessAvg}</b><span>${t("Assessment average")}</span></div>
+        <div class="tile"><b>${s.as.length}</b><span>${t("Assessments")}</span></div>
+      </div>
+      <div class="stack">
+        <div class="panel"><h2>${t("Training progress")}</h2><div class="tablewrap" id="pp-mods"></div></div>
+        <div class="panel"><h2>${t("Quiz results")}</h2>${quizTable(pid, true)}</div>
+        <div class="panel"><h2>${t("Supervisor assessments")}</h2><div id="pp-assess">${assessTable(s.as, true)}</div></div>
+        <div class="panel"><h2>${t("Add an assessment")}</h2>
+          <form class="asform" id="as-form">
+            <label class="field wide" for="as-title"><span>${t("Assessment title")}</span><input id="as-title" required placeholder="${esc(t("e.g. Field observation, injection technique"))}"></label>
+            <label class="field" for="as-score"><span>${t("Score out of 100")}</span><input id="as-score" type="number" min="0" max="100" step="1" inputmode="numeric" required></label>
+            <label class="field" for="as-date"><span>${t("Date")}</span><input id="as-date" type="date" required value="${today()}" max="${today()}"></label>
+            <label class="field full" for="as-comments"><span>${t("Comments")}</span><textarea id="as-comments" rows="3" dir="auto"></textarea></label>
+            <label class="field full" for="as-file"><span>${t("Attach a file (optional)")}</span><input id="as-file" type="file"></label>
+            <p class="feedback full" id="as-err" hidden></p>
+            <div class="actions full"><button class="btn primary" type="submit" id="as-save">${t("Save assessment")}</button></div>
+          </form>
+        </div>
+      </div>`;
+    root.querySelector("[data-back]").onclick = () => { T.person = null; renderTraining(); };
+    root.querySelector("#pp-mods").innerHTML = T.modules.length ? `<table class="team"><thead><tr><th>${t("Module")}</th><th>${t("Steps")}</th><th>${t("Status")}</th><th>${t("Completed on")}</th></tr></thead><tbody>${T.modules.map((m, i) => {
+      const st = stats(m, s.p), at = (s.p.modules_done || {})[m.id];
+      return `<tr><td class="wrap"><span class="small">${pad(i + 1)}</span> ${esc(L(m, "title"))}</td><td class="num">${st.d}/${st.n}</td>
+        <td>${st.complete ? `<span class="pill done">${t("Completed")}</span>` : st.started ? `<span class="pill prog">${t("In progress")}</span>` : `<span class="pill">${t("Not started")}</span>`}</td>
+        <td class="num">${at ? fmtDate(at) : "—"}</td></tr>`;
+    }).join("")}</tbody></table>` : `<p class="hint" style="margin:0">${t("No training modules yet")}</p>`;
+    root.querySelectorAll("[data-adel]").forEach((b) => armDelete(b, t("Delete"), t("Confirm delete"), async () => {
+      const a = T.assess.find((x) => x.id === b.dataset.adel);
+      if (a?.file_path) await sb.storage.from(ABUCKET).remove([a.file_path]);
+      await sb.from("assessments").delete().eq("id", b.dataset.adel);
+      loadScores();
+    }));
+    root.querySelector("#as-form").onsubmit = async (e) => {
+      e.preventDefault();
+      const err = $("as-err"), btn = $("as-save");
+      const fail = (msg) => { err.hidden = false; err.textContent = msg; btn.disabled = false; btn.textContent = t("Save assessment"); };
+      const title = $("as-title").value.trim();
+      const score = Number($("as-score").value);
+      if (!title) return fail(t("Give the assessment a title."));
+      if ($("as-score").value === "" || !Number.isInteger(score) || score < 0 || score > 100) return fail(t("Enter a score from 0 to 100."));
+      err.hidden = true; btn.disabled = true; btn.textContent = t("Saving…");
+      let file_path = null, file_name = null;
+      const f = $("as-file").files[0];
+      if (f) {
+        if (f.size > MAX_BYTES) return fail(t("Over 50 MB. Compress it or split it into parts."));
+        file_path = `${pid}/${crypto.randomUUID()}/${safeName(f.name)}`;
+        const { error } = await sb.storage.from(ABUCKET).upload(file_path, f, { contentType: typeOf(f), upsert: false });
+        if (error) return fail(t("The assessment couldn't be saved: ") + error.message);
+        file_name = f.name;
+      }
+      const { error } = await sb.from("assessments").insert({
+        vaccinator_id: pid, assessor_id: S.user.id, assessor_name: S.me.full_name || S.user.email,
+        title, score, assessed_on: $("as-date").value || today(), comments: $("as-comments").value.trim() || null, file_path, file_name
+      });
+      if (error) {
+        if (file_path) await sb.storage.from(ABUCKET).remove([file_path]);
+        return fail(t("The assessment couldn't be saved: ") + error.message);
+      }
+      await loadScores();
+    };
+  }
+
+  /* edit modules (supervisors and admins) */
+  function renderEditList(root) {
+    const total = T.modules.length;
+    root.innerHTML = `
+      <div class="tr-head"><div><h2>${t("Edit modules")}</h2><p>${t("Create, edit and reorder the training modules. Vaccinators complete them in this order.")}</p></div>
+      <button class="btn primary" type="button" data-new>${t("New module")}</button></div>
+      <div class="panel" style="padding-block:4px" id="mlist"></div>`;
+    root.querySelector("[data-new]").onclick = () => startEdit(null);
+    const list = root.querySelector("#mlist");
+    if (!total) { list.innerHTML = `<p class="hint" style="margin:14px 0">${t("No modules yet. Click New module to create the first one.")}</p>`; return; }
+    T.modules.forEach((m, i) => {
+      const steps = m.steps || [];
+      const row = document.createElement("div");
+      row.className = "mrow";
+      row.innerHTML = `
+        <span class="eyebrow">${t("Module {n}", { n: pad(i + 1) })}</span>
+        <div><strong>${esc(L(m, "title"))}</strong><span class="small">${t("{n} steps", { n: steps.length })} · ${t("{n} quizzes", { n: steps.filter((s) => s.kind === "quiz").length })}</span></div>
+        <span class="actions"><button class="iconbtn" type="button" data-up aria-label="Move up" ${i === 0 ? "disabled" : ""}>↑</button><button class="iconbtn" type="button" data-down aria-label="Move down" ${i === total - 1 ? "disabled" : ""}>↓</button><button class="btn" type="button" data-edit>${t("Edit")}</button></span>`;
+      row.querySelector("[data-edit]").onclick = () => startEdit(m);
+      row.querySelector("[data-up]").onclick = () => swapOrder(i, i - 1);
+      row.querySelector("[data-down]").onclick = () => swapOrder(i, i + 1);
+      list.appendChild(row);
+    });
+  }
+
+  async function swapOrder(a, b) {
+    const A = T.modules[a], B = T.modules[b];
+    if (!A || !B) return;
+    // Give every module a distinct position, then swap the two.
+    const order = T.modules.map((m) => m.id);
+    [order[a], order[b]] = [order[b], order[a]];
+    await Promise.all(order.map((id, k) => sb.from("modules").update({ sort_order: k + 1 }).eq("id", id)));
+    loadModules();
   }
 
   /* module editor */
   async function startEdit(m) {
-    let answers = {};
+    const answers = {};
     if (m) {
-      const { data } = await sb.from("quiz_answers").select("step_id,answer").eq("module_id", m.id);
-      for (const a of data || []) answers[a.step_id] = a.answer;
+      const { data } = await sb.from("quiz_answers").select("*").eq("module_id", m.id);
+      for (const a of data || []) answers[a.step_id + ":" + (a.q ?? 0)] = a.answer;
     }
+    const toEdit = (s) => {
+      const e = { ...s };
+      if (s.kind === "quiz") {
+        e._qs = questionsOf(s).map((q, qi) => ({
+          question: q.question || "",
+          _opts: (q.options || []).map((o, k) => (k === answers[s.id + ":" + qi] ? "*" : "") + o).join("\n")
+        }));
+        e.passMark = passOf(s);
+      }
+      return e;
+    };
     T.editing = m
-      ? { id: m.id, title: m.title || "", description: m.description || "", sort_order: m.sort_order,
-          steps: (m.steps || []).map((s) => ({ ...s, _opts: (s.options || []).map((o, k) => (k === answers[s.id] ? "*" : "") + o).join("\n") })) }
-      : { id: null, title: "", description: "", steps: [{ id: rid(), kind: "read", title: "", instructions: "", _opts: "" }] };
+      ? { id: m.id, title: m.title || "", title_ur: m.title_ur || "", description: m.description || "", description_ur: m.description_ur || "", sort_order: m.sort_order,
+          steps: (m.steps || []).map(toEdit) }
+      : { id: null, title: "", title_ur: "", description: "", description_ur: "", steps: [{ id: rid(), kind: "read", title: "", instructions: "" }] };
+    show("training");
     renderEditor();
     window.scrollTo({ top: 0 });
   }
   function renderEditor() {
     const m = T.editing, root = $("training-root");
-    const resOpts = (sel) => `<option value="">None</option>` + S.resources.map((r) => `<option value="${esc(r.id)}" ${r.id === sel ? "selected" : ""}>${esc(r.title)} (${kindOf(r)})</option>`).join("");
+    const resOpts = (sel) => `<option value="">${t("None")}</option>` + S.resources.map((r) => `<option value="${esc(r.id)}" ${r.id === sel ? "selected" : ""}>${esc(L(r, "title"))} (${kindOf(r)})</option>`).join("");
     root.innerHTML = `
-      <button class="btn" type="button" data-cancel>← Back to modules</button>
-      <div class="panel" style="margin-top:18px;max-width:880px">
-        <h2>${m.id ? "Edit module" : "New module"}</h2>
-        <label class="field" for="me-title">Module title<input id="me-title" value="${esc(m.title)}" placeholder="e.g. Cold chain basics"></label>
-        <label class="field" for="me-desc">What vaccinators will learn<textarea id="me-desc" rows="2">${esc(m.description)}</textarea></label>
-        <h3 style="font-size:16px;margin-top:6px">Steps <span class="small">completed in this order</span></h3>
+      <button class="btn" type="button" data-cancel>${t("← Back to modules")}</button>
+      <div class="panel" style="margin-top:18px;max-width:900px">
+        <h2>${m.id ? t("Edit module") : t("New module")}</h2>
+        <div class="grid2">
+          <label class="field" for="me-title"><span>${t("Module title")}</span><input id="me-title" value="${esc(m.title)}" placeholder="${esc(t("e.g. Cold chain basics"))}"></label>
+          <label class="field" for="me-title-ur"><span>${t("Module title in Urdu (optional)")}</span><input id="me-title-ur" value="${esc(m.title_ur)}" lang="ur" dir="rtl"></label>
+          <label class="field" for="me-desc"><span>${t("What vaccinators will learn")}</span><textarea id="me-desc" rows="2">${esc(m.description)}</textarea></label>
+          <label class="field" for="me-desc-ur"><span>${t("What they will learn, in Urdu (optional)")}</span><textarea id="me-desc-ur" rows="2" lang="ur" dir="rtl">${esc(m.description_ur)}</textarea></label>
+        </div>
+        <h3 style="font-size:16px;margin-top:6px">${t("Steps")} <span class="small">${t("completed in this order")}</span></h3>
         <div class="sedits" id="me-steps"></div>
         <div class="actions" style="justify-content:flex-start">
-          <button class="btn" type="button" data-add="read">+ Read</button>
-          <button class="btn" type="button" data-add="watch">+ Watch</button>
-          <button class="btn" type="button" data-add="task">+ Practice task</button>
-          <button class="btn" type="button" data-add="quiz">+ Quiz</button>
+          <button class="btn" type="button" data-add="read">${t("+ Read")}</button>
+          <button class="btn" type="button" data-add="watch">${t("+ Watch")}</button>
+          <button class="btn" type="button" data-add="task">${t("+ Practice task")}</button>
+          <button class="btn" type="button" data-add="quiz">${t("+ Quiz")}</button>
         </div>
         <p class="feedback" id="me-err" hidden></p>
         <div class="actions" style="justify-content:space-between;border-top:1px solid var(--line);padding-top:14px">
-          ${m.id ? `<button class="btn danger" type="button" data-del>Delete module</button>` : "<span></span>"}
-          <span class="actions"><button class="btn" type="button" data-cancel>Cancel</button><button class="btn primary" type="button" data-save>Save module</button></span>
+          ${m.id ? `<button class="btn danger" type="button" data-del>${t("Delete module")}</button>` : "<span></span>"}
+          <span class="actions"><button class="btn" type="button" data-cancel>${t("Cancel")}</button><button class="btn primary" type="button" data-save>${t("Save module")}</button></span>
         </div>
       </div>`;
     $("me-title").oninput = (e) => { m.title = e.target.value; };
+    $("me-title-ur").oninput = (e) => { m.title_ur = e.target.value; };
     $("me-desc").oninput = (e) => { m.description = e.target.value; };
+    $("me-desc-ur").oninput = (e) => { m.description_ur = e.target.value; };
     const list = $("me-steps");
     m.steps.forEach((s, i) => {
+      if (s.kind === "quiz") { if (!s._qs || !s._qs.length) s._qs = [{ question: "", _opts: "" }]; if (s.passMark == null) s.passMark = 80; }
       const el = document.createElement("div");
       el.className = "sedit";
       el.innerHTML = `
-        <div class="shd"><strong class="small">Step ${i + 1}</strong>
-          <span class="actions"><button class="iconbtn" type="button" data-mv="-1" aria-label="Move up" ${i ? "" : "disabled"}>↑</button><button class="iconbtn" type="button" data-mv="1" aria-label="Move down" ${i < m.steps.length - 1 ? "" : "disabled"}>↓</button><button class="iconbtn" type="button" data-rm>Remove</button></span></div>
-        <label class="field" for="sk-${s.id}">Type<select id="sk-${s.id}" data-f="kind">${Object.entries(KINDS).map(([k, v]) => `<option value="${k}" ${k === s.kind ? "selected" : ""}>${v}</option>`).join("")}</select></label>
-        <label class="field" for="st-${s.id}">Step title<input id="st-${s.id}" data-f="title" value="${esc(s.title)}"></label>
-        <label class="field full" for="si-${s.id}">Instructions (optional)<textarea id="si-${s.id}" data-f="instructions" rows="2">${esc(s.instructions || "")}</textarea></label>
-        ${s.kind !== "task" ? `<label class="field full" for="sr-${s.id}">${s.kind === "quiz" ? "Document to review if wrong (optional)" : "Linked document or video"}<select id="sr-${s.id}" data-f="resourceId">${resOpts(s.resourceId)}</select></label>` : ""}
-        ${s.kind === "quiz" ? `
-          <label class="field full" for="sq-${s.id}">Question<input id="sq-${s.id}" data-f="question" value="${esc(s.question || "")}"></label>
-          <label class="field full" for="so-${s.id}">Answer options, one per line. Put * before the correct one.<textarea id="so-${s.id}" data-f="_opts" rows="4" placeholder="*Between +2 °C and +8 °C&#10;Below 0 °C&#10;Room temperature">${esc(s._opts || "")}</textarea></label>` : ""}`;
+        <div class="shd"><strong class="small">${t("Step {n}", { n: i + 1 })}</strong>
+          <span class="actions"><button class="iconbtn" type="button" data-mv="-1" aria-label="Move up" ${i ? "" : "disabled"}>↑</button><button class="iconbtn" type="button" data-mv="1" aria-label="Move down" ${i < m.steps.length - 1 ? "" : "disabled"}>↓</button><button class="iconbtn" type="button" data-rm>${t("Remove")}</button></span></div>
+        <label class="field" for="sk-${s.id}"><span>${t("Type")}</span><select id="sk-${s.id}" data-f="kind">${Object.entries(KINDS).map(([k, v]) => `<option value="${k}" ${k === s.kind ? "selected" : ""}>${t(v)}</option>`).join("")}</select></label>
+        <label class="field" for="st-${s.id}"><span>${t("Step title")}</span><input id="st-${s.id}" data-f="title" value="${esc(s.title)}"></label>
+        <label class="field full" for="stu-${s.id}"><span>${t("Step title in Urdu (optional)")}</span><input id="stu-${s.id}" data-f="title_ur" value="${esc(s.title_ur || "")}" lang="ur" dir="rtl"></label>
+        <label class="field" for="si-${s.id}"><span>${t("Instructions (optional)")}</span><textarea id="si-${s.id}" data-f="instructions" rows="2">${esc(s.instructions || "")}</textarea></label>
+        <label class="field" for="siu-${s.id}"><span>${t("Instructions in Urdu (optional)")}</span><textarea id="siu-${s.id}" data-f="instructions_ur" rows="2" lang="ur" dir="rtl">${esc(s.instructions_ur || "")}</textarea></label>
+        ${s.kind !== "task" ? `<label class="field ${s.kind === "quiz" ? "" : "full"}" for="sr-${s.id}"><span>${s.kind === "quiz" ? t("Document to review if wrong (optional)") : t("Linked document or video")}</span><select id="sr-${s.id}" data-f="resourceId">${resOpts(s.resourceId)}</select></label>` : ""}
+        ${s.kind === "quiz" ? `<label class="field" for="sp-${s.id}"><span>${t("Pass mark (%)")}</span><input id="sp-${s.id}" data-f="passMark" type="number" min="1" max="100" value="${esc(s.passMark)}"></label>` : ""}`;
+      if (s.kind === "quiz") {
+        s._qs.forEach((q, qi) => {
+          const qe = document.createElement("div");
+          qe.className = "qedit";
+          qe.innerHTML = `
+            <div class="shd"><strong class="small">${t("Question {n}", { n: qi + 1 })}</strong>${s._qs.length > 1 ? `<button class="iconbtn" type="button" data-qrm>${t("Remove")}</button>` : ""}</div>
+            <label class="field" for="sq-${s.id}-${qi}"><span>${t("Question")}</span><input id="sq-${s.id}-${qi}" data-qf="question" value="${esc(q.question)}"></label>
+            <label class="field" for="so-${s.id}-${qi}"><span>${t("Answer options, one per line. Put * before the correct one.")}</span><textarea id="so-${s.id}-${qi}" data-qf="_opts" rows="4" placeholder="*Between +2 °C and +8 °C&#10;Below 0 °C&#10;Room temperature">${esc(q._opts)}</textarea></label>`;
+          qe.querySelectorAll("[data-qf]").forEach((inp) => inp.addEventListener("input", () => { q[inp.dataset.qf] = inp.value; }));
+          const qr = qe.querySelector("[data-qrm]");
+          if (qr) qr.onclick = () => { s._qs.splice(qi, 1); renderEditor(); };
+          el.appendChild(qe);
+        });
+        const add = document.createElement("div");
+        add.className = "full";
+        add.innerHTML = `<button class="btn" type="button">${t("+ Add question")}</button>`;
+        add.firstElementChild.onclick = () => { s._qs.push({ question: "", _opts: "" }); renderEditor(); };
+        el.appendChild(add);
+      }
       el.querySelectorAll("[data-f]").forEach((inp) => {
         inp.addEventListener(inp.tagName === "SELECT" ? "change" : "input", () => {
           s[inp.dataset.f] = inp.value;
@@ -1138,47 +1810,50 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
       list.appendChild(el);
     });
     root.querySelectorAll("[data-add]").forEach((b) => b.onclick = () => {
-      m.steps.push({ id: rid(), kind: b.dataset.add, title: "", instructions: "", _opts: "" });
+      m.steps.push({ id: rid(), kind: b.dataset.add, title: "", instructions: "" });
       renderEditor();
     });
-    root.querySelectorAll("[data-cancel]").forEach((b) => b.onclick = () => { T.editing = null; renderTraining(); });
+    const leave = () => { T.editing = null; renderTraining(); };
+    root.querySelectorAll("[data-cancel]").forEach((b) => b.onclick = leave);
     root.querySelector("[data-save]").onclick = saveModule;
     const del = root.querySelector("[data-del]");
-    if (del) del.onclick = async () => {
-      if (!del.classList.contains("armed")) {
-        del.classList.add("armed"); del.textContent = "Confirm: delete module";
-        setTimeout(() => { del.classList.remove("armed"); del.textContent = "Delete module"; }, 4000);
-        return;
-      }
-      del.disabled = true;
+    if (del) armDelete(del, t("Delete module"), t("Confirm: delete module"), async () => {
       await sb.from("modules").delete().eq("id", m.id);
       T.editing = null; T.open = null;
       loadModules();
-    };
+    });
   }
   async function saveModule() {
     const m = T.editing, err = $("me-err");
     const fail = (msg) => { err.hidden = false; err.textContent = msg; };
-    if (!m.title.trim()) return fail("Give the module a title.");
-    if (!m.steps.length) return fail("Add at least one step.");
+    if (!m.title.trim()) return fail(t("Give the module a title."));
+    if (!m.steps.length) return fail(t("Add at least one step."));
     const steps = [], answers = [];
     for (const [i, s] of m.steps.entries()) {
-      if (!s.title.trim()) return fail(`Step ${i + 1} needs a title.`);
+      if (!s.title.trim()) return fail(t("Step {n} needs a title.", { n: i + 1 }));
       const out = { id: s.id, kind: s.kind, title: s.title.trim(), instructions: (s.instructions || "").trim() };
+      if ((s.title_ur || "").trim()) out.title_ur = s.title_ur.trim();
+      if ((s.instructions_ur || "").trim()) out.instructions_ur = s.instructions_ur.trim();
       if (s.resourceId && s.kind !== "task") out.resourceId = s.resourceId;
       if (s.kind === "quiz") {
-        const lines = (s._opts || "").split("\n").map((l) => l.trim()).filter(Boolean);
-        const correct = lines.map((l, k) => l.startsWith("*") ? k : -1).filter((k) => k >= 0);
-        if (!(s.question || "").trim()) return fail(`Step ${i + 1}: write the quiz question.`);
-        if (lines.length < 2) return fail(`Step ${i + 1}: give at least two answer options.`);
-        if (correct.length !== 1) return fail(`Step ${i + 1}: mark exactly one option with * as correct.`);
-        out.question = s.question.trim();
-        out.options = lines.map((l) => l.replace(/^\*\s*/, ""));
-        answers.push({ step_id: s.id, answer: correct[0] });
+        out.questions = [];
+        for (const [qi, q] of (s._qs || []).entries()) {
+          const at = { n: i + 1, q: qi + 1 };
+          const lines = (q._opts || "").split("\n").map((l) => l.trim()).filter(Boolean);
+          const correct = lines.map((l, k) => l.startsWith("*") ? k : -1).filter((k) => k >= 0);
+          if (!(q.question || "").trim()) return fail(t("Step {n}, question {q}: write the question.", at));
+          if (lines.length < 2) return fail(t("Step {n}, question {q}: give at least two answer options.", at));
+          if (correct.length !== 1) return fail(t("Step {n}, question {q}: mark exactly one option with * as correct.", at));
+          out.questions.push({ question: q.question.trim(), options: lines.map((l) => l.replace(/^\*\s*/, "")) });
+          answers.push({ step_id: s.id, q: qi, answer: correct[0] });
+        }
+        if (!out.questions.length) return fail(t("Step {n}, question {q}: write the question.", { n: i + 1, q: 1 }));
+        out.passMark = passOf(s);
       }
       steps.push(out);
     }
-    const body = { title: m.title.trim(), description: m.description.trim(), steps, updated_at: new Date().toISOString() };
+    const body = { title: m.title.trim(), title_ur: m.title_ur.trim() || null, description: m.description.trim(),
+      description_ur: m.description_ur.trim() || null, steps, updated_at: new Date().toISOString() };
     let id = m.id, error;
     if (id) ({ error } = await sb.from("modules").update(body).eq("id", id));
     else {
@@ -1187,11 +1862,11 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
       error = res.error; id = res.data?.id;
     }
     if (!error) {
-      // Correct answers live in a separate table that only editors can read.
-      await sb.from("quiz_answers").delete().eq("module_id", id);
-      if (answers.length) ({ error } = await sb.from("quiz_answers").insert(answers.map((a) => ({ ...a, module_id: id }))));
+      // Correct answers live in a separate table that vaccinators can't read.
+      ({ error } = await sb.from("quiz_answers").delete().eq("module_id", id));
+      if (!error && answers.length) ({ error } = await sb.from("quiz_answers").insert(answers.map((a) => ({ ...a, module_id: id }))));
     }
-    if (error) return fail("The module couldn't be saved: " + error.message);
+    if (error) return fail(t("The module couldn't be saved: ") + error.message);
     T.editing = null;
     loadModules();
   }
