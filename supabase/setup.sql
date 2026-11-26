@@ -504,29 +504,6 @@ create policy "Delete own answer files" on storage.objects
   for delete to authenticated using (
     bucket_id = 'submissions' and ((storage.foldername(name))[1] = auth.uid()::text or public.is_editor()));
 
--- ─── Example training module (edit or delete it in the app) ───────
-insert into public.modules (id, title, description, sort_order, steps)
-select '00000000-0000-4000-8000-000000000001',
-  'Example: Cold chain basics',
-  'Sample module to show how training works. Edit it to link your own SOP, or delete it.',
-  1,
-  '[
-    {"id":"s1read","kind":"read","title":"Read your cold chain SOP","instructions":"Read the storage and handling SOP for your facility. (Supervisors: link the SOP from the Library in Edit modules.)"},
-    {"id":"s2task","kind":"task","title":"Record the refrigerator temperature twice a day","instructions":"Read the thermometer at the start and end of your shift for one full week and write each reading on the temperature log."},
-    {"id":"s3quiz","kind":"quiz","title":"Check: cold chain","instructions":"","passMark":80,"questions":[
-      {"question":"At what temperature should most routine vaccines be stored in the refrigerator?","options":["Between +2 °C and +8 °C","Below 0 °C","Room temperature (about +25 °C)"]},
-      {"question":"When can you use a vial with a vaccine vial monitor (VVM)?","options":["When the inner square is lighter than the outer circle","When the inner square matches or is darker than the outer circle","Whenever the vial is within its expiry date"]}
-    ]}
-  ]'::jsonb
-where not exists (select 1 from public.modules);
-
-insert into public.quiz_answers (module_id, step_id, q, answer)
-select '00000000-0000-4000-8000-000000000001', 's3quiz', q, 0 from unnest(array[0, 1]) q
-where exists (select 1 from public.modules where id = '00000000-0000-4000-8000-000000000001'
-              and steps @> '[{"id":"s3quiz","passMark":80}]')
-  and not exists (select 1 from public.quiz_answers where module_id = '00000000-0000-4000-8000-000000000001')
-on conflict do nothing;
-
 -- ─── IPC module: pre-test, training, post-test (added once; edit or delete it in the app) ───
 -- The same 10 questions are used before and after the training so supervisors can see the change.
 do $$
@@ -575,3 +552,90 @@ begin
     from unnest(array['ipc-pre', 'ipc-post']) st, generate_series(1, 10) i
   on conflict do nothing;
 end $$;
+
+-- ─── Urdu for the IPC module (safe to re-run) ───
+-- Adds Urdu titles, instructions, questions and options. A question only gets its Urdu if its English text
+-- still matches and it has the same number of options; Urdu titles someone already typed are kept.
+do $$
+declare
+  mid constant uuid := '00000000-0000-4000-8000-000000000002';
+  ur constant jsonb := '{
+  "title_ur": "والدین سے بات چیت (IPC)",
+  "description_ur": "فکرمند یا ہچکچاتے والدین سے بات کرنا: توجہ سے سننا، گھر میں مرد اور عورت کا کردار، GALIDRAA، رکاوٹیں اور افواہیں۔ پہلے پری ٹیسٹ دیں، پھر تربیت مکمل کریں، پھر پوسٹ ٹیسٹ دیں۔",
+  "steps": {
+    "ipc-pre": { "title_ur": "پری ٹیسٹ", "instructions_ur": "تربیت سے پہلے ان 10 سوالوں کے جواب دیں۔ اس سے پتا چلتا ہے کہ آپ پہلے سے کتنا جانتے ہیں۔ یہ صرف ایک بار دیا جا سکتا ہے اور اس میں پاس یا فیل نہیں۔" },
+    "ipc-learn": { "title_ur": "IPC کی تربیت مکمل کریں", "instructions_ur": "IPC کے تربیتی سیشن میں شرکت کریں یا سپروائزر کا دیا ہوا IPC مواد پڑھیں یا دیکھیں، پھر «مکمل کر لیا» دبائیں۔ (سپروائزر: «ماڈیول بنائیں / بدلیں» میں اس مرحلے کے ساتھ IPC کی دستاویز یا ویڈیو لگائیں۔)" },
+    "ipc-post": { "title_ur": "پوسٹ ٹیسٹ", "instructions_ur": "وہی سوال جو پری ٹیسٹ میں تھے۔ اس میں پاس یا فیل نہیں: جواب جمع کرتے ہی آپ کا اسکور محفوظ ہو جائے گا اور ہر سوال کا درست جواب دکھا دیا جائے گا۔" }
+  },
+  "questions": [
+    {
+      "en": "A mother refuses vaccination because her first child developed fever after a previous dose. She is calm but firm. Her husband is present and silent.\nWhat should you do FIRST?",
+      "question_ur": "ایک ماں ٹیکہ لگوانے سے انکار کرتی ہیں کیونکہ پچھلی خوراک کے بعد ان کے پہلے بچے کو بخار ہو گیا تھا۔ وہ پُرسکون ہیں مگر اپنی بات پر قائم ہیں۔ ان کے شوہر بھی موجود ہیں مگر خاموش ہیں۔\nآپ کو سب سے پہلے کیا کرنا چاہیے؟",
+      "options_ur": ["سائنسی طور پر سمجھائیں کہ بخار کیوں ہوتا ہے اور ٹیکہ لگا دیں", "شوہر سے کہیں کہ وہ انہیں راضی کریں", "مشورہ دینے سے پہلے ان کی فکر سنیں اور ان کے تجربے کو تسلیم کریں", "انکار لکھ دیں اور آگے بڑھ جائیں"]
+    },
+    {
+      "en": "During a visit, the father interrupts repeatedly and insists the child should not be vaccinated. The mother looks hesitant but does not speak.\nWhat is the BEST action?",
+      "question_ur": "ملاقات کے دوران والد بار بار بات کاٹتے ہیں اور اصرار کرتے ہیں کہ بچے کو ٹیکہ نہیں لگنا چاہیے۔ ماں ہچکچاتی نظر آتی ہیں مگر کچھ نہیں بولتیں۔\nسب سے اچھا قدم کیا ہے؟",
+      "options_ur": ["صرف والد سے بات کریں کیونکہ فیصلہ وہی کرتے ہیں", "والد کا احترام کرتے ہوئے ماں کو نرمی سے اپنی بات کہنے کا موقع دیں", "جھگڑے سے بچنے کے لیے ملاقات ختم کر دیں", "انہیں بتائیں کہ ٹیکہ لگوانا لازمی ہے"]
+    },
+    {
+      "en": "A caregiver says: “I know vaccines are important, but I cannot come again and again. Every visit means missing daily wage work. Nobody helps us with transport or time.” She is calm, cooperative, and already understands vaccines are useful. She is not emotionally distressed.\nWhat is the BEST NEXT step in GALIDRAA?",
+      "question_ur": "ایک ماں کہتی ہیں: «مجھے پتا ہے ٹیکے ضروری ہیں، مگر میں بار بار نہیں آ سکتی۔ ہر بار آنے کا مطلب ہے دن کی دیہاڑی چھوڑنا۔ آنے جانے یا وقت کے لیے کوئی ہماری مدد نہیں کرتا۔» وہ پُرسکون ہیں، بات مان رہی ہیں، اور جانتی ہیں کہ ٹیکے فائدہ مند ہیں۔ وہ جذباتی طور پر پریشان نہیں ہیں۔\nGALIDRAA میں اگلا سب سے اچھا قدم کیا ہے؟",
+      "options_ur": ["ان کے جذبات تفصیل سے سمجھنے کے لیے اور سنیں", "فوراً تسلی دیں کہ ٹیکے ضروری ہیں", "اصل رکاوٹ پہچانیں اور اس کے عملی حل کی طرف بڑھیں", "ملاقات ختم کریں اور انہیں ڈیفالٹر لکھ دیں"]
+    },
+    {
+      "en": "Which behaviour MOST undermines trust?",
+      "question_ur": "کون سا رویہ اعتماد کو سب سے زیادہ نقصان پہنچاتا ہے؟",
+      "options_ur": ["ماں کی آنکھوں کی سطح پر بیٹھنا", "نرم لہجہ اور دوستانہ انداز رکھنا", "بات چیت کے دوران فون دیکھنا", "تصویروں یا چارٹ کی مدد لینا"]
+    },
+    {
+      "en": "A mother says: “I will come later when I get time.” On probing, she reveals she needs permission from elders at home.\nWhat barrier is this?",
+      "question_ur": "ایک ماں کہتی ہیں: «جب وقت ملے گا تب آ جاؤں گی۔» مزید پوچھنے پر وہ بتاتی ہیں کہ انہیں گھر کے بڑوں سے اجازت لینی پڑتی ہے۔\nیہ کون سی رکاوٹ ہے؟",
+      "options_ur": ["نظام کی رکاوٹ", "ماں کی معلومات کی کمی", "گھر کے ماحول / عورت ہونے کی وجہ سے رکاوٹ", "ویکسین نہ ہونے کا مسئلہ"]
+    },
+    {
+      "en": "A CHW keeps explaining vaccines without letting the caregiver speak. The caregiver becomes disengaged.\nWhat principle was violated?",
+      "question_ur": "ایک ہیلتھ ورکر (CHW) ٹیکوں کے بارے میں بولتا رہتا ہے اور ماں کو بات کرنے کا موقع نہیں دیتا۔ ماں کی دلچسپی ختم ہو جاتی ہے۔\nکون سا اصول ٹوٹا؟",
+      "options_ur": ["تصویروں یا چارٹ کا استعمال", "توجہ سے سننا اور سامنے والے کی ضرورت کے مطابق بات کرنا", "صحیح شیڈول بنانا", "ریکارڈ لکھنا"]
+    },
+    {
+      "en": "Which question BEST reflects effective IPC?",
+      "question_ur": "کون سا سوال اچھی بات چیت (IPC) کی سب سے اچھی مثال ہے؟",
+      "options_ur": ["«کیا آپ کو ٹیکوں کی سمجھ ہے؟»", "«آپ پچھلی بار کیوں نہیں آئیں؟»", "«آپ آخری بار کب آئی تھیں، اور آپ کو کس بات کی فکر تھی؟»", "«آپ کو بچہ وقت پر لانا چاہیے، ٹھیک ہے؟»"]
+    },
+    {
+      "en": "What is the purpose of “closing the feedback loop”?",
+      "question_ur": "«فیڈ بیک لوپ مکمل کرنے» کا مقصد کیا ہے؟",
+      "options_ur": ["صرف انکار کی رپورٹ کرنا", "علاقے کے لوگوں سے ملنے والی باتیں سپروائزر تک پہنچانا اور پھر جواب لوگوں کو واپس بتانا", "ملاقات کے بعد فارم بھرنا", "ٹیکہ مہم چلانا"]
+    },
+    {
+      "en": "A caregiver says vaccine causes infertility.\nWhat is the best response?",
+      "question_ur": "ایک ماں کہتی ہیں کہ ٹیکوں سے بانجھ پن ہو جاتا ہے۔\nسب سے اچھا جواب کیا ہے؟",
+      "options_ur": ["بات کو نظرانداز کریں اور ٹیکہ لگا دیں", "ہمدردی دکھائیں، صحیح معلومات دیں اور تسلی دیں", "غصے سے بحث کریں", "انکار لکھ دیں"]
+    },
+    {
+      "en": "Effective IPC MOST directly leads to:",
+      "question_ur": "اچھی بات چیت (IPC) کا سب سے سیدھا فائدہ کیا ہوتا ہے؟",
+      "options_ur": ["بغیر سمجھائے جلدی ٹیکہ لگانا", "اعتماد بڑھنا اور اگلی باری پر بچے کو وقت پر لانا", "ہیلتھ ورکرز کا کام کم ہونا", "ساری رکاوٹیں فوراً ختم ہو جانا"]
+    }
+  ]
+}';
+begin
+  update public.modules m set
+    title_ur = coalesce(nullif(m.title_ur, ''), ur->>'title_ur'),
+    description_ur = coalesce(nullif(m.description_ur, ''), ur->>'description_ur'),
+    steps = (
+      select jsonb_agg(coalesce(ur->'steps'->(s->>'id'), '{}'::jsonb) || (
+        case when s->>'kind' = 'quiz' and jsonb_typeof(s->'questions') = 'array' then
+          s || jsonb_build_object('questions', coalesce((
+            select jsonb_agg(case when z.u is not null and jsonb_array_length(z.u->'options_ur') = jsonb_array_length(x.q->'options')
+                                  then x.q || jsonb_build_object('question_ur', z.u->'question_ur', 'options_ur', z.u->'options_ur')
+                                  else x.q end order by x.i)
+              from jsonb_array_elements(s->'questions') with ordinality x(q, i)
+              left join lateral (select e as u from jsonb_array_elements(ur->'questions') e
+                                  where e->>'en' = x.q->>'question' limit 1) z on true), s->'questions'))
+        else s end) order by o)
+      from jsonb_array_elements(m.steps) with ordinality t(s, o))
+  where m.id = mid;
+end $$;
+-- ─── end of IPC Urdu ───
