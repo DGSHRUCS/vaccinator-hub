@@ -18,6 +18,28 @@ alter table public.profiles drop constraint if exists profiles_role_check;
 update public.profiles set role = 'admin' where role = 'editor';  -- the old "editor" role becomes admin
 alter table public.profiles add constraint profiles_role_check check (role in ('vaccinator', 'supervisor', 'admin'));
 
+-- Districts, UCs and centers that people choose from when they sign up.
+-- One row per center. Admins manage the list in Manage → Districts, UCs and centers.
+create table if not exists public.places (
+  id uuid primary key default gen_random_uuid(),
+  district text not null check (length(trim(district)) > 0),
+  uc text not null check (length(trim(uc)) > 0),
+  center text not null check (length(trim(center)) > 0),
+  district_ur text,
+  uc_ur text,
+  center_ur text,
+  created_at timestamptz not null default now(),
+  unique (district, uc, center)
+);
+
+-- Each person's phone number and center (which also gives their UC and district).
+alter table public.profiles add column if not exists phone text;
+alter table public.profiles add column if not exists place_id uuid references public.places on delete set null;
+-- Fixed site or outreach vaccinator.
+alter table public.profiles add column if not exists work_type text;
+alter table public.profiles drop constraint if exists profiles_work_type_check;
+alter table public.profiles add constraint profiles_work_type_check check (work_type in ('fixed', 'outreach'));
+
 -- True for supervisors and admins (they manage content and see everyone's training).
 create or replace function public.is_editor() returns boolean
 language sql stable security definer set search_path = public as $$
@@ -30,17 +52,46 @@ language sql stable security definer set search_path = public as $$
   select exists (select 1 from public.profiles where id = auth.uid() and role = 'admin');
 $$;
 
--- Every new account gets a profile. The very first account becomes an admin.
+-- Every new account gets a profile, with the name, phone and center chosen on the sign-up form.
+-- The very first account becomes an admin.
 create or replace function public.handle_new_user() returns trigger
 language plpgsql security definer set search_path = public as $$
+declare
+  pl uuid;
 begin
-  insert into public.profiles (id, email, full_name, role)
+  begin
+    pl := nullif(new.raw_user_meta_data->>'place_id', '')::uuid;
+  exception when others then
+    pl := null;
+  end;
+  if pl is not null and not exists (select 1 from public.places where id = pl) then pl := null; end if;
+  insert into public.profiles (id, email, full_name, phone, place_id, work_type, role)
   values (
     new.id, new.email, coalesce(new.raw_user_meta_data->>'full_name', ''),
+    nullif(left(trim(coalesce(new.raw_user_meta_data->>'phone', '')), 30), ''), pl,
+    case when new.raw_user_meta_data->>'work_type' in ('fixed', 'outreach') then new.raw_user_meta_data->>'work_type' end,
     case when exists (select 1 from public.profiles where role = 'admin') then 'vaccinator' else 'admin' end
   );
   return new;
 end $$;
+
+-- Supervisors and admins correct a person's phone number, center and type (fixed site or outreach).
+-- (Only admins can change roles; that uses the "Admins change roles" rule below.)
+drop function if exists public.set_person_details(uuid, text, uuid);
+create or replace function public.set_person_details(p_id uuid, p_phone text, p_place uuid, p_type text) returns void
+language plpgsql security definer set search_path = public as $$
+begin
+  if not public.is_editor() then
+    raise exception 'Only supervisors and admins can change this.';
+  end if;
+  update public.profiles
+     set phone = nullif(left(trim(coalesce(p_phone, '')), 30), ''), place_id = p_place,
+         work_type = case when p_type in ('fixed', 'outreach') then p_type end
+   where id = p_id;
+  if not found then raise exception 'That person was not found.'; end if;
+end $$;
+revoke execute on function public.set_person_details(uuid, text, uuid, text) from public, anon;
+grant execute on function public.set_person_details(uuid, text, uuid, text) to authenticated;
 
 drop trigger if exists on_auth_user_created on auth.users;
 create trigger on_auth_user_created after insert on auth.users
@@ -148,22 +199,33 @@ create table if not exists public.quiz_attempts (
   created_at timestamptz not null default now()
 );
 create index if not exists quiz_attempts_user_idx on public.quiz_attempts (user_id, module_id, step_id);
+alter table public.quiz_attempts add column if not exists choices int[];  -- the option picked for each question
 
--- Best score per person per quiz. Uses the reader's own security rules.
+-- Best and first score per person per quiz. Uses the reader's own security rules.
 create or replace view public.quiz_summary with (security_invoker = true) as
   select user_id, module_id, step_id,
-         max(score) as best, count(*)::int as attempts, bool_or(passed) as passed, max(created_at) as last_at
+         max(score) as best, count(*)::int as attempts, bool_or(passed) as passed, max(created_at) as last_at,
+         (array_agg(score order by created_at))[1] as first_score
   from public.quiz_attempts
   group by user_id, module_id, step_id;
 grant select on public.quiz_summary to authenticated;
 
 -- Scores a quiz on the server (so answers stay hidden), records the attempt and returns the result.
+-- A pre-test ("pretest": true on the step) is taken once, always counts as done, and doesn't reveal which answers were wrong.
 create or replace function public.submit_quiz(p_module uuid, p_step text, p_choices int[]) returns jsonb
 language plpgsql security definer set search_path = public as $$
 declare
-  v_total int; v_correct int; v_wrong int[]; v_pass int; v_score int; v_passed boolean;
+  v_total int; v_correct int; v_wrong int[]; v_pass int; v_score int; v_passed boolean; v_pre boolean;
 begin
   if auth.uid() is null then raise exception 'Sign in first'; end if;
+  select coalesce((s->>'pretest')::boolean, false) into v_pre
+    from public.modules m, jsonb_array_elements(m.steps) s
+   where m.id = p_module and s->>'id' = p_step;
+  v_pre := coalesce(v_pre, false);
+  if v_pre and exists (select 1 from public.quiz_attempts
+                        where user_id = auth.uid() and module_id = p_module and step_id = p_step) then
+    raise exception 'You have already taken this pre-test.';
+  end if;
   select count(*),
          count(*) filter (where a.answer = p_choices[a.q + 1]),
          coalesce(array_agg(a.q order by a.q) filter (where a.answer is distinct from p_choices[a.q + 1]), '{}')
@@ -176,14 +238,51 @@ begin
    where m.id = p_module and s->>'id' = p_step;
   v_pass := least(greatest(coalesce(v_pass, 80), 1), 100);
   v_score := round(100.0 * v_correct / v_total);
-  v_passed := v_score >= v_pass;
-  insert into public.quiz_attempts (user_id, module_id, step_id, score, correct, total, passed)
-  values (auth.uid(), p_module, p_step, v_score, v_correct, v_total, v_passed);
-  return jsonb_build_object('score', v_score, 'correct', v_correct, 'total', v_total,
-                            'passed', v_passed, 'pass_mark', v_pass, 'wrong', to_jsonb(v_wrong));
+  v_passed := v_pre or v_score >= v_pass;
+  insert into public.quiz_attempts (user_id, module_id, step_id, score, correct, total, passed, choices)
+  values (auth.uid(), p_module, p_step, v_score, v_correct, v_total, v_passed, p_choices[1:v_total]);
+  return jsonb_build_object('score', v_score, 'correct', v_correct, 'total', v_total, 'pretest', v_pre,
+                            'passed', v_passed, 'pass_mark', v_pass,
+                            'wrong', case when v_pre then '[]'::jsonb else to_jsonb(v_wrong) end);
 end $$;
 revoke execute on function public.submit_quiz(uuid, text, int[]) from public, anon;
 grant execute on function public.submit_quiz(uuid, text, int[]) to authenticated;
+
+-- Lets a vaccinator review their answers next to the correct options, but only once they've earned it:
+-- a normal quiz after they pass it (shows their latest try);
+-- a pre-test after they pass every other quiz in the module (shows their pre-test try).
+create or replace function public.quiz_review(p_module uuid, p_step text) returns jsonb
+language plpgsql stable security definer set search_path = public as $$
+declare
+  v_pre boolean; v_ok boolean; v_choices int[]; v_correct jsonb;
+begin
+  if auth.uid() is null then raise exception 'Sign in first'; end if;
+  select coalesce((s->>'pretest')::boolean, false) into v_pre
+    from public.modules m, jsonb_array_elements(m.steps) s
+   where m.id = p_module and s->>'id' = p_step and s->>'kind' = 'quiz';
+  if not found then raise exception 'Quiz not found'; end if;
+  if v_pre then
+    select bool_and(exists (select 1 from public.quiz_attempts a
+                             where a.user_id = auth.uid() and a.module_id = p_module and a.step_id = s->>'id' and a.passed))
+      into v_ok
+      from public.modules m, jsonb_array_elements(m.steps) s
+     where m.id = p_module and s->>'kind' = 'quiz' and not coalesce((s->>'pretest')::boolean, false);
+    select choices into v_choices from public.quiz_attempts
+     where user_id = auth.uid() and module_id = p_module and step_id = p_step order by created_at asc limit 1;
+    v_ok := coalesce(v_ok, true) and found;
+  else
+    v_ok := exists (select 1 from public.quiz_attempts
+                     where user_id = auth.uid() and module_id = p_module and step_id = p_step and passed);
+    select choices into v_choices from public.quiz_attempts
+     where user_id = auth.uid() and module_id = p_module and step_id = p_step order by created_at desc limit 1;
+  end if;
+  if not v_ok then raise exception 'Answers can be reviewed after you pass.'; end if;
+  select jsonb_agg(answer order by q) into v_correct
+    from public.quiz_answers where module_id = p_module and step_id = p_step;
+  return jsonb_build_object('choices', to_jsonb(v_choices), 'correct', coalesce(v_correct, '[]'::jsonb));
+end $$;
+revoke execute on function public.quiz_review(uuid, text) from public, anon;
+grant execute on function public.quiz_review(uuid, text) to authenticated;
 
 -- Supervisor assessments of a vaccinator, scored out of 100.
 create table if not exists public.assessments (
@@ -227,6 +326,14 @@ drop policy if exists "Editors change roles" on public.profiles;
 drop policy if exists "Admins change roles" on public.profiles;
 create policy "Admins change roles" on public.profiles
   for update to authenticated using (public.is_admin()) with check (public.is_admin());
+
+-- The sign-up page shows the list before anyone is signed in, so it can be read without signing in.
+alter table public.places enable row level security;
+drop policy if exists "Anyone reads places" on public.places;
+create policy "Anyone reads places" on public.places for select to anon, authenticated using (true);
+drop policy if exists "Admins manage places" on public.places;
+create policy "Admins manage places" on public.places
+  for all to authenticated using (public.is_admin()) with check (public.is_admin());
 
 drop policy if exists "Signed-in users read the library" on public.resources;
 create policy "Signed-in users read the library" on public.resources for select to authenticated using (true);
@@ -309,6 +416,93 @@ drop policy if exists "Editors delete assessment files" on storage.objects;
 create policy "Editors delete assessment files" on storage.objects
   for delete to authenticated using (bucket_id = 'assessments' and public.is_editor());
 
+-- ─── Answers vaccinators submit for a supervisor to mark ──────────
+-- One row per person per "Questions" step. Resubmitting after changes were asked for updates the same row.
+create table if not exists public.submissions (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null default auth.uid() references auth.users on delete cascade,
+  module_id uuid not null references public.modules on delete cascade,
+  step_id text not null,
+  answers jsonb not null default '{}',
+  status text not null default 'submitted' check (status in ('submitted', 'approved', 'returned')),
+  score int check (score between 0 and 100),
+  feedback text,
+  reviewer_id uuid references auth.users on delete set null,
+  reviewer_name text,
+  submitted_at timestamptz not null default now(),
+  reviewed_at timestamptz,
+  unique (user_id, module_id, step_id)
+);
+alter table public.submissions enable row level security;
+
+drop policy if exists "See own answers, editors see all" on public.submissions;
+create policy "See own answers, editors see all" on public.submissions
+  for select to authenticated using (user_id = auth.uid() or public.is_editor());
+-- Vaccinators can only submit for review; they can never mark or approve their own answers.
+drop policy if exists "Submit own answers" on public.submissions;
+create policy "Submit own answers" on public.submissions
+  for insert to authenticated with check (user_id = auth.uid() and status = 'submitted' and score is null and reviewer_id is null);
+drop policy if exists "Resubmit own answers" on public.submissions;
+create policy "Resubmit own answers" on public.submissions
+  for update to authenticated using (user_id = auth.uid() and status <> 'approved')
+  with check (user_id = auth.uid() and status = 'submitted' and score is null and reviewer_id is null);
+drop policy if exists "Editors mark answers" on public.submissions;
+create policy "Editors mark answers" on public.submissions
+  for update to authenticated using (public.is_editor()) with check (public.is_editor());
+drop policy if exists "Editors delete answers" on public.submissions;
+create policy "Editors delete answers" on public.submissions
+  for delete to authenticated using (public.is_editor());
+
+-- When a supervisor approves answers, mark that step (and the module, if it is now finished) as done
+-- in the vaccinator's progress. Undo it if an approval is withdrawn.
+create or replace function public.sync_submission_progress() returns trigger
+language plpgsql security definer set search_path = public as $$
+declare
+  k text := new.module_id::text || ':' || new.step_id;
+  all_done boolean;
+begin
+  if new.status = 'approved' and old.status is distinct from 'approved' then
+    insert into public.progress (user_id, done, modules_done, updated_at)
+    values (new.user_id, jsonb_build_object(k, now()), '{}', now())
+    on conflict (user_id) do update set done = public.progress.done || jsonb_build_object(k, now()), updated_at = now();
+  elsif new.status <> 'approved' and old.status = 'approved' then
+    update public.progress set done = done - k, updated_at = now() where user_id = new.user_id;
+  else
+    return new;
+  end if;
+  select coalesce(bool_and(p.done ? (new.module_id::text || ':' || (s->>'id'))), false) into all_done
+    from public.modules m
+    cross join jsonb_array_elements(m.steps) s
+    join public.progress p on p.user_id = new.user_id
+   where m.id = new.module_id;
+  update public.progress set modules_done = case
+      when all_done and not (modules_done ? new.module_id::text) then modules_done || jsonb_build_object(new.module_id::text, now())
+      when not all_done then modules_done - new.module_id::text
+      else modules_done end
+   where user_id = new.user_id;
+  return new;
+end $$;
+drop trigger if exists submissions_progress on public.submissions;
+create trigger submissions_progress after update on public.submissions
+  for each row execute function public.sync_submission_progress();
+
+-- Files and photos vaccinators upload as answers. Stored as <their id>/<random>/<file name>.
+insert into storage.buckets (id, name, public, file_size_limit)
+values ('submissions', 'submissions', false, 52428800)
+on conflict (id) do nothing;
+
+drop policy if exists "Open own answer files, editors open all" on storage.objects;
+create policy "Open own answer files, editors open all" on storage.objects
+  for select to authenticated using (
+    bucket_id = 'submissions' and (public.is_editor() or (storage.foldername(name))[1] = auth.uid()::text));
+drop policy if exists "Upload own answer files" on storage.objects;
+create policy "Upload own answer files" on storage.objects
+  for insert to authenticated with check (bucket_id = 'submissions' and (storage.foldername(name))[1] = auth.uid()::text);
+drop policy if exists "Delete own answer files" on storage.objects;
+create policy "Delete own answer files" on storage.objects
+  for delete to authenticated using (
+    bucket_id = 'submissions' and ((storage.foldername(name))[1] = auth.uid()::text or public.is_editor()));
+
 -- ─── Example training module (edit or delete it in the app) ───────
 insert into public.modules (id, title, description, sort_order, steps)
 select '00000000-0000-4000-8000-000000000001',
@@ -331,3 +525,52 @@ where exists (select 1 from public.modules where id = '00000000-0000-4000-8000-0
               and steps @> '[{"id":"s3quiz","passMark":80}]')
   and not exists (select 1 from public.quiz_answers where module_id = '00000000-0000-4000-8000-000000000001')
 on conflict do nothing;
+
+-- ─── IPC module: pre-test, training, post-test (added once; edit or delete it in the app) ───
+-- The same 10 questions are used before and after the training so supervisors can see the change.
+do $$
+declare
+  mid constant uuid := '00000000-0000-4000-8000-000000000002';
+  answer_key constant int[] := array[2, 1, 2, 2, 2, 1, 2, 1, 1, 1];  -- C B C C C B C B B B (A = 0)
+  qs constant jsonb := '[
+    {"question":"A mother refuses vaccination because her first child developed fever after a previous dose. She is calm but firm. Her husband is present and silent.\nWhat should you do FIRST?",
+     "options":["Explain scientifically why fever happens and proceed to vaccination","Ask the husband to convince her","Listen to her concern and acknowledge her experience before advising","Mark her as refusal and move on"]},
+    {"question":"During a visit, the father interrupts repeatedly and insists the child should not be vaccinated. The mother looks hesitant but does not speak.\nWhat is the BEST action?",
+     "options":["Speak only to the father since he is the decision-maker","Encourage the mother gently to share her thoughts while respecting the father","End the visit to avoid conflict","Tell them vaccination is mandatory"]},
+    {"question":"A caregiver says: “I know vaccines are important, but I cannot come again and again. Every visit means missing daily wage work. Nobody helps us with transport or time.” She is calm, cooperative, and already understands vaccines are useful. She is not emotionally distressed.\nWhat is the BEST NEXT step in GALIDRAA?",
+     "options":["Listen further to understand her emotions in detail","Immediately give reassurance that vaccines are important","Identify the key barrier and move toward practical problem-solving options","End the visit and record as defaulter"]},
+    {"question":"Which behaviour MOST undermines trust?",
+     "options":["Sitting at mother’s eye level","Using calm tone and open posture","Checking phone during counseling","Using visual aids"]},
+    {"question":"A mother says: “I will come later when I get time.” On probing, she reveals she needs permission from elders at home.\nWhat barrier is this?",
+     "options":["System barrier","Individual knowledge gap","Household / gender barrier","Vaccine supply issue"]},
+    {"question":"A CHW keeps explaining vaccines without letting the caregiver speak. The caregiver becomes disengaged.\nWhat principle was violated?",
+     "options":["Use of visual aids","Active listening and client-centered communication","Proper scheduling","Data recording"]},
+    {"question":"Which question BEST reflects effective IPC?",
+     "options":["“Do you understand vaccination?”","“Why didn’t you come last time?”","“When was your last visit and what concerns did you have?”","“You should bring your child on time, okay?”"]},
+    {"question":"What is the purpose of “closing the feedback loop”?",
+     "options":["Reporting refusals only","Sharing community insights with supervisors and returning updates","Completing forms after visit","Conducting vaccination campaigns"]},
+    {"question":"A caregiver says vaccine causes infertility.\nWhat is the best response?",
+     "options":["Ignore and proceed","Empathize, provide correct information, and reassure","Argue aggressively","Mark refusal"]},
+    {"question":"Effective IPC MOST directly leads to:",
+     "options":["Faster vaccination without counseling","Increased trust and better follow-through on next visits","Reduced workload for CHWs","Elimination of all barriers immediately"]}
+  ]';
+begin
+  if exists (select 1 from public.modules where id = mid) then return; end if;
+  insert into public.modules (id, title, description, sort_order, steps) values (
+    mid,
+    'Interpersonal communication (IPC) with caregivers',
+    'Counselling caregivers who are worried or hesitant: listening, gender dynamics, GALIDRAA, barriers and rumours. Take the pre-test, complete the training, then take the post-test.',
+    0,
+    jsonb_build_array(
+      jsonb_build_object('id', 'ipc-pre', 'kind', 'quiz', 'title', 'Pre-test', 'passMark', 80, 'pretest', true, 'questions', qs,
+        'instructions', 'Answer these 10 questions before the training. This shows what you already know. You get one try and you don''t need to pass.'),
+      jsonb_build_object('id', 'ipc-learn', 'kind', 'read', 'title', 'Complete the IPC training',
+        'instructions', 'Attend the IPC training session or go through the IPC material your supervisor shares, then mark this step as done. (Supervisors: attach the IPC document or video to this step in Edit modules.)'),
+      jsonb_build_object('id', 'ipc-post', 'kind', 'quiz', 'title', 'Post-test', 'passMark', 80, 'questions', qs,
+        'instructions', 'The same questions as the pre-test. You need 80% (8 of 10) to pass, and you can try again.')
+    ));
+  insert into public.quiz_answers (module_id, step_id, q, answer)
+  select mid, st, i - 1, answer_key[i]
+    from unnest(array['ipc-pre', 'ipc-post']) st, generate_series(1, 10) i
+  on conflict do nothing;
+end $$;
