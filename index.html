@@ -167,6 +167,30 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
 .drop.over { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
 .drop strong { color: var(--ink); display: block; font-size: 15px; margin-bottom: 2px; }
 .queue { display: flex; flex-direction: column; gap: 6px; font-size: 13px; }
+.placepick { display: flex; flex-direction: column; gap: 14px; }
+.wtype { border: 0; padding: 0; margin: 0; display: flex; gap: 10px; flex-wrap: wrap; min-width: 0; }
+.wtype legend { font-size: 13px; font-weight: 600; color: var(--ink-soft); margin-bottom: 5px; padding: 0; }
+.wtype label { flex: 1; min-width: 120px; display: flex; align-items: center; gap: 8px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); cursor: pointer; font-size: 14px; }
+.wtype label:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.wtype input { accent-color: var(--accent); margin: 0; }
+.phead { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+.ppq { min-width: 0; width: 280px; max-width: 100%; padding: 8px 11px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); }
+.pladd { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) auto; gap: 10px 12px; align-items: end; padding: 14px; border-radius: 10px; background: var(--surface-2); }
+.pladd label.field input { background: var(--surface); }
+.pladd .btn { grid-row: 1; grid-column: 4; }
+.pltree { display: flex; flex-direction: column; border-top: 1px solid var(--line); }
+.plrow { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 6px 4px; }
+.plrow .nm { flex: 1; min-width: 160px; overflow-wrap: anywhere; }
+.plrow .nm .ur { font-family: var(--font-urdu), var(--font-body); color: var(--ink-soft); margin-inline-start: 8px; font-weight: 400; }
+.plrow .btn { padding: 4px 10px; font-size: 13px; }
+.plrow.d { font-weight: 600; font-size: 16px; }
+.plrow.u { font-weight: 600; padding-inline-start: 22px; border-top: 1px dashed var(--line); padding-top: 10px; }
+.plrow.c { padding-inline-start: 44px; font-size: 14px; }
+.plrow input { padding: 5px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); min-width: 0; flex: 1; }
+.plbody { padding-bottom: 10px; }
+.pedit { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px 10px; align-items: end; padding: 12px; background: var(--surface-2); border-radius: 8px; }
+.pedit label.field select, .pedit label.field input { background: var(--surface); }
+.pedit .actions { grid-column: 1 / -1; justify-content: flex-start; }
 .queue div { display: flex; justify-content: space-between; gap: 10px; padding: 6px 10px; background: var(--bg); border-radius: 6px; }
 .queue span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
 .queue .ok { color: var(--ok); } .queue .bad { color: var(--danger); }
@@ -220,7 +244,24 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
 .sbody .instr { white-space: pre-wrap; margin: 0; max-width: 65ch; overflow-wrap: anywhere; }
 .sbody .actions { justify-content: flex-start; }
 .qblock { display: flex; flex-direction: column; gap: 8px; padding-bottom: 14px; margin-bottom: 14px; border-bottom: 1px dashed var(--line); }
-.qblock .qtext { margin: 0; font-weight: 600; }
+.qblock .qtext { margin: 0; font-weight: 600; white-space: pre-line; }
+.qreview { margin-top: 10px; }
+.rvlist { margin: 12px 0 0; padding-inline-start: 22px; display: flex; flex-direction: column; gap: 14px; }
+.rvlist > li { padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.rvlist > li.bad { border-color: var(--danger); }
+.rvlist .qtext { margin: 0 0 8px; font-weight: 600; white-space: pre-line; }
+.rvlist ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.rvlist ul li { display: flex; gap: 8px; align-items: baseline; padding: 5px 8px; border-radius: 6px; font-size: 14px; }
+.rvlist ul li .mk { width: 1em; flex: none; font-weight: 700; }
+.rvlist ul li > span:nth-child(2) { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.rvlist ul li.cor { background: var(--accent-soft); color: var(--ok); font-weight: 600; }
+.rvlist ul li.mine { background: var(--danger-soft); color: var(--danger); }
+.rvlist .tag { font-size: 11.5px; font-family: var(--font-mono); flex: none; max-width: 40%; text-align: end; }
+.tres-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap; }
+.tres-head select { padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); max-width: 100%; }
+.team tfoot td { font-weight: 600; border-top: 2px solid var(--line); border-bottom: 0; }
+.chg { font-family: var(--font-mono); font-weight: 600; }
+.chg.up { color: var(--ok); } .chg.down { color: var(--danger); }
 .qblock.wrong .qtext { color: var(--danger); }
 .qblock.wrong .opts label:has(input:checked) { border-color: var(--danger); background: var(--danger-soft); }
 .opts { display: flex; flex-direction: column; gap: 8px; }
@@ -267,6 +308,17 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
 .asform { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
 .asform .full { grid-column: 1 / -1; }
 .asform .actions { justify-content: flex-start; }
+.pill.wait { background: var(--warn-soft); color: var(--warn); }
+.form-q { display: flex; flex-direction: column; gap: 6px; padding-bottom: 14px; margin-bottom: 14px; border-bottom: 1px dashed var(--line); }
+.form-q > input:not([type="file"]), .form-q > textarea { padding: 9px 11px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); max-width: 100%; }
+.req { color: var(--danger); }
+.answers { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.answers li { border-bottom: 1px dashed var(--line); padding-bottom: 10px; }
+.answers li:last-child { border-bottom: 0; }
+.answers .q { font-weight: 600; margin: 0 0 4px; }
+.answers .a { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.inline { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.inline input { flex: 1; min-width: 180px; padding: 7px 9px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
 
 @media (max-width: 820px) {
   .sedit, .grid2 { grid-template-columns: minmax(0, 1fr); }
@@ -276,6 +328,8 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
   .rail button { flex: none; border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; }
   .manage { grid-template-columns: minmax(0, 1fr); }
   .erow { grid-template-columns: minmax(0, 1fr); }
+  .pladd, .pedit { grid-template-columns: minmax(0, 1fr); }
+  .pladd .btn { grid-row: auto; grid-column: auto; justify-self: start; }
   .erow .desc, .erow .sub { grid-column: auto; }
   .erow .actions { grid-row: auto; grid-column: auto; flex-direction: row; justify-content: flex-start; }
   .asform { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
@@ -314,7 +368,7 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
     <div class="who" id="who" hidden><span id="who-name"></span><span class="rolepill" id="who-role"></span><button type="button" id="sign-out" data-t>Sign out</button></div>
     <nav class="tabs" id="tabs" role="tablist" aria-label="Sections" hidden>
       <button role="tab" id="tab-library" data-view="library" aria-selected="true" data-t>Library</button>
-      <button role="tab" id="tab-performance" data-view="performance" aria-selected="false" data-t>Performance</button>
+      <button role="tab" id="tab-performance" data-view="performance" aria-selected="false" hidden data-t>Performance</button>
       <button role="tab" id="tab-training" data-view="training" aria-selected="false" data-t>Training</button>
       <button role="tab" id="tab-ask" data-view="ask" aria-selected="false" data-t>Ask</button>
       <button role="tab" id="tab-manage" data-view="manage" aria-selected="false" hidden data-t>Manage</button>
@@ -331,6 +385,17 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
       <form class="panel" id="auth-form">
         <h2 id="auth-title">Sign in</h2>
         <label class="field" for="au-name" id="au-name-wrap" hidden><span data-t>Full name</span><input id="au-name" autocomplete="name"></label>
+        <label class="field" for="au-phone" id="au-phone-wrap" hidden><span data-t>Phone number (optional)</span><input id="au-phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="30" dir="ltr" placeholder="03xx xxxxxxx"></label>
+        <div class="placepick" id="au-place" hidden>
+          <label class="field" for="au-district"><span data-t>District</span><select id="au-district"></select></label>
+          <label class="field" for="au-uc"><span data-t>UC</span><select id="au-uc"></select></label>
+          <label class="field" for="au-center"><span data-t>Center</span><select id="au-center"></select></label>
+        </div>
+        <fieldset class="wtype" id="au-type" hidden>
+          <legend data-t>Type of vaccinator</legend>
+          <label><input type="radio" name="au-wt" value="fixed"><span data-t>Fixed site</span></label>
+          <label><input type="radio" name="au-wt" value="outreach"><span data-t>Outreach</span></label>
+        </fieldset>
         <label class="field" for="au-email" id="au-email-wrap"><span data-t>Email</span><input id="au-email" type="email" autocomplete="email" required dir="ltr"></label>
         <label class="field" for="au-pass" id="au-pass-wrap"><span data-t>Password</span><input id="au-pass" type="password" autocomplete="current-password" minlength="6" dir="ltr"></label>
         <p class="err" id="au-err" hidden></p>
@@ -417,9 +482,31 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
         <p class="hint" data-t>Rename, recategorize, add Urdu titles, replace a file with a newer version, or remove it.</p>
         <div id="edit-rows"></div>
       </div>
+      <div class="panel full-row" id="places-panel" hidden>
+        <div class="phead">
+          <div><h2 data-t>Districts, UCs and centers</h2>
+          <p class="hint" style="margin-top:4px" data-t>People choose from this list when they create an account. Add places one at a time, or fill in the Excel file and import it.</p></div>
+          <div class="actions"><button class="btn" type="button" id="pl-import" data-t>Import from Excel</button><button class="btn" type="button" id="pl-export" data-t>Download list (Excel)</button></div>
+        </div>
+        <form id="pl-add" class="pladd">
+          <label class="field" for="pl-d"><span data-t>District</span><input id="pl-d" list="pl-dlist" required></label>
+          <label class="field" for="pl-u"><span data-t>UC</span><input id="pl-u" list="pl-ulist" required></label>
+          <label class="field" for="pl-c"><span data-t>Center</span><input id="pl-c" required></label>
+          <button class="btn primary" type="submit" data-t>Add</button>
+          <label class="field" for="pl-d-ur"><span data-t>District in Urdu (optional)</span><input id="pl-d-ur" lang="ur" dir="rtl"></label>
+          <label class="field" for="pl-u-ur"><span data-t>UC in Urdu (optional)</span><input id="pl-u-ur" lang="ur" dir="rtl"></label>
+          <label class="field" for="pl-c-ur"><span data-t>Center in Urdu (optional)</span><input id="pl-c-ur" lang="ur" dir="rtl"></label>
+        </form>
+        <p class="small" id="pl-msg" aria-live="polite" hidden></p>
+        <div id="places"></div>
+        <datalist id="pl-dlist"></datalist><datalist id="pl-ulist"></datalist>
+      </div>
       <div class="panel full-row" id="people-panel" hidden>
-        <h2 data-t>People</h2>
-        <p class="hint" data-t>Everyone who has created an account. Supervisors can upload materials, build modules and assess vaccinators. Admins can also change roles.</p>
+        <div class="phead">
+          <div><h2 data-t>People</h2>
+          <p class="hint" style="margin-top:4px" data-t>Everyone who has created an account. Click Edit to correct someone's phone number, type, district, UC or center. Only admins can change roles.</p></div>
+          <input type="search" id="pp-q" class="ppq" data-tp="Search name, phone, UC or center" placeholder="Search name, phone, UC or center" aria-label="Search people">
+        </div>
         <div class="tablewrap" id="people"></div>
       </div>
     </div>
@@ -605,7 +692,80 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
     "Step {n}, question {q}: write the question.": "مرحلہ {n}، سوال {q}: سوال لکھیں۔",
     "Step {n}, question {q}: give at least two answer options.": "مرحلہ {n}، سوال {q}: کم از کم دو اختیارات دیں۔",
     "Step {n}, question {q}: mark exactly one option with * as correct.": "مرحلہ {n}، سوال {q}: صرف ایک اختیار کو * لگا کر درست نشان زد کریں۔",
-    "The module couldn't be saved: ": "ماڈیول محفوظ نہیں ہو سکا: "
+    "The module couldn't be saved: ": "ماڈیول محفوظ نہیں ہو سکا: ",
+    // questions marked by a supervisor
+    "Questions": "سوالات",
+    "Quiz (auto-marked)": "کوئز (خودکار نمبر)", "Questions (supervisor marks)": "سوالات (سپروائزر نمبر دے گا)",
+    "+ Quiz (auto-marked)": "+ کوئز (خودکار نمبر)", "+ Questions (supervisor marks)": "+ سوالات (سپروائزر نمبر دے گا)",
+    "Multiple choice": "کثیر انتخابی", "Short answer": "مختصر جواب", "Long answer": "تفصیلی جواب", "Yes / No": "ہاں / نہیں",
+    "Number": "عدد", "Checklist": "چیک لسٹ", "File or photo upload": "فائل یا تصویر اپ لوڈ",
+    "Yes": "ہاں", "No": "نہیں", "Required": "لازمی", "Question type": "سوال کی قسم",
+    "Options, one per line": "اختیارات، ہر سطر میں ایک",
+    "Import from Excel": "ایکسل سے درآمد کریں", "Download Excel template": "ایکسل ٹیمپلیٹ ڈاؤن لوڈ کریں",
+    "Added {n} questions from the file.": "فائل سے {n} سوالات شامل کیے گئے۔",
+    "{n} rows were skipped because they were incomplete.": "{n} قطاریں نامکمل ہونے کی وجہ سے چھوڑ دی گئیں۔",
+    "The file couldn't be read: ": "فائل پڑھی نہیں جا سکی: ",
+    "Upload a file": "فائل اپ لوڈ کریں", "or paste a YouTube link": "یا یوٹیوب لنک پیسٹ کریں", "Add": "شامل کریں",
+    "Paste a YouTube link (youtube.com or youtu.be).": "یوٹیوب لنک پیسٹ کریں (youtube.com یا youtu.be)۔",
+    "Step {n}: add at least one question.": "مرحلہ {n}: کم از کم ایک سوال شامل کریں۔",
+    "Step {n}, question {q}: give at least two options.": "مرحلہ {n}، سوال {q}: کم از کم دو اختیارات دیں۔",
+    "Submit for review": "جائزے کے لیے جمع کرائیں",
+    "Answer the questions marked * first.": "پہلے * والے سوالات کا جواب دیں۔",
+    "Your answers couldn't be submitted: ": "آپ کے جوابات جمع نہیں ہو سکے: ",
+    "Submitted {d}. Waiting for your supervisor to review.": "{d} کو جمع کرایا گیا۔ سپروائزر کے جائزے کا انتظار ہے۔",
+    "Your supervisor asked for changes:": "آپ کے سپروائزر نے تبدیلیاں مانگی ہیں:",
+    "Update your answers and submit again.": "اپنے جوابات درست کریں اور دوبارہ جمع کرائیں۔",
+    "Current file: {f}": "موجودہ فائل: {f}", "Uploading {f}…": "{f} اپ لوڈ ہو رہی ہے…",
+    "Waiting for review": "جائزے کا انتظار", "Approved": "منظور", "Returned": "واپس کیا گیا",
+    "Answers waiting for your review": "آپ کے جائزے کے منتظر جوابات",
+    "Nothing to review right now.": "اس وقت جائزے کے لیے کچھ نہیں۔",
+    "Review": "جائزہ لیں", "View": "دیکھیں", "To review": "جائزہ باقی",
+    "Submitted answers": "جمع کرائے گئے جوابات", "No answers submitted yet.": "ابھی کوئی جواب جمع نہیں کرایا گیا۔",
+    "Feedback": "رائے", "Feedback for the vaccinator (optional)": "ویکسینیٹر کے لیے رائے (اختیاری)",
+    "Approve": "منظور کریں", "Return for changes": "تبدیلی کے لیے واپس کریں",
+    "Give a score from 0 to 100 to approve.": "منظور کرنے کے لیے 0 سے 100 تک اسکور دیں۔",
+    "The review couldn't be saved: ": "جائزہ محفوظ نہیں ہو سکا: ",
+    "← Back": "→ واپس", "No answer": "کوئی جواب نہیں", "Submitted on": "جمع کرانے کی تاریخ",
+    "Answers average": "جوابات کی اوسط", "score {s}/100": "اسکور {s}/100",
+    // districts, UCs, centers and phone numbers
+    "Phone number (optional)": "فون نمبر (اختیاری)", "Phone": "فون",
+    "District": "ضلع", "UC": "یو سی", "Center": "مرکز",
+    "Choose a district": "ضلع منتخب کریں", "Choose a UC": "یو سی منتخب کریں", "Choose a center": "مرکز منتخب کریں",
+    "Choose a district first": "پہلے ضلع منتخب کریں", "Choose a UC first": "پہلے یو سی منتخب کریں",
+    "Choose your district, UC and center.": "اپنا ضلع، یو سی اور مرکز منتخب کریں۔",
+    "Enter a valid phone number, or leave it empty.": "درست فون نمبر درج کریں، یا خالی چھوڑ دیں۔",
+    "Districts, UCs and centers": "اضلاع، یو سیز اور مراکز",
+    "People choose from this list when they create an account. Add places one at a time, or fill in the Excel file and import it.": "لوگ اکاؤنٹ بناتے وقت اسی فہرست سے انتخاب کرتے ہیں۔ جگہیں ایک ایک کر کے شامل کریں، یا ایکسل فائل بھر کر امپورٹ کریں۔",
+    "Download list (Excel)": "فہرست ڈاؤن لوڈ کریں (ایکسل)",
+    "District in Urdu (optional)": "ضلع اردو میں (اختیاری)", "UC in Urdu (optional)": "یو سی اردو میں (اختیاری)", "Center in Urdu (optional)": "مرکز اردو میں (اختیاری)",
+    "In Urdu (optional)": "اردو میں (اختیاری)",
+    "Everyone who has created an account. Click Edit to correct someone's phone number, district, UC or center. Only admins can change roles.": "ہر وہ شخص جس نے اکاؤنٹ بنایا ہے۔ کسی کا فون نمبر، ضلع، یو سی یا مرکز درست کرنے کے لیے ترمیم پر کلک کریں۔ صرف ایڈمن کردار بدل سکتے ہیں۔",
+    "Search name, phone, UC or center": "نام، فون، یو سی یا مرکز تلاش کریں",
+    "No one matches your search.": "تلاش سے کوئی نہیں ملا۔", "Not set": "درج نہیں",
+    "No places yet. Add the first one above, or import your Excel file.": "ابھی کوئی جگہ شامل نہیں۔ اوپر پہلی جگہ شامل کریں، یا اپنی ایکسل فائل امپورٹ کریں۔",
+    "The list couldn't load. Run the latest setup.sql in Supabase (see README), then reload.": "فہرست لوڈ نہیں ہو سکی۔ Supabase میں تازہ setup.sql چلائیں (README دیکھیں)، پھر صفحہ دوبارہ لوڈ کریں۔",
+    "{d} districts · {u} UCs · {c} centers": "{d} اضلاع · {u} یو سیز · {c} مراکز",
+    "{u} UCs · {c} centers · {p} people": "{u} یو سیز · {c} مراکز · {p} افراد",
+    "{c} centers · {p} people": "{c} مراکز · {p} افراد", "{p} people": "{p} افراد",
+    "Rename": "نام بدلیں", "Confirm: {n} people lose their center": "تصدیق: {n} افراد کا مرکز ہٹ جائے گا",
+    "That center is already in the list.": "یہ مرکز پہلے سے فہرست میں ہے۔", "Added {c}.": "{c} شامل کر دیا گیا۔",
+    "Added {n} places.": "{n} جگہیں شامل کی گئیں۔", "{n} were already in the list.": "{n} پہلے سے فہرست میں تھیں۔",
+    "{n} rows were skipped because District, UC or Center was empty.": "{n} قطاریں چھوڑ دی گئیں کیونکہ ضلع، یو سی یا مرکز خالی تھا۔",
+    "Couldn't save: ": "محفوظ نہیں ہو سکا: ",
+    "Review answers": "جوابات دیکھیں", "Hide answers": "جوابات چھپائیں",
+    "You can review your pre-test answers after you pass the post-test.": "پوسٹ ٹیسٹ پاس کرنے کے بعد آپ اپنے پری ٹیسٹ کے جوابات دیکھ سکیں گے۔",
+    "You got {c} of {n} right.": "آپ کے {n} میں سے {c} جواب درست تھے۔",
+    "Your answers from this try weren't saved, so only the correct options are shown.": "اس کوشش کے آپ کے جوابات محفوظ نہیں تھے، اس لیے صرف درست جوابات دکھائے گئے ہیں۔",
+    "Your answer · correct": "آپ کا جواب · درست", "Correct answer": "درست جواب", "Your answer": "آپ کا جواب",
+    "Your answers couldn't be loaded. Try again.": "آپ کے جوابات لوڈ نہیں ہو سکے۔ دوبارہ کوشش کریں۔",
+    "Test results": "ٹیسٹ کے نتائج", "Change": "تبدیلی", "Not taken": "نہیں دیا", "Taken by": "دینے والے", "Average": "اوسط",
+    "{n} tries": "{n} کوششیں", "Pre-test": "پری ٹیسٹ", "score {s}%": "اسکور {s}%",
+    "Who has taken each test and their score. Pre-tests show the first try; other tests show the best try, with the number of tries.": "کس نے کون سا ٹیسٹ دیا اور ان کا اسکور۔ پری ٹیسٹ میں پہلی کوشش، اور باقی ٹیسٹوں میں بہترین کوشش اور کوششوں کی تعداد دکھائی جاتی ہے۔",
+    "Pre-test: you get one try. Your score is recorded so you can see how much you improve, and you don't need to pass.": "پری ٹیسٹ: آپ کو ایک ہی موقع ملے گا۔ آپ کا اسکور محفوظ ہوگا تاکہ آپ دیکھ سکیں کہ آپ نے کتنی بہتری کی، اور پاس ہونا ضروری نہیں۔",
+    "Pre-test: one try, no pass mark, answers not shown": "پری ٹیسٹ: ایک موقع، پاس مارک نہیں، جوابات نہیں دکھائے جاتے",
+    "Type of vaccinator": "ویکسینیٹر کی قسم", "Type": "قسم", "Fixed site": "فکسڈ سائٹ", "Outreach": "آؤٹ ریچ",
+    "Choose fixed site or outreach.": "فکسڈ سائٹ یا آؤٹ ریچ منتخب کریں۔", "Choose a type": "قسم منتخب کریں",
+    "Everyone who has created an account. Click Edit to correct someone's phone number, type, district, UC or center. Only admins can change roles.": "ہر وہ شخص جس نے اکاؤنٹ بنایا ہے۔ کسی کا فون نمبر، قسم، ضلع، یو سی یا مرکز درست کرنے کے لیے ترمیم پر کلک کریں۔ صرف ایڈمن کردار بدل سکتے ہیں۔"
   };
   const SUGGESTIONS = {
     en: [
@@ -671,16 +831,20 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
     xls: "application/vnd.ms-excel", xlsx: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
   };
   const MAX_BYTES = 50 * 1024 * 1024;
-  const BUCKET = "resources", ABUCKET = "assessments";
+  const BUCKET = "resources", ABUCKET = "assessments", SBUCKET = "submissions";
   const ROLES = { vaccinator: "Vaccinator", supervisor: "Supervisor", admin: "Admin" };
+  const WTYPES = { fixed: "Fixed site", outreach: "Outreach" };
+  const wtype = (p) => WTYPES[p?.work_type] ? t(WTYPES[p.work_type]) : "";
 
   const S = {
     user: null, me: null, role: "vaccinator", isStaff: false, isAdmin: false, started: false,
-    resources: [], urls: {}, urlsAt: 0, aurls: {}, cat: "All", q: "", turns: [], pending: [], people: []
+    resources: [], urls: {}, urlsAt: 0, aurls: {}, surls: {}, cat: "All", q: "", turns: [], pending: [], people: [],
+    places: [], placesOk: false, placesTried: false
   };
   const T = {
-    modules: [], progress: { done: {}, modules_done: {} }, all: [], quiz: [], assess: [],
-    open: null, editing: null, loaded: false, sub: "modules", person: null
+    modules: [], progress: { done: {}, modules_done: {} }, all: [], quiz: [], assess: [], subs: [],
+    open: null, editing: null, loaded: false, sub: "modules", person: null, review: null, impMsg: null,
+    revOpen: null, revData: {}
   };
 
   /* ---------- views ---------- */
@@ -702,7 +866,7 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
   function rerender() {
     applyStatic();
     if (!S.started) { if (!$("view-auth").hidden) showAuth(authMode); return; }
-    renderWho(); renderLibrary(); renderScope(); renderManage(); renderPeople(); renderChat();
+    renderWho(); renderLibrary(); renderScope(); renderManage(); renderPlaces(); renderPeople(); renderChat();
     if (T.editing) renderEditor(); else renderTraining();
   }
 
@@ -716,7 +880,13 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
     const titles = { signin: "Sign in", signup: "Create your account", forgot: "Reset your password", reset: "Choose a new password" };
     $("auth-title").textContent = t(titles[authMode]);
     $("au-submit").textContent = t({ signin: "Sign in", signup: "Create account", forgot: "Send reset link", reset: "Save new password" }[authMode]);
-    $("au-name-wrap").hidden = authMode !== "signup";
+    const su = authMode === "signup", hasPl = su && S.places.length > 0;
+    $("au-name-wrap").hidden = !su;
+    $("au-phone-wrap").hidden = !su;
+    $("au-place").hidden = !hasPl;
+    $("au-type").hidden = !su;
+    if (hasPl) wirePlaces($("au-district"), $("au-uc"), $("au-center"), $("au-center").value);
+    if (su && !S.placesTried) loadPlaces().then(() => { if (authMode === "signup" && !S.started && S.places.length) showAuth("signup"); });
     $("au-email-wrap").hidden = authMode === "reset";
     $("au-email").required = authMode !== "reset";
     $("au-pass-wrap").hidden = authMode === "forgot";
@@ -738,7 +908,12 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
     try {
       if (authMode === "signin") res = await sb.auth.signInWithPassword({ email, password });
       else if (authMode === "signup") {
-        res = await sb.auth.signUp({ email, password, options: { data: { full_name: $("au-name").value.trim() }, emailRedirectTo: location.origin + location.pathname } });
+        const phone = $("au-phone").value.trim(), place_id = $("au-center").value || null;
+        if (!phoneOk(phone)) { err.hidden = false; err.textContent = t("Enter a valid phone number, or leave it empty."); return; }
+        if (S.places.length && !place_id) { err.hidden = false; err.textContent = t("Choose your district, UC and center."); return; }
+        const work_type = document.querySelector('input[name="au-wt"]:checked')?.value;
+        if (!work_type) { err.hidden = false; err.textContent = t("Choose fixed site or outreach."); return; }
+        res = await sb.auth.signUp({ email, password, options: { data: { full_name: $("au-name").value.trim(), phone, place_id, work_type }, emailRedirectTo: location.origin + location.pathname } });
         if (!res.error && !res.data.session) { ok.hidden = false; ok.textContent = t("Check your email and click the confirmation link, then sign in."); }
       } else if (authMode === "forgot") {
         res = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname });
@@ -779,11 +954,13 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
     renderWho();
     $("who").hidden = false; $("tabs").hidden = false;
     $("tab-manage").hidden = !S.isStaff;
-    $("people-panel").hidden = !S.isAdmin;
+    $("tab-performance").hidden = !S.isStaff;  // Performance is for supervisors and admins only
+    $("people-panel").hidden = !S.isStaff;  // supervisors correct phone and location; admins also change roles
+    $("places-panel").hidden = !S.isAdmin;
     S.turns = (store.get("vh-chat") || []).filter((x) => x && x.content);
     show((location.hash || "").slice(1) || "library");
     renderChat();
-    await Promise.all([loadResources(), loadModules(), loadProgress(), loadScores()]);
+    await Promise.all([loadResources(), loadModules(), loadProgress(), loadScores(), loadPlaces().then(renderPlaces)]);
     if (S.isStaff) loadTeam();
   }
 
@@ -818,27 +995,41 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
   }
   // Quiz scores and assessments. The database only returns your own, unless you are a supervisor or admin.
   async function loadScores(quiet) {
-    const [q, a] = await Promise.all([
+    const [q, a, sm] = await Promise.all([
       sb.from("quiz_summary").select("*"),
-      sb.from("assessments").select("*").order("assessed_on", { ascending: false }).order("created_at", { ascending: false })
+      sb.from("assessments").select("*").order("assessed_on", { ascending: false }).order("created_at", { ascending: false }),
+      sb.from("submissions").select("*").order("submitted_at", { ascending: false })
     ]);
-    T.quiz = q.data || []; T.assess = a.data || [];
-    const paths = T.assess.filter((x) => x.file_path).map((x) => x.file_path);
-    S.aurls = {};
-    if (paths.length) {
-      const { data } = await sb.storage.from(ABUCKET).createSignedUrls(paths, 6 * 3600);
-      for (const d of data || []) if (d.signedUrl) S.aurls[d.path] = d.signedUrl;
-    }
+    T.quiz = q.data || []; T.assess = a.data || []; T.subs = sm.data || [];
+    const sign = async (bucket, paths) => {
+      const out = {};
+      if (paths.length) {
+        const { data } = await sb.storage.from(bucket).createSignedUrls(paths, 6 * 3600);
+        for (const d of data || []) if (d.signedUrl) out[d.path] = d.signedUrl;
+      }
+      return out;
+    };
+    [S.aurls, S.surls] = await Promise.all([
+      sign(ABUCKET, T.assess.filter((x) => x.file_path).map((x) => x.file_path)),
+      sign(SBUCKET, T.subs.flatMap((x) => Object.values(x.answers || {}).filter((v) => v && v.path).map((v) => v.path)))
+    ]);
     if (!quiet && !T.editing) renderTraining();
   }
   async function loadTeam() {
     const [{ data: prog }, { data: ppl }] = await Promise.all([
       sb.from("progress").select("*"),
-      sb.from("profiles").select("id,full_name,email,role,created_at").order("created_at")
+      sb.from("profiles").select("id,full_name,email,role,created_at,phone,place_id,work_type").order("created_at")
     ]);
     T.all = prog || []; S.people = ppl || [];
     if (!T.editing) renderTraining();
-    renderPeople();
+    renderPeople(); renderPlaces();
+  }
+  async function loadPlaces() {
+    const { data, error } = await sb.from("places").select("*");
+    S.placesTried = true;
+    if (error) return;  // the table appears once the latest setup.sql has been run
+    S.places = (data || []).sort((a, b) => cmp(a.district, b.district) || cmp(a.uc, b.uc) || cmp(a.center, b.center));
+    S.placesOk = true;
   }
 
   /* ---------- helpers ---------- */
@@ -891,6 +1082,34 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
       btn.disabled = true;
       await run();
     };
+  }
+
+  /* ---------- districts, UCs and centers ---------- */
+  const cmp = (a, b) => String(a).localeCompare(String(b), undefined, { numeric: true, sensitivity: "base" });
+  const phoneOk = (s) => !s || /^\+?[\d\s()-]{7,25}$/.test(s) && s.replace(/\D/g, "").length >= 7;
+  const placeOf = (id) => (id && S.places.find((p) => p.id === id)) || null;
+  const plName = (p, f) => (p && ((LANG === "ur" && p[f + "_ur"]) || p[f])) || "";
+  const placeText = (id) => { const p = placeOf(id); return p ? `${plName(p, "center")} · ${plName(p, "uc")} · ${plName(p, "district")}` : ""; };
+  // Fill three linked dropdowns (District → UC → Center). The chosen center's id is cSel.value.
+  function wirePlaces(dSel, uSel, cSel, placeId) {
+    const cur = placeOf(placeId);
+    const opt = (v, label, sel) => `<option value="${esc(v)}"${sel ? " selected" : ""}>${esc(label)}</option>`;
+    const uniq = (rows, key) => { const m = new Map(); for (const p of rows) if (!m.has(p[key])) m.set(p[key], p); return [...m.values()]; };
+    const fillC = (sel) => {
+      const rows = S.places.filter((p) => p.district === dSel.value && p.uc === uSel.value);
+      cSel.innerHTML = opt("", t(uSel.value ? "Choose a center" : "Choose a UC first")) + rows.map((p) => opt(p.id, plName(p, "center"), p.id === sel)).join("");
+      cSel.disabled = !rows.length;
+    };
+    const fillU = (sel, csel) => {
+      const rows = uniq(S.places.filter((p) => p.district === dSel.value), "uc");
+      uSel.innerHTML = opt("", t(dSel.value ? "Choose a UC" : "Choose a district first")) + rows.map((p) => opt(p.uc, plName(p, "uc"), p.uc === sel)).join("");
+      uSel.disabled = !rows.length;
+      fillC(csel);
+    };
+    dSel.innerHTML = opt("", t("Choose a district")) + uniq(S.places, "district").map((p) => opt(p.district, plName(p, "district"), cur && p.district === cur.district)).join("");
+    fillU(cur?.uc, cur?.id);
+    dSel.onchange = () => fillU();
+    uSel.onchange = () => fillC();
   }
 
   // A YouTube player, an uploaded video, or a picture that opens full size. onUse runs when someone plays or opens it.
@@ -1200,22 +1419,229 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
     }
   }
 
+  /* ---------- people (supervisors and admins) ---------- */
+  let editPerson = null;
+  $("pp-q").oninput = () => renderPeople();
   function renderPeople() {
     const box = $("people");
-    if (!box || !S.isAdmin) return;
+    if (!box || !S.isStaff) return;
     if (!S.people.length) { box.innerHTML = `<p class="hint" style="margin:0">${t("No one yet.")}</p>`; return; }
-    box.innerHTML = `<table class="team"><thead><tr><th>${t("Name")}</th><th>${t("Email")}</th><th>${t("Joined")}</th><th>${t("Role")}</th></tr></thead><tbody>${S.people.map((p) => {
-      const role = p.role === "editor" ? "admin" : p.role;
-      return `<tr><td>${esc(p.full_name || "—")}</td><td>${esc(p.email || "")}</td><td class="num">${fmtDate(p.created_at)}</td>
-      <td><select data-id="${esc(p.id)}" aria-label="${esc(t("Role"))}: ${esc(p.full_name || p.email)}" ${p.id === S.user.id ? `disabled title="${esc(t("You can't change your own role"))}"` : ""}>
-        ${Object.entries(ROLES).map(([k, v]) => `<option value="${k}" ${role === k ? "selected" : ""}>${t(v)}</option>`).join("")}</select></td></tr>`;
+    const q = $("pp-q").value.trim().toLowerCase();
+    const list = !q ? S.people : S.people.filter((p) => {
+      const pl = placeOf(p.place_id) || {};
+      return [p.full_name, p.email, p.phone, wtype(p), WTYPES[p.work_type], pl.district, pl.uc, pl.center, pl.district_ur, pl.uc_ur, pl.center_ur]
+        .filter(Boolean).join(" ").toLowerCase().includes(q);
+    });
+    if (!list.length) { box.innerHTML = `<p class="hint" style="margin:0">${t("No one matches your search.")}</p>`; return; }
+    const none = `<span class="pill">${t("Not set")}</span>`;
+    box.innerHTML = `<table class="team"><thead><tr><th>${t("Name")}</th><th>${t("Phone")}</th><th>${t("Type")}</th><th>${t("District")}</th><th>${t("UC")}</th><th>${t("Center")}</th><th>${t("Joined")}</th><th>${t("Role")}</th><th></th></tr></thead><tbody>${list.map((p) => {
+      const role = p.role === "editor" ? "admin" : p.role, pl = placeOf(p.place_id);
+      const roleCell = S.isAdmin
+        ? `<select data-role="${esc(p.id)}" aria-label="${esc(t("Role"))}: ${esc(p.full_name || p.email)}" ${p.id === S.user.id ? `disabled title="${esc(t("You can't change your own role"))}"` : ""}>
+          ${Object.entries(ROLES).map(([k, v]) => `<option value="${k}" ${role === k ? "selected" : ""}>${t(v)}</option>`).join("")}</select>`
+        : esc(t(ROLES[role] || "Vaccinator"));
+      const row = `<tr><td>${esc(p.full_name || "—")}<div class="small">${esc(p.email || "")}</div></td>
+        <td class="num" dir="ltr">${p.phone ? esc(p.phone) : "—"}</td>
+        <td>${wtype(p) ? esc(wtype(p)) : none}</td>
+        <td>${pl ? esc(plName(pl, "district")) : none}</td><td>${pl ? esc(plName(pl, "uc")) : "—"}</td><td>${pl ? esc(plName(pl, "center")) : "—"}</td>
+        <td class="num">${fmtDate(p.created_at)}</td><td>${roleCell}</td>
+        <td><button class="btn" type="button" data-edit="${esc(p.id)}">${t("Edit")}</button></td></tr>`;
+      if (editPerson !== p.id) return row;
+      return row + `<tr><td colspan="9" style="white-space:normal"><div class="pedit" data-form="${esc(p.id)}">
+        <label class="field"><span>${t("Phone")}</span><input data-k="phone" type="tel" inputmode="tel" maxlength="30" dir="ltr" value="${esc(p.phone || "")}"></label>
+        <label class="field"><span>${t("Type")}</span><select data-k="type"><option value="">${t("Choose a type")}</option>${Object.entries(WTYPES).map(([k, v]) => `<option value="${k}" ${p.work_type === k ? "selected" : ""}>${t(v)}</option>`).join("")}</select></label>
+        <label class="field"><span>${t("District")}</span><select data-k="d"></select></label>
+        <label class="field"><span>${t("UC")}</span><select data-k="u"></select></label>
+        <label class="field"><span>${t("Center")}</span><select data-k="c"></select></label>
+        <div class="actions"><button class="btn primary" type="button" data-save>${t("Save")}</button><button class="btn" type="button" data-cancel>${t("Cancel")}</button><span class="err" data-msg></span></div>
+      </div></td></tr>`;
     }).join("")}</tbody></table>`;
-    box.querySelectorAll("select").forEach((sel) => sel.onchange = async () => {
-      const { error } = await sb.from("profiles").update({ role: sel.value }).eq("id", sel.dataset.id);
+    box.querySelectorAll("[data-role]").forEach((sel) => sel.onchange = async () => {
+      const { error } = await sb.from("profiles").update({ role: sel.value }).eq("id", sel.dataset.role);
       if (error) flash(t("The role couldn't be changed: ") + error.message);
       loadTeam();
     });
+    box.querySelectorAll("[data-edit]").forEach((b) => b.onclick = () => { editPerson = editPerson === b.dataset.edit ? null : b.dataset.edit; renderPeople(); });
+    const f = box.querySelector("[data-form]");
+    if (!f) return;
+    const p = S.people.find((x) => x.id === f.dataset.form);
+    const k = (n) => f.querySelector(`[data-k="${n}"]`);
+    wirePlaces(k("d"), k("u"), k("c"), p.place_id);
+    f.querySelector("[data-cancel]").onclick = () => { editPerson = null; renderPeople(); };
+    f.querySelector("[data-save]").onclick = async (e) => {
+      const msg = f.querySelector("[data-msg]"), phone = k("phone").value.trim();
+      if (!phoneOk(phone)) { msg.textContent = t("Enter a valid phone number, or leave it empty."); return; }
+      e.target.disabled = true;
+      const { error } = await sb.rpc("set_person_details", { p_id: p.id, p_phone: phone, p_place: k("c").value || null, p_type: k("type").value || null });
+      if (error) { e.target.disabled = false; msg.textContent = t("Couldn't save: ") + error.message; return; }
+      editPerson = null;
+      loadTeam();
+    };
   }
+
+  /* ---------- Manage → Districts, UCs and centers (admins) ---------- */
+  const PL = { edit: "", open: new Set(), init: false };
+  const plMsg = (s, bad) => { const m = $("pl-msg"); m.hidden = !s; m.textContent = s || ""; m.style.color = bad ? "var(--danger)" : ""; };
+  const sameText = (a, b) => String(a || "").trim().toLowerCase() === String(b || "").trim().toLowerCase();
+  const tidy = (s) => String(s ?? "").trim().replace(/\s+/g, " ");
+  function renderPlaces() {
+    const box = $("places");
+    if (!box || !S.isAdmin) return;
+    const P = S.places;
+    $("pl-export").textContent = t(P.length ? "Download list (Excel)" : "Download Excel template");
+    $("pl-dlist").innerHTML = [...new Set(P.map((p) => p.district))].map((d) => `<option value="${esc(d)}">`).join("");
+    fillUcList();
+    if (!S.placesOk) { box.innerHTML = S.placesTried ? `<p class="err" style="margin:0">${t("The list couldn't load. Run the latest setup.sql in Supabase (see README), then reload.")}</p>` : ""; return; }
+    if (!P.length) { box.innerHTML = `<p class="hint" style="margin:0">${t("No places yet. Add the first one above, or import your Excel file.")}</p>`; return; }
+    const dists = [...new Set(P.map((p) => p.district))];
+    if (!PL.init) { PL.init = true; if (dists.length <= 3) dists.forEach((d) => PL.open.add(d)); }
+    const people = (rows) => { const ids = new Set(rows.map((p) => p.id)); return S.people.filter((x) => ids.has(x.place_id)).length; };
+    const row = (lv, attrs, rows, en, ur, meta) => {
+      const key = lv + "|" + JSON.stringify(attrs);
+      const data = `data-lv="${lv}" data-key="${esc(JSON.stringify(attrs))}" data-n="${people(rows)}"`;
+      if (PL.edit === key) return `<div class="plrow ${lv}" ${data}>
+        <input data-en value="${esc(en)}" aria-label="${esc(t("Rename"))}">
+        <input data-ur value="${esc(ur || "")}" lang="ur" dir="rtl" placeholder="${esc(t("In Urdu (optional)"))}" aria-label="${esc(t("In Urdu (optional)"))}">
+        <button class="btn primary" type="button" data-a="save">${t("Save")}</button><button class="btn" type="button" data-a="cancel">${t("Cancel")}</button></div>`;
+      const tog = lv === "d" ? `<button class="btn" type="button" data-a="toggle" aria-expanded="${PL.open.has(attrs.d)}" style="padding:2px 8px">${PL.open.has(attrs.d) ? "▾" : "▸"}</button>` : "";
+      return `<div class="plrow ${lv}" ${data}>${tog}<span class="nm">${esc(en)}${ur ? `<span class="ur" lang="ur">${esc(ur)}</span>` : ""}</span>
+        <span class="small">${meta}</span>
+        <button class="btn" type="button" data-a="rename">${t("Rename")}</button><button class="btn danger" type="button" data-a="del">${t("Delete")}</button></div>`;
+    };
+    let html = `<p class="small" style="margin:0 0 8px">${t("{d} districts · {u} UCs · {c} centers", { d: dists.length, u: new Set(P.map((p) => p.district + "|" + p.uc)).size, c: P.length })}</p><div class="pltree">`;
+    for (const d of dists) {
+      const dr = P.filter((p) => p.district === d), ucs = [...new Set(dr.map((p) => p.uc))];
+      html += `<div style="border-bottom:1px solid var(--line);padding:8px 0">` + row("d", { d }, dr, d, dr.find((p) => p.district_ur)?.district_ur,
+        t("{u} UCs · {c} centers · {p} people", { u: ucs.length, c: dr.length, p: people(dr) }));
+      if (PL.open.has(d)) {
+        html += `<div class="plbody">`;
+        for (const u of ucs) {
+          const ur = dr.filter((p) => p.uc === u);
+          html += row("u", { d, u }, ur, u, ur.find((p) => p.uc_ur)?.uc_ur, t("{c} centers · {p} people", { c: ur.length, p: people(ur) }));
+          for (const c of ur) html += row("c", { id: c.id }, [c], c.center, c.center_ur, t("{p} people", { p: people([c]) }));
+        }
+        html += `</div>`;
+      }
+      html += `</div>`;
+    }
+    box.innerHTML = html + `</div>`;
+    box.querySelectorAll(".plrow").forEach((r) => {
+      const lv = r.dataset.lv, at = JSON.parse(r.dataset.key), key = lv + "|" + r.dataset.key, n = Number(r.dataset.n);
+      const scope = (q) => lv === "d" ? q.eq("district", at.d) : lv === "u" ? q.eq("district", at.d).eq("uc", at.u) : q.eq("id", at.id);
+      const btn = (a) => r.querySelector(`[data-a="${a}"]`);
+      if (btn("toggle")) btn("toggle").onclick = () => { PL.open.has(at.d) ? PL.open.delete(at.d) : PL.open.add(at.d); renderPlaces(); };
+      if (btn("rename")) btn("rename").onclick = () => { PL.edit = key; renderPlaces(); $("places").querySelector("[data-en]")?.focus(); };
+      if (btn("cancel")) btn("cancel").onclick = () => { PL.edit = ""; renderPlaces(); };
+      if (btn("save")) btn("save").onclick = async () => {
+        const en = tidy(r.querySelector("[data-en]").value), ur = tidy(r.querySelector("[data-ur]").value) || null;
+        if (!en) return;
+        const f = { d: "district", u: "uc", c: "center" }[lv];
+        btn("save").disabled = true;
+        const { error } = await scope(sb.from("places").update({ [f]: en, [f + "_ur"]: ur }));
+        if (error) { btn("save").disabled = false; return plMsg(t("Couldn't save: ") + error.message, true); }
+        if (lv === "d" && PL.open.has(at.d)) { PL.open.delete(at.d); PL.open.add(en); }
+        PL.edit = ""; plMsg(t("Saved"));
+        await reloadPlaces();
+      };
+      if (btn("del")) armDelete(btn("del"), t("Delete"), n ? t("Confirm: {n} people lose their center", { n }) : t("Confirm delete"), async () => {
+        const { error } = await scope(sb.from("places").delete());
+        if (error) { btn("del").disabled = false; return plMsg(t("Couldn't save: ") + error.message, true); }
+        plMsg("");
+        await reloadPlaces();
+      });
+    });
+  }
+  async function reloadPlaces() {
+    await loadPlaces();
+    renderPlaces();
+    if (S.isStaff) loadTeam();
+  }
+  function fillUcList() {
+    const d = $("pl-d").value.trim();
+    $("pl-ulist").innerHTML = [...new Set(S.places.filter((p) => sameText(p.district, d)).map((p) => p.uc))].map((u) => `<option value="${esc(u)}">`).join("");
+  }
+  $("pl-d").oninput = fillUcList;
+  $("pl-add").onsubmit = async (e) => {
+    e.preventDefault();
+    let d = tidy($("pl-d").value), u = tidy($("pl-u").value);
+    const c = tidy($("pl-c").value);
+    if (!d || !u || !c) return;
+    // Reuse the existing spelling so "lahore" joins "Lahore".
+    const exD = S.places.find((p) => sameText(p.district, d)); if (exD) d = exD.district;
+    const exU = S.places.find((p) => p.district === d && sameText(p.uc, u)); if (exU) u = exU.uc;
+    if (S.places.some((p) => p.district === d && p.uc === u && sameText(p.center, c))) return plMsg(t("That center is already in the list."), true);
+    const dUr = tidy($("pl-d-ur").value), uUr = tidy($("pl-u-ur").value);
+    const { error } = await sb.from("places").insert({
+      district: d, uc: u, center: c, center_ur: tidy($("pl-c-ur").value) || null,
+      district_ur: dUr || exD?.district_ur || null, uc_ur: uUr || exU?.uc_ur || null
+    });
+    if (error) return plMsg(t("Couldn't save: ") + error.message, true);
+    // A new Urdu name for an existing district or UC applies to all its centers.
+    if (dUr && exD) await sb.from("places").update({ district_ur: dUr }).eq("district", d);
+    if (uUr && exU) await sb.from("places").update({ uc_ur: uUr }).eq("district", d).eq("uc", u);
+    $("pl-c").value = ""; $("pl-c-ur").value = "";
+    PL.open.add(d);
+    plMsg(t("Added {c}.", { c }));
+    $("pl-c").focus();
+    await reloadPlaces();
+  };
+  $("pl-export").onclick = async () => {
+    const X = await loadXlsx();
+    const rows = [["District", "UC", "Center", "District (Urdu)", "UC (Urdu)", "Center (Urdu)"]];
+    if (S.places.length) S.places.forEach((p) => rows.push([p.district, p.uc, p.center, p.district_ur || "", p.uc_ur || "", p.center_ur || ""]));
+    else rows.push(["Lahore", "UC-12 Shadman", "BHU Shadman", "لاہور", "", ""], ["Lahore", "UC-12 Shadman", "Outreach point A", "", "", ""], ["Lahore", "UC-15 Gulberg", "RHC Gulberg", "", "", ""]);
+    const ws = X.utils.aoa_to_sheet(rows);
+    ws["!cols"] = [{ wch: 22 }, { wch: 26 }, { wch: 34 }, { wch: 18 }, { wch: 18 }, { wch: 24 }];
+    const wb = X.utils.book_new();
+    X.utils.book_append_sheet(wb, ws, "Places");
+    X.writeFile(wb, S.places.length ? `districts-ucs-centers-${today()}.xlsx` : "districts-ucs-centers-template.xlsx");
+  };
+  $("pl-import").onclick = () => {
+    const inp = document.createElement("input");
+    inp.type = "file"; inp.accept = ".xlsx,.xls,.csv";
+    inp.onchange = async () => {
+      const file = inp.files[0];
+      if (!file) return;
+      try {
+        const X = await loadXlsx();
+        const wb = X.read(await file.arrayBuffer(), { type: "array" });
+        const rows = X.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, defval: "" });
+        const known = [...S.places], add = [], fixC = [], dUrs = new Map(), uUrs = new Map();
+        let had = 0, skipped = 0;
+        rows.forEach((r, i) => {
+          let [d, u, c, dUr, uUr, cUr] = r.map(tidy);
+          if (i === 0 && /district|ضلع/i.test(d)) return;
+          if (!d || !u || !c) { if (r.some((x) => tidy(x))) skipped++; return; }
+          const exD = known.find((p) => sameText(p.district, d)); if (exD) d = exD.district;
+          const exU = known.find((p) => p.district === d && sameText(p.uc, u)); if (exU) u = exU.uc;
+          // An Urdu district or UC name applies to every center in it.
+          if (dUr) dUrs.set(d, dUr);
+          if (uUr) uUrs.set(d + "\n" + u, uUr);
+          const ex = known.find((p) => p.district === d && p.uc === u && sameText(p.center, c));
+          if (ex) { had++; if (ex.id && cUr && cUr !== ex.center_ur) fixC.push({ id: ex.id, center_ur: cUr }); return; }
+          const row = { district: d, uc: u, center: c, district_ur: exD?.district_ur || null, uc_ur: exU?.uc_ur || null, center_ur: cUr || null };
+          known.push(row); add.push(row);
+        });
+        for (const p of add) { p.district_ur = dUrs.get(p.district) || p.district_ur; p.uc_ur = uUrs.get(p.district + "\n" + p.uc) || p.uc_ur; }
+        plMsg("…");
+        for (let i = 0; i < add.length; i += 500) {
+          const { error } = await sb.from("places").insert(add.slice(i, i + 500));
+          if (error) throw error;
+        }
+        for (const [d, ur] of dUrs) if (S.places.some((p) => p.district === d && p.district_ur !== ur)) await sb.from("places").update({ district_ur: ur }).eq("district", d);
+        for (const [k, ur] of uUrs) {
+          const [d, u] = k.split("\n");
+          if (S.places.some((p) => p.district === d && p.uc === u && p.uc_ur !== ur)) await sb.from("places").update({ uc_ur: ur }).eq("district", d).eq("uc", u);
+        }
+        for (const f of fixC) await sb.from("places").update({ center_ur: f.center_ur }).eq("id", f.id);
+        add.forEach((p) => PL.open.add(p.district));
+        plMsg([t("Added {n} places.", { n: add.length }), had ? t("{n} were already in the list.", { n: had }) : "",
+          skipped ? t("{n} rows were skipped because District, UC or Center was empty.", { n: skipped }) : ""].filter(Boolean).join(" "));
+        await reloadPlaces();
+      } catch (e) { plMsg(t("The file couldn't be read: ") + (e.message || e), true); }
+    };
+    inp.click();
+  };
 
   /* ---------- chat ---------- */
   function mdToHtml(src) {
@@ -1310,7 +1736,12 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
   }
 
   /* ---------- training ---------- */
-  const KINDS = { read: "Read", watch: "Watch", task: "Practice task", quiz: "Quiz" };
+  const KINDS = { read: "Read", watch: "Watch", task: "Practice task", quiz: "Quiz", assignment: "Questions" };
+  const EDIT_KINDS = { read: "Read", watch: "Watch", task: "Practice task", quiz: "Quiz (auto-marked)", assignment: "Questions (supervisor marks)" };
+  const QTYPES = { choice: "Multiple choice", text: "Short answer", longtext: "Long answer", yesno: "Yes / No", number: "Number", checklist: "Checklist", file: "File or photo upload" };
+  const STATUS = { submitted: ["Waiting for review", "wait"], approved: ["Approved", "done"], returned: ["Returned", "fail"] };
+  const statusOf = (x) => STATUS[x.status] || STATUS.submitted;
+  const subOf = (uid, m, s) => T.subs.find((x) => x.user_id === uid && x.module_id === m.id && x.step_id === s.id);
   const rid = () => Math.random().toString(36).slice(2, 10);
   const skey = (m, s) => m.id + ":" + s.id;
   const isDone = (m, s) => !!(T.progress.done || {})[skey(m, s)];
@@ -1327,6 +1758,9 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
   const passOf = (s) => Math.min(100, Math.max(1, Number(s.passMark) || 80));
   const quizRow = (uid, m, s) => T.quiz.find((r) => r.user_id === uid && r.module_id === m.id && r.step_id === s.id);
   const findStep = (mid, sid) => { const m = T.modules.find((x) => x.id === mid); return m ? { m, s: (m.steps || []).find((x) => x.id === sid) } : null; };
+  // A pre-test counts its first (only) attempt; other quizzes count the best attempt.
+  const qScore = (r, s) => s && s.pretest ? (r.first_score ?? r.best) : r.best;
+  const isPre = (r) => !!findStep(r.module_id, r.step_id)?.s?.pretest;
 
   function renderTraining() {
     if (T.editing) return;
@@ -1337,8 +1771,9 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
     T.open = null;
     root.innerHTML = (S.isStaff ? `<div class="subnav" role="tablist">${[["modules", "Modules"], ["team", "Team progress"], ["edit", "Edit modules"]].map(([k, v]) =>
       `<button type="button" role="tab" data-sub="${k}" aria-selected="${T.sub === k}">${t(v)}</button>`).join("")}</div>` : "") + `<div id="tr-body"></div>`;
-    root.querySelectorAll("[data-sub]").forEach((b) => b.onclick = () => { T.sub = b.dataset.sub; T.person = null; renderTraining(); });
+    root.querySelectorAll("[data-sub]").forEach((b) => b.onclick = () => { T.sub = b.dataset.sub; T.person = null; T.review = null; renderTraining(); });
     const body = $("tr-body");
+    if (S.isStaff && T.review) return renderReview(body, T.review);
     if (S.isStaff && T.sub === "team") return T.person ? renderPerson(body, T.person) : renderTeam(body);
     if (S.isStaff && T.sub === "edit") return renderEditList(body);
     renderModuleList(body);
@@ -1348,10 +1783,15 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
     const total = T.modules.length;
     const doneCount = T.modules.filter((m) => stats(m).complete).length;
     root.innerHTML = `
-      <div class="tr-head"><div><h2>${t("Training")}</h2><p>${t("Work through each module in order. Steps unlock one at a time, and your progress is saved to your account.")}</p></div></div>
+      <div class="tr-head"><div><h2>${t("Training")}</h2><p>${t("Work through each module in order. Steps unlock one at a time, and your progress is saved to your account.")}</p></div>
+      ${S.isStaff ? `<span class="actions"><button class="btn" type="button" data-goedit>${t("Edit modules")}</button><button class="btn primary" type="button" data-new>${t("New module")}</button></span>` : ""}</div>
       ${total ? `<p class="trsum">${t("{d} of {n} modules complete", { d: doneCount, n: total })}</p>` : ""}
       <div class="mods"></div>
       ${S.isStaff ? "" : `<div class="stack" style="margin-top:32px" id="my-scores"></div>`}`;
+    const ge = root.querySelector("[data-goedit]");
+    if (ge) ge.onclick = () => { T.sub = "edit"; renderTraining(); };
+    const nm = root.querySelector("[data-new]");
+    if (nm) nm.onclick = () => startEdit(null);
     const grid = root.querySelector(".mods");
     if (!total) grid.outerHTML = `<div class="empty"><h3>${t("No training modules yet")}</h3><p>${S.isStaff ? t("Create the first module in Edit modules.") : t("Modules will appear here once your supervisor sets them up.")}</p></div>`;
     T.modules.forEach((m, i) => {
@@ -1368,12 +1808,15 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
         <div class="foot">
           <div class="bar"><i style="width:${st.n ? (st.d / st.n) * 100 : 0}%"></i></div>
           <div class="row"><span class="small">${t("{d} of {n} steps", { d: st.d, n: st.n })}${st.complete && doneAt ? " · " + fmtDate(doneAt) : ""}</span>
-          ${lk ? `<span class="small">${t("Finish module {n} first", { n: pad(i) })}</span>` : ""}</div>
+          ${lk ? `<span class="small">${t("Finish module {n} first", { n: pad(i) })}</span>` : ""}
+          ${S.isStaff ? `<button class="iconbtn" type="button" data-edit>${t("Edit")}</button>` : ""}</div>
         </div>`;
+      const eb = card.querySelector("[data-edit]");
+      if (eb) eb.onclick = () => startEdit(m);
       if (!lk) {
         card.tabIndex = 0;
         const go = () => { T.open = m.id; renderTraining(); window.scrollTo({ top: 0 }); };
-        card.onclick = go;
+        card.onclick = (e) => { if (!e.target.closest("button")) go(); };
         card.onkeydown = (e) => { if (e.key === "Enter" && e.target === card) go(); };
       }
       grid.appendChild(card);
@@ -1383,6 +1826,7 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
       mine.innerHTML = `
         <div class="panel"><h2>${t("My scores")}</h2>
           <h3 style="font-size:16px">${t("Quiz results")}</h3>${quizTable(S.user.id, false)}
+          <h3 style="font-size:16px;margin-top:8px">${t("Submitted answers")}</h3>${subsTable(T.subs.filter((x) => x.user_id === S.user.id), false)}
           <h3 style="font-size:16px;margin-top:8px">${t("Supervisor assessments")}</h3>${assessTable(T.assess.filter((a) => a.vaccinator_id === S.user.id), false)}
         </div>`;
     }
@@ -1394,8 +1838,8 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
     rows.sort((a, b) => T.modules.indexOf(a.f.m) - T.modules.indexOf(b.f.m));
     return `<div class="tablewrap"><table class="team"><thead><tr><th>${t("Module")}</th><th>${t("Quiz")}</th><th>${t("Best score")}</th><th>${t("Result")}</th>${withAttempts ? `<th>${t("Attempts")}</th>` : ""}<th>${t("Last attempt")}</th></tr></thead><tbody>${rows.map(({ r, f }) => `
       <tr><td class="wrap">${esc(L(f.m, "title"))}</td><td class="wrap">${esc(L(f.s, "title"))}</td>
-      <td><span class="score ${r.passed ? "pass" : "fail"}">${r.best}%</span></td>
-      <td>${r.passed ? `<span class="pill done">${t("Passed")}</span>` : `<span class="pill fail">${t("Not passed yet")}</span>`}</td>
+      <td><span class="score ${f.s.pretest ? "" : r.passed ? "pass" : "fail"}">${qScore(r, f.s)}%</span></td>
+      <td>${f.s.pretest ? `<span class="pill">${t("Pre-test")}</span>` : r.passed ? `<span class="pill done">${t("Passed")}</span>` : `<span class="pill fail">${t("Not passed yet")}</span>`}</td>
       ${withAttempts ? `<td class="num">${r.attempts}</td>` : ""}<td class="num">${fmtDate(r.last_at)}</td></tr>`).join("")}</tbody></table></div>`;
   }
 
@@ -1412,7 +1856,9 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
     const i = T.modules.indexOf(m);
     if (locked(i)) { T.open = null; return renderTraining(); }
     const st = stats(m), steps = m.steps || [];
-    const cur = steps.findIndex((s) => !isDone(m, s));
+    // Answers waiting for review don't hold up the rest of the module.
+    const waitingReview = (s) => s.kind === "assignment" && !isDone(m, s) && subOf(S.user.id, m, s)?.status === "submitted";
+    const cur = steps.findIndex((s) => !isDone(m, s) && !waitingReview(s));
     const next = T.modules[i + 1];
     const desc = L(m, "description");
     root.innerHTML = `
@@ -1430,17 +1876,20 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
     const nx = root.querySelector("[data-next]"); if (nx) nx.onclick = () => { T.open = next.id; renderTraining(); window.scrollTo({ top: 0 }); };
     const track = root.querySelector(".track");
     steps.forEach((s, j) => {
-      const done = isDone(m, s), current = j === cur;
+      const done = isDone(m, s), current = j === cur, waiting = waitingReview(s);
       const li = document.createElement("li");
-      li.className = "step " + (done ? "done" : current ? "current" : "locked");
+      li.className = "step " + (done ? "done" : current || waiting ? "current" : "locked");
       const r = s.resourceId ? byId(s.resourceId) : null;
       const qr = s.kind === "quiz" ? quizRow(S.user.id, m, s) : null;
+      const sub = s.kind === "assignment" ? subOf(S.user.id, m, s) : null;
       li.innerHTML = `
         <div class="dot" aria-hidden="true">${done ? "✓" : j + 1}</div>
-        <div style="min-width:0"><div class="shead"><h3>${esc(L(s, "title"))}</h3><span class="kind">${t(KINDS[s.kind] || "Step")}${done ? " · " + t("done {d}", { d: fmtDate(T.progress.done[skey(m, s)]) }) : ""}${qr ? " · " + t("best score {s}%", { s: qr.best }) : ""}</span></div></div>`;
+        <div style="min-width:0"><div class="shead"><h3>${esc(L(s, "title"))}</h3><span class="kind">${t(KINDS[s.kind] || "Step")}${done ? " · " + t("done {d}", { d: fmtDate(T.progress.done[skey(m, s)]) }) : ""}${qr ? " · " + (s.pretest ? t("score {s}%", { s: qScore(qr, s) }) : t("best score {s}%", { s: qr.best })) : ""}${sub && !done ? " · " + t(statusOf(sub)[0]) : ""}${done && sub?.score != null ? " · " + t("score {s}/100", { s: sub.score }) : ""}</span></div></div>`;
       const col = li.lastElementChild;
       if (done && r) col.appendChild(openLink(r, null, t("Review: {t}", { t: L(r, "title") }), "small"));
-      if (current) col.appendChild(stepBody(m, s, r));
+      if (done && s.kind === "quiz") col.appendChild(quizReview(m, s));
+      if (done && sub) { const d = document.createElement("div"); d.className = "sbody"; d.innerHTML = answersView(s, sub) + (sub.feedback ? `<p class="small" style="margin:0">${t("Feedback")}: ${esc(sub.feedback)}</p>` : ""); col.appendChild(d); }
+      if (current || waiting) col.appendChild(stepBody(m, s, r));
       track.appendChild(li);
     });
     if (!steps.length) track.outerHTML = `<div class="empty" style="margin-top:20px"><p>${t("This module has no steps yet.")}</p></div>`;
@@ -1478,7 +1927,7 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
           <p class="qtext">${qs.length > 1 ? `<span class="small">${t("Question {n} of {total}", { n: qi + 1, total: qs.length })}</span><br>` : ""}${esc(q.question)}</p>
           <div class="opts">${(q.options || []).map((o, k) => `<label><input type="radio" name="q-${esc(s.id)}-${qi}" value="${k}"><span>${esc(o)}</span></label>`).join("")}</div>
         </div>`).join("") + `
-        <p class="small" style="margin:0 0 10px">${t("Pass mark: {p}%", { p: passOf(s) })}</p>
+        <p class="small" style="margin:0 0 10px">${s.pretest ? t("Pre-test: you get one try. Your score is recorded so you can see how much you improve, and you don't need to pass.") : t("Pass mark: {p}%", { p: passOf(s) })}</p>
         <div class="actions" style="justify-content:flex-start"><button class="btn primary" type="button" data-check>${t("Submit answers")}</button></div>
         <p class="feedback" data-fb hidden style="margin-top:10px"></p>`;
       const btn = act.querySelector("[data-check]");
@@ -1490,10 +1939,12 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
         btn.disabled = true;
         const { data, error } = await sb.rpc("submit_quiz", { p_module: m.id, p_step: s.id, p_choices: choices });
         btn.disabled = false;
+        if (s.pretest && error && /already taken/i.test(error.message || "")) { await loadScores(true); return completeStep(m, s); }
         if (error || !data) { fb.hidden = false; fb.textContent = t("Your answers couldn't be checked. Try again."); return; }
         // Refresh scores without redrawing, so the feedback below stays on screen.
         await loadScores(true);
-        if (data.passed) return completeStep(m, s);
+        delete T.revData[skey(m, s)];
+        if (data.passed) { if (!data.pretest) T.revOpen = skey(m, s); return completeStep(m, s); }
         for (const w of data.wrong || []) act.querySelector(`.qblock[data-q="${w}"]`)?.classList.add("wrong");
         fb.hidden = false;
         fb.textContent = t("You scored {score}% ({c} of {n} correct). You need {p}% to pass. Look again at the questions marked in red and try again.", { score: data.score, c: data.correct, n: data.total, p: data.pass_mark })
@@ -1504,6 +1955,8 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
           fb.after(a);
         }
       };
+    } else if (s.kind === "assignment") {
+      renderAssignment(act, m, s);
     } else if (s.kind === "task") {
       act.innerHTML = `<label class="check"><input type="checkbox" data-cb> ${t("I've completed this task")}</label><div class="actions" style="justify-content:flex-start;margin-top:12px">${markBtn(false)}</div>`;
       act.querySelector("[data-cb]").onchange = (e) => { act.querySelector("[data-mark]").disabled = !e.target.checked; };
@@ -1517,10 +1970,133 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
     return box;
   }
 
+  // "Review answers" on a finished quiz: the vaccinator's choices next to the correct options.
+  // The server only returns them after the quiz is passed (pre-tests: after the module's other quizzes are passed).
+  function quizReview(m, s) {
+    const box = document.createElement("div");
+    box.className = "qreview";
+    const key = skey(m, s), uid = S.user.id;
+    const allowed = s.pretest
+      ? quizSteps(m).filter((x) => !x.pretest).every((x) => quizRow(uid, m, x)?.passed) && !!quizRow(uid, m, s)
+      : !!quizRow(uid, m, s)?.passed;
+    if (!allowed) {
+      if (s.pretest && quizRow(uid, m, s)) box.innerHTML = `<p class="small" style="margin:0">${t("You can review your pre-test answers after you pass the post-test.")}</p>`;
+      return box;
+    }
+    const open = T.revOpen === key;
+    box.innerHTML = `<button class="btn" type="button" data-rvbtn aria-expanded="${open}">${t(open ? "Hide answers" : "Review answers")}</button><div data-rv></div>`;
+    box.querySelector("[data-rvbtn]").onclick = () => { T.revOpen = open ? null : key; renderTraining(); };
+    if (!open) return box;
+    const out = box.querySelector("[data-rv]");
+    const draw = (d) => {
+      const qs = questionsOf(s), ch = Array.isArray(d.choices) ? d.choices : null, cor = d.correct || [];
+      const right = ch ? qs.filter((q, i) => ch[i] === cor[i]).length : null;
+      out.innerHTML = (ch ? `<p class="small" style="margin:12px 0 0">${t("You got {c} of {n} right.", { c: right, n: qs.length })}</p>`
+          : `<p class="small" style="margin:12px 0 0">${t("Your answers from this try weren't saved, so only the correct options are shown.")}</p>`)
+        + `<ol class="rvlist">${qs.map((q, i) => {
+          const ok = ch && ch[i] === cor[i];
+          return `<li class="${ch ? (ok ? "ok" : "bad") : ""}"><p class="qtext">${esc(q.question)}</p><ul>${(q.options || []).map((o, k) => {
+            const isCor = k === cor[i], mine = ch && k === ch[i];
+            const tag = isCor && mine ? t("Your answer · correct") : isCor ? t("Correct answer") : mine ? t("Your answer") : "";
+            return `<li class="${isCor ? "cor" : mine ? "mine" : ""}"><span class="mk" aria-hidden="true">${isCor ? "✓" : mine ? "✗" : ""}</span><span>${esc(o)}</span>${tag ? `<span class="tag">${tag}</span>` : ""}</li>`;
+          }).join("")}</ul></li>`;
+        }).join("")}</ol>`;
+    };
+    if (T.revData[key]) draw(T.revData[key]);
+    else {
+      out.innerHTML = `<p class="small" style="margin:12px 0 0">${t("Loading…")}</p>`;
+      sb.rpc("quiz_review", { p_module: m.id, p_step: s.id }).then(({ data, error }) => {
+        if (error || !data) { out.innerHTML = `<p class="err" style="margin:12px 0 0">${t("Your answers couldn't be loaded. Try again.")}</p>`; return; }
+        T.revData[key] = data; draw(data);
+      });
+    }
+    return box;
+  }
+
+  // Answers form for a "Questions" step. A supervisor marks it later.
+  function answersView(s, sub) {
+    const ans = (sub && sub.answers) || {};
+    return `<ol class="answers">${(s.items || []).map((it) => {
+      const v = ans[it.id];
+      let out;
+      if (v == null || v === "" || (Array.isArray(v) && !v.length)) out = `<span class="small">${t("No answer")}</span>`;
+      else if (it.type === "file") out = S.surls[v.path] ? `<a href="${esc(S.surls[v.path])}" target="_blank" rel="noopener">${esc(v.name || t("Open file"))}</a>` : esc(v.name || "");
+      else if (it.type === "yesno") out = esc(t(v === "yes" ? "Yes" : "No"));
+      else if (Array.isArray(v)) out = v.map((x) => "✓ " + esc(x)).join("<br>");
+      else out = esc(v);
+      return `<li><p class="q">${esc(it.label)}</p><p class="a" dir="auto">${out}</p></li>`;
+    }).join("")}</ol>`;
+  }
+
+  function renderAssignment(act, m, s) {
+    const sub = subOf(S.user.id, m, s);
+    const items = s.items || [];
+    if (sub && sub.status === "submitted") {
+      act.innerHTML = `<p class="notice" style="margin:0 0 14px">${t("Submitted {d}. Waiting for your supervisor to review.", { d: fmtDate(sub.submitted_at) })}</p>${answersView(s, sub)}`;
+      return;
+    }
+    const prev = (sub && sub.answers) || {};
+    const nameOf = (it) => `a-${s.id}-${it.id}`;
+    const field = (it) => {
+      const n = esc(nameOf(it)), v = prev[it.id], opts = it.options || [];
+      switch (it.type) {
+        case "choice": return `<div class="opts">${opts.map((o) => `<label><input type="radio" name="${n}" value="${esc(o)}" ${v === o ? "checked" : ""}><span>${esc(o)}</span></label>`).join("")}</div>`;
+        case "checklist": return `<div class="opts">${opts.map((o) => `<label><input type="checkbox" name="${n}" value="${esc(o)}" ${Array.isArray(v) && v.includes(o) ? "checked" : ""}><span>${esc(o)}</span></label>`).join("")}</div>`;
+        case "yesno": return `<div class="opts">${["yes", "no"].map((o) => `<label><input type="radio" name="${n}" value="${o}" ${v === o ? "checked" : ""}><span>${t(o === "yes" ? "Yes" : "No")}</span></label>`).join("")}</div>`;
+        case "longtext": return `<textarea name="${n}" rows="4" dir="auto">${esc(v || "")}</textarea>`;
+        case "number": return `<input type="number" name="${n}" value="${esc(v ?? "")}" inputmode="decimal">`;
+        case "file": return `<input type="file" name="${n}" accept="image/*,application/pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx">${v && v.name ? `<span class="small">${t("Current file: {f}", { f: esc(v.name) })}</span>` : ""}`;
+        default: return `<input type="text" name="${n}" value="${esc(v || "")}" dir="auto">`;
+      }
+    };
+    act.innerHTML = (sub && sub.status === "returned"
+        ? `<div class="notice warn" style="margin-bottom:14px"><strong>${t("Your supervisor asked for changes:")}</strong> <span dir="auto">${esc(sub.feedback || "")}</span><br>${t("Update your answers and submit again.")}</div>` : "")
+      + items.map((it, i) => `<div class="form-q"><p class="qtext" style="margin:0;font-weight:600" dir="auto">${i + 1}. ${esc(it.label)}${it.required ? ' <span class="req" aria-label="required">*</span>' : ""}</p>${field(it)}</div>`).join("")
+      + `<div class="actions" style="justify-content:flex-start"><button class="btn primary" type="button" data-submit>${t("Submit for review")}</button></div><p class="feedback" data-fb hidden style="margin-top:10px"></p>`;
+    const btn = act.querySelector("[data-submit]"), fb = act.querySelector("[data-fb]");
+    btn.onclick = async () => {
+      const fail = (msg) => { fb.hidden = false; fb.textContent = msg; btn.disabled = false; btn.textContent = t("Submit for review"); };
+      const answers = {};
+      let missing = false;
+      for (const it of items) {
+        const els = [...act.querySelectorAll(`[name="${CSS.escape(nameOf(it))}"]`)];
+        let v;
+        if (it.type === "checklist") v = els.filter((e) => e.checked).map((e) => e.value);
+        else if (it.type === "choice" || it.type === "yesno") v = els.find((e) => e.checked)?.value ?? null;
+        else if (it.type === "file") v = els[0]?.files[0] || prev[it.id] || null;
+        else v = (els[0]?.value || "").trim();
+        const empty = v == null || v === "" || (Array.isArray(v) && !v.length);
+        if (it.required && empty) missing = true;
+        answers[it.id] = empty ? null : v;
+      }
+      if (missing) return fail(t("Answer the questions marked * first."));
+      btn.disabled = true;
+      for (const it of items) {
+        const f = answers[it.id];
+        if (it.type !== "file" || !(f instanceof File)) continue;
+        if (f.size > MAX_BYTES) return fail(t("Over 50 MB. Compress it or split it into parts."));
+        btn.textContent = t("Uploading {f}…", { f: f.name });
+        const path = `${S.user.id}/${crypto.randomUUID()}/${safeName(f.name)}`;
+        const { error } = await sb.storage.from(SBUCKET).upload(path, f, { contentType: typeOf(f), upsert: false });
+        if (error) return fail(t("Your answers couldn't be submitted: ") + error.message);
+        answers[it.id] = { path, name: f.name };
+      }
+      const { error } = await sb.from("submissions").upsert({
+        user_id: S.user.id, module_id: m.id, step_id: s.id, answers, status: "submitted",
+        score: null, feedback: null, reviewer_id: null, reviewer_name: null, submitted_at: new Date().toISOString(), reviewed_at: null
+      }, { onConflict: "user_id,module_id,step_id" });
+      if (error) return fail(t("Your answers couldn't be submitted: ") + error.message);
+      await loadScores();
+    };
+  }
+
   async function completeStep(m, s) {
     const now = new Date().toISOString();
-    const done = { ...(T.progress.done || {}), [skey(m, s)]: now };
-    const modules_done = { ...(T.progress.modules_done || {}) };
+    // Start from the saved copy: a supervisor may have approved answers since this page loaded.
+    const { data: fresh } = await sb.from("progress").select("*").eq("user_id", S.user.id).maybeSingle();
+    const base = fresh || T.progress;
+    const done = { ...(base.done || {}), [skey(m, s)]: now };
+    const modules_done = { ...(base.modules_done || {}) };
     if ((m.steps || []).every((x) => done[skey(m, x)])) modules_done[m.id] = now;
     const row = { user_id: S.user.id, done, modules_done, updated_at: now };
     const { error } = await sb.from("progress").upsert(row);
@@ -1537,31 +2113,95 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
     const mids = new Set(T.modules.map((m) => m.id));
     const q = T.quiz.filter((r) => r.user_id === uid && mids.has(r.module_id));
     const as = T.assess.filter((a) => a.vaccinator_id === uid);
-    const times = [p.updated_at, ...q.map((r) => r.last_at), ...as.map((a) => a.created_at)].filter(Boolean).sort();
+    const subs = T.subs.filter((x) => x.user_id === uid && mids.has(x.module_id));
+    const times = [p.updated_at, ...q.map((r) => r.last_at), ...as.map((a) => a.created_at), ...subs.map((x) => x.submitted_at)].filter(Boolean).sort();
     return {
-      p, q, as,
+      p, q, as, subs,
+      pending: subs.filter((x) => x.status === "submitted").length,
+      ansAvg: avg(subs.filter((x) => x.score != null).map((x) => x.score)),
       modsDone: T.modules.filter((m) => (p.modules_done || {})[m.id]).length,
-      quizAvg: avg(q.map((r) => r.best)),
+      quizAvg: avg(q.filter((r) => !isPre(r)).map((r) => r.best)),  // pre-tests are a starting point, not a result
       latest: as[0] || null,
       assessAvg: avg(as.map((a) => a.score)),
       last: times.length ? times[times.length - 1] : null
     };
   }
 
+  function subsTable(list, showName) {
+    const rows = list.map((x) => ({ x, f: findStep(x.module_id, x.step_id) })).filter((r) => r.f && r.f.s);
+    if (!rows.length) return `<p class="hint" style="margin:0">${showName ? t("Nothing to review right now.") : t("No answers submitted yet.")}</p>`;
+    const name = (id) => { const p = S.people.find((q) => q.id === id); return p ? (p.full_name || p.email) : ""; };
+    return `<div class="tablewrap"><table class="team"><thead><tr>${showName ? `<th>${t("Vaccinator")}</th>` : ""}<th>${t("Module")}</th><th>${t("Step")}</th><th>${t("Status")}</th><th>${t("Score")}</th><th>${t("Submitted on")}</th>${S.isStaff ? "<th></th>" : `<th>${t("Feedback")}</th>`}</tr></thead><tbody>${rows.map(({ x, f }) => `
+      <tr>${showName ? `<td>${esc(name(x.user_id))}</td>` : ""}<td class="wrap">${esc(L(f.m, "title"))}</td><td class="wrap">${esc(L(f.s, "title"))}</td>
+      <td><span class="pill ${statusOf(x)[1]}">${t(statusOf(x)[0])}</span></td><td class="num">${x.score == null ? "—" : x.score + "/100"}</td><td class="num">${fmtDate(x.submitted_at)}</td>
+      ${S.isStaff ? `<td><button class="btn${x.status === "submitted" ? " primary" : ""}" type="button" data-review="${esc(x.id)}">${t(x.status === "submitted" ? "Review" : "View")}</button></td>` : `<td class="wrap" dir="auto">${esc(x.feedback || "")}</td>`}</tr>`).join("")}</tbody></table></div>`;
+  }
+  function wireReview(root) {
+    root.querySelectorAll("[data-review]").forEach((b) => b.onclick = () => { T.review = b.dataset.review; renderTraining(); window.scrollTo({ top: 0 }); });
+  }
+
+  function renderReview(root, id) {
+    const x = T.subs.find((y) => y.id === id);
+    const f = x && findStep(x.module_id, x.step_id);
+    if (!x || !f || !f.s) { T.review = null; return renderTraining(); }
+    const p = S.people.find((q) => q.id === x.user_id);
+    root.innerHTML = `
+      <button class="btn" type="button" data-back>${t("← Back")}</button>
+      <div class="tr-head" style="margin-top:18px"><div><span class="eyebrow">${esc(L(f.m, "title"))}</span><h2>${esc(L(f.s, "title"))}</h2>
+        <p>${esc(p ? (p.full_name || p.email) : "")} · ${t("Submitted on")} ${fmtDate(x.submitted_at)} · <span class="pill ${statusOf(x)[1]}">${t(statusOf(x)[0])}</span></p></div></div>
+      <div class="stack">
+        <div class="panel"><h2>${t("Submitted answers")}</h2>${answersView(f.s, x)}</div>
+        <div class="panel"><h2>${t("Review")}</h2>
+          <div class="asform">
+            <label class="field" for="rv-score"><span>${t("Score out of 100")}</span><input id="rv-score" type="number" min="0" max="100" step="1" inputmode="numeric" value="${x.score ?? ""}"></label>
+            <label class="field full" for="rv-fb"><span>${t("Feedback for the vaccinator (optional)")}</span><textarea id="rv-fb" rows="3" dir="auto">${esc(x.feedback || "")}</textarea></label>
+            <p class="feedback full" id="rv-err" hidden></p>
+            <div class="actions full"><button class="btn primary" type="button" data-approve>${t("Approve")}</button><button class="btn" type="button" data-return>${t("Return for changes")}</button></div>
+          </div>
+        </div>
+      </div>`;
+    root.querySelector("[data-back]").onclick = () => { T.review = null; renderTraining(); };
+    const btns = root.querySelectorAll("[data-approve],[data-return]");
+    const save = async (status) => {
+      const err = $("rv-err"), raw = $("rv-score").value;
+      const score = raw === "" ? null : Number(raw);
+      const fail = (msg) => { err.hidden = false; err.textContent = msg; btns.forEach((b) => b.disabled = false); };
+      if (score != null && (!Number.isInteger(score) || score < 0 || score > 100)) return fail(t("Enter a score from 0 to 100."));
+      if (status === "approved" && score == null) return fail(t("Give a score from 0 to 100 to approve."));
+      btns.forEach((b) => b.disabled = true);
+      const { error } = await sb.from("submissions").update({
+        status, score, feedback: $("rv-fb").value.trim() || null,
+        reviewer_id: S.user.id, reviewer_name: S.me.full_name || S.user.email, reviewed_at: new Date().toISOString()
+      }).eq("id", x.id);
+      if (error) return fail(t("The review couldn't be saved: ") + error.message);
+      T.review = null;
+      await loadScores(true);
+      await loadTeam();
+    };
+    root.querySelector("[data-approve]").onclick = () => save("approved");
+    root.querySelector("[data-return]").onclick = () => save("returned");
+  }
+
   function renderTeam(root) {
     const people = vaccinators();
+    const waiting = T.subs.filter((x) => x.status === "submitted");
     root.innerHTML = `
       <div class="tr-head"><div><h2>${t("Team progress")}</h2><p>${t("Every vaccinator's training, quiz scores and supervisor assessments. Click a name to see details or add an assessment.")}</p></div>
       ${people.length ? `<button class="btn" type="button" data-csv>${t("Download (Excel)")}</button>` : ""}</div>
-      <div class="panel" style="padding:8px 8px"><div class="tablewrap" id="team"></div></div>`;
+      <div class="panel" style="margin-bottom:20px"><h2>${t("Answers waiting for your review")} ${waiting.length ? `<span class="pill wait">${waiting.length}</span>` : ""}</h2>${subsTable(waiting, true)}</div>
+      <div class="panel" style="padding:8px 8px"><div class="tablewrap" id="team"></div></div>
+      <div class="panel" style="margin-top:20px" id="tres"></div>`;
+    wireReview(root);
+    renderResults(root.querySelector("#tres"), people);
     const box = root.querySelector("#team");
     if (!people.length) { box.innerHTML = `<p class="hint" style="margin:12px">${t("No vaccinators have signed up yet.")}</p>`; return; }
-    box.innerHTML = `<table class="team"><thead><tr><th>${t("Vaccinator")}</th><th>${t("Modules done")}</th><th>${t("Quiz average")}</th><th>${t("Latest assessment")}</th><th>${t("Last active")}</th></tr></thead><tbody>${people.map((p) => {
+    box.innerHTML = `<table class="team"><thead><tr><th>${t("Vaccinator")}</th><th>${t("Modules done")}</th><th>${t("Quiz average")}</th><th>${t("To review")}</th><th>${t("Latest assessment")}</th><th>${t("Last active")}</th></tr></thead><tbody>${people.map((p) => {
       const s = summary(p.id);
       return `<tr class="click" tabindex="0" data-pid="${esc(p.id)}">
-        <td><span class="link">${esc(p.full_name || p.email)}</span>${p.full_name ? `<div class="small">${esc(p.email || "")}</div>` : ""}</td>
+        <td><span class="link">${esc(p.full_name || p.email)}</span>${p.full_name ? `<div class="small">${esc(p.email || "")}</div>` : ""}${wtype(p) || placeOf(p.place_id) ? `<div class="small">${esc([wtype(p), placeText(p.place_id)].filter(Boolean).join(" · "))}</div>` : ""}</td>
         <td class="num">${t("{d} of {n}", { d: s.modsDone, n: T.modules.length })}</td>
         <td class="num">${pct(s.quizAvg)}</td>
+        <td>${s.pending ? `<span class="pill wait">${s.pending}</span>` : "—"}</td>
         <td class="num">${s.latest ? `${s.latest.score}/100 · ${fmtDate(s.latest.assessed_on)}` : "—"}</td>
         <td class="num">${s.last ? fmtDate(s.last) : "—"}</td></tr>`;
     }).join("")}</tbody></table>`;
@@ -1573,15 +2213,54 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
     root.querySelector("[data-csv]").onclick = downloadCsv;
   }
 
+  // Test results: one module at a time, every vaccinator's score on each quiz in it,
+  // and the change from pre-test to the last test when the module has a pre-test.
+  const quizSteps = (m) => (m.steps || []).filter((s) => s.kind === "quiz");
+  function renderResults(box, people) {
+    const mods = T.modules.filter((m) => quizSteps(m).length);
+    if (!mods.length || !people.length) { box.remove(); return; }
+    if (!mods.some((m) => m.id === T.resMod)) T.resMod = (mods.find((m) => quizSteps(m).some((s) => s.pretest)) || mods[0]).id;
+    const m = mods.find((x) => x.id === T.resMod), qs = quizSteps(m);
+    const pre = qs.find((s) => s.pretest), post = [...qs].reverse().find((s) => !s.pretest);
+    const cell = (uid, s) => quizRow(uid, m, s);
+    const taken = (s) => people.filter((p) => cell(p.id, s));
+    const change = (uid) => { const a = cell(uid, pre), b = cell(uid, post); return a && b ? qScore(b, post) - qScore(a, pre) : null; };
+    const fmtChg = (n) => n == null ? "—" : `<span class="chg ${n > 0 ? "up" : n < 0 ? "down" : ""}">${n > 0 ? "+" : ""}${n}</span>`;
+    const chgs = pre && post ? people.map((p) => change(p.id)).filter((n) => n != null) : [];
+    box.innerHTML = `
+      <div class="tres-head"><div><h2>${t("Test results")}</h2><p class="hint" style="margin-top:4px">${t("Who has taken each test and their score. Pre-tests show the first try; other tests show the best try, with the number of tries.")}</p></div>
+        <label class="small">${t("Module")} <select data-resmod>${mods.map((x) => `<option value="${esc(x.id)}" ${x.id === m.id ? "selected" : ""}>${esc(L(x, "title"))}</option>`).join("")}</select></label></div>
+      <div class="tablewrap"><table class="team">
+        <thead><tr><th>${t("Vaccinator")}</th>${qs.map((s) => `<th>${esc(L(s, "title"))}</th>`).join("")}${pre && post ? `<th>${t("Change")}</th>` : ""}</tr></thead>
+        <tbody>${people.map((p) => `<tr class="click" tabindex="0" data-pid="${esc(p.id)}"><td><span class="link">${esc(p.full_name || p.email)}</span></td>${qs.map((s) => {
+          const r = cell(p.id, s);
+          if (!r) return `<td class="small">${t("Not taken")}</td>`;
+          return `<td><span class="score ${s.pretest ? "" : r.passed ? "pass" : "fail"}">${qScore(r, s)}%</span>${!s.pretest && r.attempts > 1 ? ` <span class="small">${t("{n} tries", { n: r.attempts })}</span>` : ""}</td>`;
+        }).join("")}${pre && post ? `<td>${fmtChg(change(p.id))}</td>` : ""}</tr>`).join("")}</tbody>
+        <tfoot><tr><td>${t("Taken by")}<br>${t("Average")}</td>${qs.map((s) => {
+          const tk = taken(s), a = avg(tk.map((p) => qScore(cell(p.id, s), s)));
+          return `<td>${t("{d} of {n}", { d: tk.length, n: people.length })}<br><span class="score">${pct(a)}</span></td>`;
+        }).join("")}${pre && post ? `<td><br>${chgs.length ? fmtChg(avg(chgs)) : "—"}</td>` : ""}</tr></tfoot>
+      </table></div>`;
+    box.querySelector("[data-resmod]").onchange = (e) => { T.resMod = e.target.value; renderResults(box, people); };
+    box.querySelectorAll("[data-pid]").forEach((tr) => {
+      const go = () => { T.person = tr.dataset.pid; renderTraining(); window.scrollTo({ top: 0 }); };
+      tr.onclick = go;
+      tr.onkeydown = (e) => { if (e.key === "Enter") go(); };
+    });
+  }
+
   function downloadCsv() {
-    const head = ["Name", "Email", "Modules done", "Modules total", ...T.modules.map((m, i) => `M${pad(i + 1)} ${m.title}`),
-      "Quiz average (%)", "Quizzes taken", "Latest assessment", "Latest assessment score", "Latest assessment date", "Assessment average", "Assessments", "Last active"];
+    const head = ["Name", "Email", "Phone", "Type", "District", "UC", "Center", "Modules done", "Modules total", ...T.modules.map((m, i) => `M${pad(i + 1)} ${m.title}`),
+      ...T.modules.flatMap((m, i) => quizSteps(m).map((s) => `M${pad(i + 1)} ${s.title} (%)`)),
+      "Quiz average (%)", "Quizzes taken", "Answers waiting for review", "Reviewed answers average", "Latest assessment", "Latest assessment score", "Latest assessment date", "Assessment average", "Assessments", "Last active"];
     const rows = [head];
     for (const p of vaccinators()) {
-      const s = summary(p.id);
-      rows.push([p.full_name || "", p.email || "", s.modsDone, T.modules.length,
+      const s = summary(p.id), pl = placeOf(p.place_id) || {};
+      rows.push([p.full_name || "", p.email || "", p.phone || "", WTYPES[p.work_type] || "", pl.district || "", pl.uc || "", pl.center || "", s.modsDone, T.modules.length,
         ...T.modules.map((m) => { const st = stats(m, s.p); return st.complete ? "Done" : `${st.d}/${st.n}`; }),
-        s.quizAvg ?? "", s.q.length, s.latest?.title || "", s.latest?.score ?? "", s.latest?.assessed_on || "",
+        ...T.modules.flatMap((m) => quizSteps(m).map((qs) => { const r = quizRow(p.id, m, qs); return r ? qScore(r, qs) : ""; })),
+        s.quizAvg ?? "", s.q.length, s.pending, s.ansAvg ?? "", s.latest?.title || "", s.latest?.score ?? "", s.latest?.assessed_on || "",
         s.assessAvg ?? "", s.as.length, s.last ? s.last.slice(0, 10) : ""]);
     }
     const cell = (v) => {
@@ -1603,16 +2282,18 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
     const s = summary(pid);
     root.innerHTML = `
       <button class="btn" type="button" data-back>${t("← Team progress")}</button>
-      <div class="tr-head" style="margin-top:18px"><div><span class="eyebrow">${t("Vaccinator")}</span><h2>${esc(p.full_name || p.email)}</h2><p>${esc(p.email || "")}</p></div></div>
+      <div class="tr-head" style="margin-top:18px"><div><span class="eyebrow">${t("Vaccinator")}</span><h2>${esc(p.full_name || p.email)}</h2><p>${esc([p.email, p.phone, wtype(p), placeText(p.place_id)].filter(Boolean).join(" · "))}</p></div></div>
       <div class="tiles">
         <div class="tile"><b>${s.modsDone}<span class="small"> / ${T.modules.length}</span></b><span>${t("Modules done")}</span></div>
         <div class="tile"><b>${pct(s.quizAvg)}</b><span>${t("Quiz average")}</span></div>
+        <div class="tile"><b>${s.ansAvg == null ? "—" : s.ansAvg}</b><span>${t("Answers average")}</span></div>
         <div class="tile"><b>${s.assessAvg == null ? "—" : s.assessAvg}</b><span>${t("Assessment average")}</span></div>
         <div class="tile"><b>${s.as.length}</b><span>${t("Assessments")}</span></div>
       </div>
       <div class="stack">
         <div class="panel"><h2>${t("Training progress")}</h2><div class="tablewrap" id="pp-mods"></div></div>
         <div class="panel"><h2>${t("Quiz results")}</h2>${quizTable(pid, true)}</div>
+        <div class="panel"><h2>${t("Submitted answers")}</h2>${subsTable(s.subs, false)}</div>
         <div class="panel"><h2>${t("Supervisor assessments")}</h2><div id="pp-assess">${assessTable(s.as, true)}</div></div>
         <div class="panel"><h2>${t("Add an assessment")}</h2>
           <form class="asform" id="as-form">
@@ -1627,6 +2308,7 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
         </div>
       </div>`;
     root.querySelector("[data-back]").onclick = () => { T.person = null; renderTraining(); };
+    wireReview(root);
     root.querySelector("#pp-mods").innerHTML = T.modules.length ? `<table class="team"><thead><tr><th>${t("Module")}</th><th>${t("Steps")}</th><th>${t("Status")}</th><th>${t("Completed on")}</th></tr></thead><tbody>${T.modules.map((m, i) => {
       const st = stats(m, s.p), at = (s.p.modules_done || {})[m.id];
       return `<tr><td class="wrap"><span class="small">${pad(i + 1)}</span> ${esc(L(m, "title"))}</td><td class="num">${st.d}/${st.n}</td>
@@ -1720,8 +2402,10 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
         }));
         e.passMark = passOf(s);
       }
+      if (s.kind === "assignment") e.items = (s.items || []).map((it) => ({ ...it, _opts: (it.options || []).join("\n") }));
       return e;
     };
+    T.impMsg = null;
     T.editing = m
       ? { id: m.id, title: m.title || "", title_ur: m.title_ur || "", description: m.description || "", description_ur: m.description_ur || "", sort_order: m.sort_order,
           steps: (m.steps || []).map(toEdit) }
@@ -1749,7 +2433,8 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
           <button class="btn" type="button" data-add="read">${t("+ Read")}</button>
           <button class="btn" type="button" data-add="watch">${t("+ Watch")}</button>
           <button class="btn" type="button" data-add="task">${t("+ Practice task")}</button>
-          <button class="btn" type="button" data-add="quiz">${t("+ Quiz")}</button>
+          <button class="btn" type="button" data-add="quiz">${t("+ Quiz (auto-marked)")}</button>
+          <button class="btn" type="button" data-add="assignment">${t("+ Questions (supervisor marks)")}</button>
         </div>
         <p class="feedback" id="me-err" hidden></p>
         <div class="actions" style="justify-content:space-between;border-top:1px solid var(--line);padding-top:14px">
@@ -1764,18 +2449,54 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
     const list = $("me-steps");
     m.steps.forEach((s, i) => {
       if (s.kind === "quiz") { if (!s._qs || !s._qs.length) s._qs = [{ question: "", _opts: "" }]; if (s.passMark == null) s.passMark = 80; }
+      if (s.kind === "assignment" && (!s.items || !s.items.length)) s.items = [{ id: rid(), type: "text", label: "", required: true, _opts: "" }];
       const el = document.createElement("div");
       el.className = "sedit";
       el.innerHTML = `
         <div class="shd"><strong class="small">${t("Step {n}", { n: i + 1 })}</strong>
           <span class="actions"><button class="iconbtn" type="button" data-mv="-1" aria-label="Move up" ${i ? "" : "disabled"}>↑</button><button class="iconbtn" type="button" data-mv="1" aria-label="Move down" ${i < m.steps.length - 1 ? "" : "disabled"}>↓</button><button class="iconbtn" type="button" data-rm>${t("Remove")}</button></span></div>
-        <label class="field" for="sk-${s.id}"><span>${t("Type")}</span><select id="sk-${s.id}" data-f="kind">${Object.entries(KINDS).map(([k, v]) => `<option value="${k}" ${k === s.kind ? "selected" : ""}>${t(v)}</option>`).join("")}</select></label>
+        <label class="field" for="sk-${s.id}"><span>${t("Type")}</span><select id="sk-${s.id}" data-f="kind">${Object.entries(EDIT_KINDS).map(([k, v]) => `<option value="${k}" ${k === s.kind ? "selected" : ""}>${t(v)}</option>`).join("")}</select></label>
         <label class="field" for="st-${s.id}"><span>${t("Step title")}</span><input id="st-${s.id}" data-f="title" value="${esc(s.title)}"></label>
         <label class="field full" for="stu-${s.id}"><span>${t("Step title in Urdu (optional)")}</span><input id="stu-${s.id}" data-f="title_ur" value="${esc(s.title_ur || "")}" lang="ur" dir="rtl"></label>
         <label class="field" for="si-${s.id}"><span>${t("Instructions (optional)")}</span><textarea id="si-${s.id}" data-f="instructions" rows="2">${esc(s.instructions || "")}</textarea></label>
         <label class="field" for="siu-${s.id}"><span>${t("Instructions in Urdu (optional)")}</span><textarea id="siu-${s.id}" data-f="instructions_ur" rows="2" lang="ur" dir="rtl">${esc(s.instructions_ur || "")}</textarea></label>
         ${s.kind !== "task" ? `<label class="field ${s.kind === "quiz" ? "" : "full"}" for="sr-${s.id}"><span>${s.kind === "quiz" ? t("Document to review if wrong (optional)") : t("Linked document or video")}</span><select id="sr-${s.id}" data-f="resourceId">${resOpts(s.resourceId)}</select></label>` : ""}
-        ${s.kind === "quiz" ? `<label class="field" for="sp-${s.id}"><span>${t("Pass mark (%)")}</span><input id="sp-${s.id}" data-f="passMark" type="number" min="1" max="100" value="${esc(s.passMark)}"></label>` : ""}`;
+        ${s.kind === "quiz" ? `<div class="field" style="gap:8px">${s.pretest ? "" : `<label class="field" for="sp-${s.id}"><span>${t("Pass mark (%)")}</span><input id="sp-${s.id}" data-f="passMark" type="number" min="1" max="100" value="${esc(s.passMark)}"></label>`}
+          <label class="check"><input type="checkbox" data-pre ${s.pretest ? "checked" : ""}> ${t("Pre-test: one try, no pass mark, answers not shown")}</label></div>` : ""}
+        ${s.kind !== "task" ? `<div class="full inline" data-restools><button class="btn" type="button" data-upres>${t("Upload a file")}</button><input data-yt placeholder="${esc(t("or paste a YouTube link"))}" dir="ltr" aria-label="${esc(t("or paste a YouTube link"))}"><button class="btn" type="button" data-ytadd>${t("Add")}</button><span class="small" data-resmsg></span></div>` : ""}`;
+      const tools = el.querySelector("[data-restools]");
+      if (tools) wireResourceTools(tools, s);
+      if (s.kind === "assignment") {
+        s.items.forEach((it, qi) => {
+          const qe = document.createElement("div");
+          qe.className = "qedit";
+          qe.innerHTML = `
+            <div class="shd"><strong class="small">${t("Question {n}", { n: qi + 1 })}</strong>
+              <span class="actions"><button class="iconbtn" type="button" data-imv="-1" aria-label="Move up" ${qi ? "" : "disabled"}>↑</button><button class="iconbtn" type="button" data-imv="1" aria-label="Move down" ${qi < s.items.length - 1 ? "" : "disabled"}>↓</button>${s.items.length > 1 ? `<button class="iconbtn" type="button" data-irm>${t("Remove")}</button>` : ""}</span></div>
+            <div class="grid2">
+              <label class="field"><span>${t("Question type")}</span><select data-if="type">${Object.entries(QTYPES).map(([k, v]) => `<option value="${k}" ${k === it.type ? "selected" : ""}>${t(v)}</option>`).join("")}</select></label>
+              <label class="check" style="align-self:end;padding-bottom:8px"><input type="checkbox" data-if="required" ${it.required ? "checked" : ""}> ${t("Required")}</label>
+            </div>
+            <label class="field"><span>${t("Question")}</span><input data-if="label" value="${esc(it.label || "")}" dir="auto"></label>
+            ${it.type === "choice" || it.type === "checklist" ? `<label class="field"><span>${t("Options, one per line")}</span><textarea data-if="_opts" rows="4" dir="auto">${esc(it._opts || "")}</textarea></label>` : ""}`;
+          qe.querySelectorAll("[data-if]").forEach((inp) => {
+            const k = inp.dataset.if;
+            inp.addEventListener(inp.tagName === "SELECT" || inp.type === "checkbox" ? "change" : "input", () => {
+              it[k] = inp.type === "checkbox" ? inp.checked : inp.value;
+              if (k === "type") renderEditor();
+            });
+          });
+          qe.querySelectorAll("[data-imv]").forEach((b) => b.onclick = () => {
+            const j = qi + Number(b.dataset.imv);
+            [s.items[qi], s.items[j]] = [s.items[j], s.items[qi]];
+            renderEditor();
+          });
+          const rm = qe.querySelector("[data-irm]");
+          if (rm) rm.onclick = () => { s.items.splice(qi, 1); renderEditor(); };
+          el.appendChild(qe);
+        });
+        el.appendChild(questionTools(s, () => { s.items.push({ id: rid(), type: "text", label: "", required: true, _opts: "" }); renderEditor(); }));
+      }
       if (s.kind === "quiz") {
         s._qs.forEach((q, qi) => {
           const qe = document.createElement("div");
@@ -1789,11 +2510,7 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
           if (qr) qr.onclick = () => { s._qs.splice(qi, 1); renderEditor(); };
           el.appendChild(qe);
         });
-        const add = document.createElement("div");
-        add.className = "full";
-        add.innerHTML = `<button class="btn" type="button">${t("+ Add question")}</button>`;
-        add.firstElementChild.onclick = () => { s._qs.push({ question: "", _opts: "" }); renderEditor(); };
-        el.appendChild(add);
+        el.appendChild(questionTools(s, () => { s._qs.push({ question: "", _opts: "" }); renderEditor(); }));
       }
       el.querySelectorAll("[data-f]").forEach((inp) => {
         inp.addEventListener(inp.tagName === "SELECT" ? "change" : "input", () => {
@@ -1801,6 +2518,8 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
           if (inp.dataset.f === "kind") renderEditor();
         });
       });
+      const pre = el.querySelector("[data-pre]");
+      if (pre) pre.onchange = () => { s.pretest = pre.checked; renderEditor(); };
       el.querySelectorAll("[data-mv]").forEach((b) => b.onclick = () => {
         const j = i + Number(b.dataset.mv);
         [m.steps[i], m.steps[j]] = [m.steps[j], m.steps[i]];
@@ -1823,6 +2542,127 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
       loadModules();
     });
   }
+  // "+ Add question", Excel import and template buttons under a quiz or questions step.
+  function questionTools(s, onAdd) {
+    const box = document.createElement("div");
+    box.className = "full inline";
+    box.innerHTML = `<button class="btn" type="button" data-qadd>${t("+ Add question")}</button>
+      <button class="btn" type="button" data-import>${t("Import from Excel")}</button>
+      <button class="btn" type="button" data-template>${t("Download Excel template")}</button>
+      <span class="small" data-impmsg>${T.impMsg && T.impMsg.step === s.id ? esc(T.impMsg.text) : ""}</span>`;
+    box.querySelector("[data-qadd]").onclick = onAdd;
+    box.querySelector("[data-import]").onclick = () => importQuestions(s, box.querySelector("[data-impmsg]"));
+    box.querySelector("[data-template]").onclick = () => downloadTemplate(s.kind).catch((e) => { box.querySelector("[data-impmsg]").textContent = e.message || String(e); });
+    return box;
+  }
+
+  // Upload a new file or add a YouTube link straight from the step, and link it.
+  function wireResourceTools(tools, s) {
+    const msg = tools.querySelector("[data-resmsg]");
+    const link = async (row) => { s.resourceId = row.id; await loadResources(); renderEditor(); };
+    tools.querySelector("[data-upres]").onclick = () => {
+      const inp = document.createElement("input");
+      inp.type = "file";
+      inp.onchange = async () => {
+        const f = inp.files[0];
+        if (!f) return;
+        try {
+          const up = await uploadFile(f, (x) => { msg.textContent = x; });
+          msg.textContent = t("Indexing…");
+          const { data: row, error } = await sb.from("resources").insert({
+            title: titleFromFile(f.name), file_name: f.name, category: up.type.startsWith("image/") ? "Infographics" : "Training Material",
+            kind: "file", storage_path: up.path, content_type: up.type, size_bytes: f.size, page_count: up.numPages, has_text: up.hasText
+          }).select().single();
+          if (error) throw error;
+          await writePages(row.id, up.pages);
+          await link(row);
+        } catch (e) { msg.textContent = e.message || t("Upload failed"); }
+      };
+      inp.click();
+    };
+    tools.querySelector("[data-ytadd]").onclick = async () => {
+      const url = tools.querySelector("[data-yt]").value.trim();
+      if (!ytId(url)) { msg.textContent = t("Paste a YouTube link (youtube.com or youtu.be)."); return; }
+      const { data: row, error } = await sb.from("resources").insert({
+        title: (s.title || "").trim() || "Training video", url, kind: "link", category: "Training Material"
+      }).select().single();
+      if (error) { msg.textContent = error.message; return; }
+      await link(row);
+    };
+  }
+
+  let xlsxReady = null;
+  const loadXlsx = () => (xlsxReady ||= loadScript("https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js").then(() => window.XLSX));
+  function typeFrom(v, options) {
+    const x = String(v || "").toLowerCase().replace(/[^a-z]/g, "");
+    if (/^(multiplechoice|mcq|choice|singlechoice)$/.test(x)) return "choice";
+    if (/^(shortanswer|short|text)$/.test(x)) return "text";
+    if (/^(longanswer|long|paragraph|longtext)$/.test(x)) return "longtext";
+    if (/^(yesno|yn)$/.test(x)) return "yesno";
+    if (/^(number|numeric)$/.test(x)) return "number";
+    if (/^(checklist|checkbox|checkboxes|multipleselect)$/.test(x)) return "checklist";
+    if (/^(file|fileupload|photo|upload|fileorphotoupload|photoupload)$/.test(x)) return "file";
+    return options.length ? "choice" : "text";
+  }
+  async function downloadTemplate(kind) {
+    const X = await loadXlsx();
+    const rows = [
+      ["Question", "Type", "Options (separate with |)", "Correct answer (quizzes only: number or text)", "Required (yes/no)"],
+      ["At what temperature should most vaccines be stored?", "Multiple choice", "+2 to +8 °C | Below 0 °C | Room temperature", "1", "yes"],
+      ["When can you use a vial with a VVM?", "Multiple choice", "Inner square lighter than circle | Inner square darker than circle", "1", "yes"]
+    ];
+    if (kind !== "quiz") rows.push(
+      ["Explain in your own words how you would answer a parent worried about fever after vaccination.", "Long answer", "", "", "yes"],
+      ["Name of your health facility", "Short answer", "", "", "yes"],
+      ["Did you check the VVM before opening each vial today?", "Yes/No", "", "", "yes"],
+      ["How many children did you vaccinate today?", "Number", "", "", "no"],
+      ["Tick each step you followed at your last session.", "Checklist", "Washed hands | Checked expiry date | Checked VVM | Used a new syringe", "", "yes"],
+      ["Upload a photo of today's refrigerator temperature log.", "File upload", "", "", "yes"]);
+    const ws = X.utils.aoa_to_sheet(rows);
+    ws["!cols"] = [{ wch: 60 }, { wch: 16 }, { wch: 55 }, { wch: 22 }, { wch: 14 }];
+    const wb = X.utils.book_new();
+    X.utils.book_append_sheet(wb, ws, "Questions");
+    X.writeFile(wb, kind === "quiz" ? "quiz-questions-template.xlsx" : "questions-template.xlsx");
+  }
+  function importQuestions(s, msgEl) {
+    const inp = document.createElement("input");
+    inp.type = "file"; inp.accept = ".xlsx,.xls,.csv";
+    inp.onchange = async () => {
+      const f = inp.files[0];
+      if (!f) return;
+      try {
+        const X = await loadXlsx();
+        const wb = X.read(await f.arrayBuffer(), { type: "array" });
+        const rows = X.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, defval: "" });
+        let added = 0, skipped = 0;
+        rows.forEach((row, i) => {
+          const [q, type, opts, correct, req] = row.map((c) => String(c ?? "").trim());
+          if (i === 0 && /question/i.test(q)) return;
+          if (!q) { if (row.some((c) => String(c).trim())) skipped++; return; }
+          const options = opts ? opts.split("|").map((x) => x.trim()).filter(Boolean) : [];
+          const tp = typeFrom(type, options);
+          if (s.kind === "quiz") {
+            const ci = /^\d+$/.test(correct || "") ? Number(correct) - 1 : options.findIndex((o) => o.toLowerCase() === (correct || "").toLowerCase());
+            if (tp !== "choice" || options.length < 2 || ci < 0 || ci >= options.length) { skipped++; return; }
+            s._qs.push({ question: q, _opts: options.map((o, k) => (k === ci ? "*" : "") + o).join("\n") });
+          } else {
+            if ((tp === "choice" || tp === "checklist") && options.length < 2) { skipped++; return; }
+            s.items.push({ id: rid(), type: tp, label: q, required: !/^(no|n|false|0)$/i.test(req || ""), _opts: options.join("\n") });
+          }
+          added++;
+        });
+        // Drop the empty starter question once real ones have been imported.
+        if (added) {
+          if (s.kind === "quiz") s._qs = s._qs.filter((x) => (x.question || "").trim() || (x._opts || "").trim());
+          else s.items = s.items.filter((x) => (x.label || "").trim());
+        }
+        T.impMsg = { step: s.id, text: t("Added {n} questions from the file.", { n: added }) + (skipped ? " " + t("{n} rows were skipped because they were incomplete.", { n: skipped }) : "") };
+        renderEditor();
+      } catch (e) { msgEl.textContent = t("The file couldn't be read: ") + (e.message || e); }
+    };
+    inp.click();
+  }
+
   async function saveModule() {
     const m = T.editing, err = $("me-err");
     const fail = (msg) => { err.hidden = false; err.textContent = msg; };
@@ -1849,6 +2689,21 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
         }
         if (!out.questions.length) return fail(t("Step {n}, question {q}: write the question.", { n: i + 1, q: 1 }));
         out.passMark = passOf(s);
+        if (s.pretest) out.pretest = true;
+      }
+      if (s.kind === "assignment") {
+        out.items = [];
+        for (const [qi, it] of (s.items || []).entries()) {
+          const at = { n: i + 1, q: qi + 1 };
+          if (!(it.label || "").trim()) return fail(t("Step {n}, question {q}: write the question.", at));
+          const o = { id: it.id || rid(), type: QTYPES[it.type] ? it.type : "text", label: it.label.trim(), required: !!it.required };
+          if (o.type === "choice" || o.type === "checklist") {
+            o.options = (it._opts || "").split("\n").map((l) => l.trim()).filter(Boolean);
+            if (o.options.length < 2) return fail(t("Step {n}, question {q}: give at least two options.", at));
+          }
+          out.items.push(o);
+        }
+        if (!out.items.length) return fail(t("Step {n}: add at least one question.", { n: i + 1 }));
       }
       steps.push(out);
     }

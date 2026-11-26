@@ -119,7 +119,9 @@ Send your GitHub Pages link to your vaccinators. Each person clicks **Create an 
 - work through **Training** modules, with their own progress saved
 - ask the **Ask** assistant questions (up to 40 per person per day)
 
-To make a supervisor an editor too: **Manage** → **People** → change their role to **Editor**.
+To make someone a supervisor or admin: **Manage** → **People** → change their **Role**.
+
+**Before you share the link,** add your districts, UCs and centers (see [Districts, UCs and centers](#districts-ucs-and-centers)) so people can pick theirs when they sign up.
 
 ---
 
@@ -135,10 +137,42 @@ To make a supervisor an editor too: **Manage** → **People** → change their r
 | Role | Can do |
 |---|---|
 | **Vaccinator** | Library, Training, Ask. Sees only their own quiz scores and assessments. |
-| **Supervisor** | Everything above, plus Manage (uploads), Training → Team progress (everyone's scores, add assessments out of 100, download to Excel) and Training → Edit modules. |
-| **Admin** | Everything a supervisor can do, plus changing roles in Manage → People. |
+| **Supervisor** | Everything above, plus Performance, Manage (uploads), Training → Team progress (everyone's scores, add assessments out of 100, download to Excel), Training → Edit modules, and correcting people's phone numbers and centers in Manage → People. |
+| **Admin** | Everything a supervisor can do, plus changing roles in Manage → People and managing the list of districts, UCs and centers. |
 
 The first account created becomes the admin.
+
+## Districts, UCs and centers
+
+When someone creates an account they enter their name, email, password and (optionally) phone number, choose their **District → UC → Center** from linked dropdowns, and pick whether they are a **Fixed site** or **Outreach** vaccinator. The location dropdowns only appear once the list has at least one center.
+
+**Building the list (admins):** Manage → **Districts, UCs and centers**.
+
+- **One at a time:** type the District, UC and Center and click **Add**. District and UC suggest names you already have, so spelling stays consistent. Urdu names are optional.
+- **From Excel:** click **Download Excel template** (or **Download list (Excel)** once you have places), fill in one row per center with the columns *District, UC, Center* and optionally their Urdu names, then **Import from Excel**. Rows already in the list are skipped, so you can import the same file again after adding rows.
+- **Rename** or **Delete** any district, UC or center. Renaming a district or UC renames it for all its centers. Deleting removes the center from anyone who had chosen it.
+
+**Correcting a person's details (supervisors and admins):** Manage → **People** → **Edit** on their row → change phone, type (fixed site or outreach), district, UC or center → **Save**. Accounts created before this update show "Not set" until someone fills them in here.
+
+The list of place names can be read without signing in (the sign-up page needs it). Don't put anything private in it.
+
+## Building training modules (supervisors and admins)
+
+Training tab → **New module** (or **Edit** on a module card). Each module is a list of steps:
+
+| Step | What the vaccinator does | Marking |
+|---|---|---|
+| Read / Watch | Opens a document or plays a video | Done when opened |
+| Practice task | Ticks that they did a task | Done when ticked |
+| **Quiz (auto-marked)** | Multiple-choice questions | Scored instantly against the pass mark |
+| **Questions (supervisor marks)** | Short or long answers, Yes/No, numbers, checklists, file or photo uploads | A supervisor scores it out of 100 and approves it or returns it for changes |
+
+- **Attach files while building:** every step has **Upload a file** and **or paste a YouTube link**, so you don't need to go to Manage first.
+- **Import questions from Excel:** click **Download Excel template**, fill in one question per row, then **Import from Excel**.
+- **Pre- and post-tests:** tick **Pre-test** on a quiz step. Vaccinators get one try, don't need to pass, and aren't shown which answers were wrong. Put the training steps after it and a normal quiz (the post-test) at the end. The hub includes an example: *Interpersonal communication (IPC) with caregivers*.
+- **Reviewing answers (vaccinators):** after a failed try, the questions they got wrong turn red and they try again. Once they pass a quiz, **Review answers** shows each question with their answer and the correct option. A pre-test's review unlocks once they pass the module's other quizzes, so the post-test still measures what they learned.
+- **See test scores:** Training → **Team progress** → **Test results**. Pick a module to see every vaccinator's pre-test score, post-test score (best try, and how many tries), the change between them, and how many people have taken each test. The Excel download has a column for every quiz.
+- **Review answers:** Training → **Team progress** → *Answers waiting for your review* → **Review**. While answers wait, the vaccinator can carry on with the next steps. The module counts as complete once they are approved.
 
 ## Videos
 
