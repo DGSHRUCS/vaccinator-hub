@@ -236,7 +236,8 @@ begin
   select coalesce(nullif(s->>'passMark', '')::int, 80) into v_pass
     from public.modules m, jsonb_array_elements(m.steps) s
    where m.id = p_module and s->>'id' = p_step;
-  v_pass := least(greatest(coalesce(v_pass, 80), 1), 100);
+  -- 0 means no pass mark: any score completes the step and the answers can be reviewed straight away.
+  v_pass := least(greatest(coalesce(v_pass, 80), 0), 100);
   v_score := round(100.0 * v_correct / v_total);
   v_passed := v_pre or v_score >= v_pass;
   insert into public.quiz_attempts (user_id, module_id, step_id, score, correct, total, passed, choices)
@@ -566,8 +567,8 @@ begin
         'instructions', 'Answer these 10 questions before the training. This shows what you already know. You get one try and you don''t need to pass.'),
       jsonb_build_object('id', 'ipc-learn', 'kind', 'read', 'title', 'Complete the IPC training',
         'instructions', 'Attend the IPC training session or go through the IPC material your supervisor shares, then mark this step as done. (Supervisors: attach the IPC document or video to this step in Edit modules.)'),
-      jsonb_build_object('id', 'ipc-post', 'kind', 'quiz', 'title', 'Post-test', 'passMark', 80, 'questions', qs,
-        'instructions', 'The same questions as the pre-test. You need 80% (8 of 10) to pass, and you can try again.')
+      jsonb_build_object('id', 'ipc-post', 'kind', 'quiz', 'title', 'Post-test', 'passMark', 0, 'questions', qs,
+        'instructions', 'The same questions as the pre-test. There is no pass mark: when you submit, your score is saved and you see the correct answer to each question.')
     ));
   insert into public.quiz_answers (module_id, step_id, q, answer)
   select mid, st, i - 1, answer_key[i]
