@@ -687,6 +687,8 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
     "Document to review if wrong (optional)": "غلط جواب پر دیکھنے کے لیے دستاویز (اختیاری)",
     "Linked document or video": "منسلک دستاویز یا ویڈیو", "None": "کوئی نہیں",
     "Pass mark (%)": "کامیابی کے نمبر (%)",
+    "Pass mark (%, 0 = no pass mark)": "کامیابی کے نمبر (%، 0 = کوئی حد نہیں)",
+    "No pass mark: when you submit, your score is saved and you'll see the correct answers.": "کوئی پاس مارک نہیں: جمع کروانے پر آپ کا اسکور محفوظ ہو جائے گا اور آپ کو درست جوابات دکھائے جائیں گے۔",
     "Question {n}": "سوال {n}", "Question": "سوال",
     "Answer options, one per line. Put * before the correct one.": "جواب کے اختیارات، ہر سطر میں ایک۔ درست جواب سے پہلے * لگائیں۔",
     "+ Add question": "+ سوال شامل کریں",
@@ -1806,7 +1808,8 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
   const pad = (n) => String(n).padStart(2, "0");
   // Quiz steps hold a list of questions. Older steps had one question and are read the same way.
   const questionsOf = (s) => Array.isArray(s.questions) ? s.questions : s.question ? [{ question: s.question, options: s.options || [] }] : [];
-  const passOf = (s) => Math.min(100, Math.max(1, Number(s.passMark) || 80));
+  // 0 means no pass mark: any score completes the step and the correct options are shown right away.
+  const passOf = (s) => { const n = Number(s.passMark); return s.passMark === "" || s.passMark == null || !Number.isFinite(n) ? 80 : Math.min(100, Math.max(0, Math.round(n))); };
   const quizRow = (uid, m, s) => T.quiz.find((r) => r.user_id === uid && r.module_id === m.id && r.step_id === s.id);
   const findStep = (mid, sid) => { const m = T.modules.find((x) => x.id === mid); return m ? { m, s: (m.steps || []).find((x) => x.id === sid) } : null; };
   // A pre-test counts its first (only) attempt; other quizzes count the best attempt.
@@ -1978,7 +1981,7 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
           <p class="qtext">${qs.length > 1 ? `<span class="small">${t("Question {n} of {total}", { n: qi + 1, total: qs.length })}</span><br>` : ""}${esc(q.question)}</p>
           <div class="opts">${(q.options || []).map((o, k) => `<label><input type="radio" name="q-${esc(s.id)}-${qi}" value="${k}"><span>${esc(o)}</span></label>`).join("")}</div>
         </div>`).join("") + `
-        <p class="small" style="margin:0 0 10px">${s.pretest ? t("Pre-test: you get one try. Your score is recorded so you can see how much you improve, and you don't need to pass.") : t("Pass mark: {p}%", { p: passOf(s) })}</p>
+        <p class="small" style="margin:0 0 10px">${s.pretest ? t("Pre-test: you get one try. Your score is recorded so you can see how much you improve, and you don't need to pass.") : passOf(s) === 0 ? t("No pass mark: when you submit, your score is saved and you'll see the correct answers.") : t("Pass mark: {p}%", { p: passOf(s) })}</p>
         <div class="actions" style="justify-content:flex-start"><button class="btn primary" type="button" data-check>${t("Submit answers")}</button></div>
         <p class="feedback" data-fb hidden style="margin-top:10px"></p>`;
       const btn = act.querySelector("[data-check]");
@@ -2512,7 +2515,7 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
         <label class="field" for="si-${s.id}"><span>${t("Instructions (optional)")}</span><textarea id="si-${s.id}" data-f="instructions" rows="2">${esc(s.instructions || "")}</textarea></label>
         <label class="field" for="siu-${s.id}"><span>${t("Instructions in Urdu (optional)")}</span><textarea id="siu-${s.id}" data-f="instructions_ur" rows="2" lang="ur" dir="rtl">${esc(s.instructions_ur || "")}</textarea></label>
         ${s.kind !== "task" ? `<label class="field ${s.kind === "quiz" ? "" : "full"}" for="sr-${s.id}"><span>${s.kind === "quiz" ? t("Document to review if wrong (optional)") : t("Linked document or video")}</span><select id="sr-${s.id}" data-f="resourceId">${resOpts(s.resourceId)}</select></label>` : ""}
-        ${s.kind === "quiz" ? `<div class="field" style="gap:8px">${s.pretest ? "" : `<label class="field" for="sp-${s.id}"><span>${t("Pass mark (%)")}</span><input id="sp-${s.id}" data-f="passMark" type="number" min="1" max="100" value="${esc(s.passMark)}"></label>`}
+        ${s.kind === "quiz" ? `<div class="field" style="gap:8px">${s.pretest ? "" : `<label class="field" for="sp-${s.id}"><span>${t("Pass mark (%, 0 = no pass mark)")}</span><input id="sp-${s.id}" data-f="passMark" type="number" min="0" max="100" value="${esc(s.passMark)}"></label>`}
           <label class="check"><input type="checkbox" data-pre ${s.pretest ? "checked" : ""}> ${t("Pre-test: one try, no pass mark, answers not shown")}</label></div>` : ""}
         ${s.kind !== "task" ? `<div class="full inline" data-restools><button class="btn" type="button" data-upres>${t("Upload a file")}</button><input data-yt placeholder="${esc(t("or paste a YouTube link"))}" dir="ltr" aria-label="${esc(t("or paste a YouTube link"))}"><button class="btn" type="button" data-ytadd>${t("Add")}</button><span class="small" data-resmsg></span></div>` : ""}`;
       const tools = el.querySelector("[data-restools]");
