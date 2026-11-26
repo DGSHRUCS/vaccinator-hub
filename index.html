@@ -120,6 +120,7 @@ main { padding-block: 28px 64px; }
 .yt img { display: block; width: 100%; height: 100%; object-fit: cover; opacity: 0.85; transition: opacity 0.2s; }
 .yt:hover img { opacity: 1; }
 .yt .play { position: absolute; inset: 0; margin: auto; width: 64px; height: 64px; }
+.yt .ytch { position: absolute; inset-inline-end: 8px; bottom: 8px; background: rgba(0,0,0,0.78); color: #fff; font-family: var(--font-mono); font-size: 12px; padding: 2px 7px; border-radius: 4px; direction: ltr; }
 .thumb { display: inline-block; padding: 0; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); cursor: zoom-in; max-width: 100%; }
 .thumb img { display: block; max-height: 240px; width: auto; max-width: 100%; border-radius: 7px; }
 dialog.lightbox { border: 0; padding: 12px; border-radius: 12px; background: var(--surface); color: var(--ink); max-width: min(96vw, 1100px); max-height: 94vh; }
@@ -474,6 +475,8 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
           <label class="field" for="ln-title-ur"><span data-t>Title in Urdu (optional)</span><input id="ln-title-ur" lang="ur" dir="rtl"></label>
           <label class="field" for="ln-cat"><span data-t>Category</span><input id="ln-cat" list="cat-list" data-tp="Choose or type a category" placeholder="Choose or type a category"></label>
           <label class="field" for="ln-desc"><span data-t>Description (optional)</span><textarea id="ln-desc" rows="2"></textarea></label>
+          <label class="field" for="ln-chapters"><span data-t>Split into chapters (optional)</span><textarea id="ln-chapters" rows="3" dir="ltr" placeholder="0:00 Introduction&#10;0:20 Types of vaccines&#10;12:50 Immunization schedule"></textarea>
+            <small class="hint" style="margin:0;font-weight:400" data-t>For a long YouTube video, paste the chapter list from its description. Each chapter is added as its own video that plays just that part.</small></label>
           <button class="btn primary" type="submit" data-t>Add link</button>
         </form>
       </div>
@@ -546,7 +549,7 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
     "If that email has an account, a reset link is on its way.": "اگر اس ای میل کا اکاؤنٹ موجود ہے تو ری سیٹ لنک بھیج دیا گیا ہے۔",
     // library
     "Categories": "زمرے", "All resources": "تمام وسائل",
-    "Training Material": "تربیتی مواد", "Video Testimonials": "ویڈیو تاثرات", "Infographics": "انفوگرافکس",
+    "Training Material": "تربیتی مواد", "Video Trainings": "ویڈیو تربیت", "Video Testimonials": "ویڈیو تاثرات", "Infographics": "انفوگرافکس",
     "Job aids & checklists": "جاب ایڈز اور چیک لسٹس", "Immunization schedules": "حفاظتی ٹیکوں کے شیڈول",
     "Vaccine information sheets": "ویکسین معلوماتی شیٹس", "Cold chain & storage": "کولڈ چین اور ذخیرہ",
     "Administration technique": "ٹیکہ لگانے کا طریقہ", "Adverse events (AEFI)": "مضر اثرات (AEFI)",
@@ -752,6 +755,9 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
     "Added {n} places.": "{n} جگہیں شامل کی گئیں۔", "{n} were already in the list.": "{n} پہلے سے فہرست میں تھیں۔",
     "{n} rows were skipped because District, UC or Center was empty.": "{n} قطاریں چھوڑ دی گئیں کیونکہ ضلع، یو سی یا مرکز خالی تھا۔",
     "Couldn't save: ": "محفوظ نہیں ہو سکا: ",
+    "Split into chapters (optional)": "حصوں میں تقسیم کریں (اختیاری)",
+    "For a long YouTube video, paste the chapter list from its description. Each chapter is added as its own video that plays just that part.": "لمبی یوٹیوب ویڈیو کے لیے اس کی تفصیل سے حصوں کی فہرست یہاں چسپاں کریں۔ ہر حصہ الگ ویڈیو کے طور پر شامل ہوگا جو صرف وہی حصہ چلائے گی۔",
+    "Added {n} chapter videos.": "{n} حصوں کی ویڈیوز شامل کر دی گئیں۔",
     "Review answers": "جوابات دیکھیں", "Hide answers": "جوابات چھپائیں",
     "You can review your pre-test answers after you pass the post-test.": "پوسٹ ٹیسٹ پاس کرنے کے بعد آپ اپنے پری ٹیسٹ کے جوابات دیکھ سکیں گے۔",
     "You got {c} of {n} right.": "آپ کے {n} میں سے {c} جواب درست تھے۔",
@@ -819,7 +825,7 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
   }
   const sb = window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY);
 
-  const PINNED = ["Training Material", "Video Testimonials", "Infographics"];
+  const PINNED = ["Training Material", "Video Trainings", "Video Testimonials", "Infographics"];
   const CATEGORIES = [...PINNED,
     "Job aids & checklists", "Immunization schedules", "Vaccine information sheets", "Cold chain & storage",
     "Administration technique", "Adverse events (AEFI)", "Forms & reporting", "Policies & guidelines"];
@@ -1045,6 +1051,27 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
       return id && /^[\w-]{11}$/.test(id) ? id : null;
     } catch { return null; }
   }
+  // Start and end times (seconds) from a YouTube link: ?t=770 or ?t=12m50s, and our own &end=945.
+  function ytTimes(url) {
+    const secs = (v) => {
+      if (!v) return 0;
+      if (/^\d+$/.test(v)) return Number(v);
+      const m = String(v).match(/^(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s?)?$/);
+      return m ? (+m[1] || 0) * 3600 + (+m[2] || 0) * 60 + (+m[3] || 0) : 0;
+    };
+    try { const u = new URL(url); return { start: secs(u.searchParams.get("t") || u.searchParams.get("start")), end: secs(u.searchParams.get("end")) }; }
+    catch { return { start: 0, end: 0 }; }
+  }
+  const clock = (s) => { s = Math.max(0, Math.round(s)); const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, x = String(s % 60).padStart(2, "0"); return h ? `${h}:${String(m).padStart(2, "0")}:${x}` : `${m}:${x}`; };
+  // "0:00 Introduction" lines, as in a YouTube description, become [{ start, title }].
+  function parseChapters(text) {
+    const out = [];
+    for (const line of String(text || "").split(/\r?\n/)) {
+      const m = line.trim().match(/^(?:(\d{1,2}):)?(\d{1,2}):(\d{2})\s*[-–—.)]?\s+(.+)$/);
+      if (m) out.push({ start: (+m[1] || 0) * 3600 + (+m[2]) * 60 + (+m[3]), title: m[4].trim() });
+    }
+    return out.sort((a, b) => a.start - b.start);
+  }
   const kindOf = (r) => r.kind === "link" ? (ytId(r.url) ? "VIDEO" : "LINK")
     : r.content_type === "application/pdf" ? "PDF"
     : (r.content_type || "").startsWith("image/") ? "IMG"
@@ -1121,11 +1148,14 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
     if (yt) {
       const b = document.createElement("button");
       b.type = "button"; b.className = "yt"; b.setAttribute("aria-label", t("Play video") + ": " + L(r, "title"));
+      const tm = ytTimes(r.url);
       b.innerHTML = `<img src="https://i.ytimg.com/vi/${yt}/hqdefault.jpg" alt="" loading="lazy">
-        <svg class="play" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="rgba(0,0,0,0.65)"/><path d="M26 20l20 12-20 12z" fill="#fff"/></svg>`;
+        <svg class="play" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="rgba(0,0,0,0.65)"/><path d="M26 20l20 12-20 12z" fill="#fff"/></svg>
+        ${tm.start || tm.end ? `<span class="ytch">${clock(tm.start || 0)}${tm.end ? " – " + clock(tm.end) : ""}</span>` : ""}`;
       b.onclick = () => {
         const f = document.createElement("iframe");
-        f.src = `https://www.youtube-nocookie.com/embed/${yt}?autoplay=1&rel=0&playsinline=1`;
+        // A chapter plays only its own part of the video: start= and end= are in seconds.
+        f.src = `https://www.youtube-nocookie.com/embed/${yt}?autoplay=1&rel=0&playsinline=1${tm.start ? "&start=" + tm.start : ""}${tm.end ? "&end=" + tm.end : ""}`;
         f.title = L(r, "title");
         f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
         f.allowFullscreen = true;
@@ -1188,6 +1218,10 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
     const list = S.resources.filter((r) =>
       (S.cat === "All" || (r.category || "Uncategorized") === S.cat) &&
       (!q || [r.title, r.title_ur, r.description, r.description_ur, r.category, r.file_name].join(" ").toLowerCase().includes(q)));
+    // Chapters of the same YouTube video stay together, in chapter order.
+    const grp = (r) => (r.kind === "link" && ytId(r.url)) || r.id, first = new Map();
+    list.forEach((r, i) => { if (!first.has(grp(r))) first.set(grp(r), i); });
+    list.sort((a, b) => first.get(grp(a)) - first.get(grp(b)) || (a.kind === "link" ? ytTimes(a.url).start : 0) - (b.kind === "link" ? ytTimes(b.url).start : 0));
     $("list-title").textContent = S.cat === "All" ? t("All resources") : catLabel(S.cat);
     $("list-count").textContent = S.loaded ? (list.length === 1 ? t("1 item") : t("{n} items", { n: list.length })) : "";
     const items = $("items");
@@ -1344,11 +1378,28 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
     e.preventDefault();
     const url = $("ln-url").value.trim();
     try { const u = new URL(url); if (!/^https?:$/.test(u.protocol)) throw 0; } catch { $("ln-url").setCustomValidity(t("Enter a full web address starting with https://")); $("ln-url").reportValidity(); return; }
-    const { error } = await sb.from("resources").insert({
-      title: $("ln-title").value.trim(), title_ur: $("ln-title-ur").value.trim() || null, url, kind: "link",
-      category: $("ln-cat").value.trim() || (ytId(url) ? "Video Testimonials" : "Uncategorized"), description: $("ln-desc").value.trim()
-    });
+    const title = $("ln-title").value.trim(), desc = $("ln-desc").value.trim(), yt = ytId(url);
+    const chapters = yt ? parseChapters($("ln-chapters").value) : [];
+    let rows;
+    if (chapters.length >= 2) {
+      // Each chapter becomes its own video that plays from its start to the next chapter's start.
+      const now = Date.now(), n = chapters.length;
+      rows = chapters.map((c, i) => {
+        const end = chapters[i + 1]?.start;
+        return {
+          title: `${i + 1}. ${c.title}`, url: `https://www.youtube.com/watch?v=${yt}&t=${c.start}${end ? "&end=" + end : ""}`, kind: "link",
+          category: $("ln-cat").value.trim() || "Video Trainings",
+          description: `Part ${i + 1} of ${n} of “${title}” (${clock(c.start)}${end ? "–" + clock(end) : ""}).${desc ? " " + desc : ""}`,
+          added_at: new Date(now - i * 1000).toISOString()
+        };
+      });
+    } else {
+      rows = [{ title, title_ur: $("ln-title-ur").value.trim() || null, url, kind: "link",
+        category: $("ln-cat").value.trim() || (yt ? "Video Testimonials" : "Uncategorized"), description: desc }];
+    }
+    const { error } = await sb.from("resources").insert(rows);
     if (error) return flash(t("The link couldn't be added: ") + error.message);
+    if (rows.length > 1) flash(t("Added {n} chapter videos.", { n: rows.length }));
     e.target.reset();
     loadResources();
   };

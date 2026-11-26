@@ -176,6 +176,8 @@ Training tab → **New module** (or **Edit** on a module card). Each module is a
 
 ## Videos
 
+**Long videos with chapters:** in **Manage → Add a YouTube video or web link**, paste the link and the video's title, then paste the chapter list from the YouTube description (lines like `12:50 Immunization Schedule`) into **Split into chapters**. Each chapter is added as its own video under **Video Trainings**, numbered in order, and plays only its own part.
+
 Upload videos to YouTube as **Unlisted**, then in **Manage → Add a YouTube video or web link** paste the link. It plays inside the hub. YouTube links go to **Video Testimonials** unless you choose another category. Keep written consent from anyone who appears in a testimonial.
 
 ## Urdu
