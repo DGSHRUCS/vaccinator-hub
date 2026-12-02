@@ -133,6 +133,7 @@ dialog.lightbox::backdrop { background: rgba(0, 0, 0, 0.8); }
 .chathead { display: flex; justify-content: space-between; align-items: end; gap: 12px; flex-wrap: wrap; }
 .chathead h2 { font-size: 26px; }
 .chathead p { margin: 4px 0 0; color: var(--ink-soft); max-width: 60ch; }
+.botframe { display: block; width: 100%; height: min(820px, calc(100dvh - 230px)); min-height: 460px; border: 1px solid var(--line); border-radius: 16px; background: #fff; }
 .log { display: flex; flex-direction: column; gap: 16px; }
 .msg.user { align-self: flex-end; background: var(--accent); color: var(--accent-ink); padding: 10px 15px; border-radius: 16px; border-end-end-radius: 4px; max-width: 85%; white-space: pre-wrap; overflow-wrap: anywhere; }
 .msg.bot { background: var(--surface); border: 1px solid var(--line); padding: 14px 18px; border-radius: 16px; border-start-start-radius: 4px; overflow-wrap: anywhere; }
@@ -435,6 +436,17 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
     <div class="chat">
       <div class="chathead">
         <div>
+          <h2 data-t>Sehat Saathi</h2>
+          <p data-t>Your helper for vaccination work. Ask in Urdu or English. Always check doses and schedules with your supervisor or the Library.</p>
+        </div>
+      </div>
+      <!-- FastBots chatbot (bot id cmx5ozmk304puqt01cbu37j7z). The page loads it when the Ask tab is first opened. -->
+      <iframe id="bot-frame" class="botframe" title="Sehat Saathi chatbot" data-src="https://app.fastbots.ai/embed/cmx5ozmk304puqt01cbu37j7z" allow="microphone; clipboard-write"></iframe>
+    </div>
+    <!-- Old built-in "Ask the library" chat, kept hidden so the rest of the page code still works. -->
+    <div class="chat" hidden>
+      <div class="chathead">
+        <div>
           <h2 data-t>Ask the library</h2>
           <p data-t>Answers come from the PDFs and text files in this hub, with page references you can open. Always confirm doses and schedules against the source page.</p>
         </div>
@@ -576,6 +588,8 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
     "Sessions held, defaulters traced and more.": "کتنے سیشن ہوئے، کتنے رہ جانے والے بچے ڈھونڈے گئے، وغیرہ۔",
     // ask
     "Ask the library": "لائبریری سے پوچھیں",
+    "Sehat Saathi": "صحت ساتھی",
+    "Your helper for vaccination work. Ask in Urdu or English. Always check doses and schedules with your supervisor or the Library.": "ویکسینیشن کے کام میں آپ کا مددگار۔ اردو یا انگریزی میں پوچھیں۔ خوراک اور شیڈول ہمیشہ اپنے سپروائزر یا لائبریری سے ضرور چیک کر لیں۔",
     "Answers come from the PDFs and text files in this hub, with page references you can open. Always confirm doses and schedules against the source page.": "جواب یہاں رکھی گئی PDF اور ٹیکسٹ فائلوں سے دیے جاتے ہیں، ساتھ میں صفحے کا حوالہ بھی ہوتا ہے۔ خوراک اور شیڈول ہمیشہ اصل صفحے سے ملا کر دیکھیں۔",
     "New chat": "نئی بات چیت", "Search in": "کہاں تلاش کریں", "All documents": "تمام دستاویزات",
     "Ask about schedules, cold chain, AEFI, technique…": "شیڈول، کولڈ چین، AEFI یا ٹیکہ لگانے کے طریقے کے بارے میں پوچھیں…",
@@ -868,6 +882,8 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
       $("view-" + v).hidden = v !== view;
       $("tab-" + v).setAttribute("aria-selected", String(v === view));
     }
+    const bot = $("bot-frame");
+    if (view === "ask" && bot && !bot.src) bot.src = bot.dataset.src;
     try { history.replaceState(null, "", "#" + view); } catch {}
   }
   document.querySelectorAll(".tabs button").forEach((b) => b.addEventListener("click", () => show(b.dataset.view)));
@@ -1256,16 +1272,6 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
       if (md) el.children[1].appendChild(md);
       const acts = el.querySelector(".actions");
       acts.appendChild(openLink(r, null, yt ? t("Open on YouTube") : r.kind === "link" ? t("Visit") : t("Open")));
-      if (r.has_text) {
-        const ask = document.createElement("button");
-        ask.className = "btn"; ask.type = "button"; ask.textContent = t("Ask about this");
-        ask.onclick = () => {
-          $("scope-sel").value = r.id; show("ask");
-          $("ask-input").value = t("Summarize the key points of \"{title}\" that a vaccinator needs in the field.", { title: L(r, "title") });
-          autosize(); $("ask-input").focus();
-        };
-        acts.appendChild(ask);
-      }
       items.appendChild(el);
     }
     const empty = $("lib-empty");
