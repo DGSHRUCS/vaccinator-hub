@@ -440,8 +440,9 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
           <p data-t>Your helper for vaccination work. Ask in Urdu or English. Always check doses and schedules with your supervisor or the Library.</p>
         </div>
       </div>
-      <!-- FastBots chatbot (bot id cmx5ozmk304puqt01cbu37j7z). The page loads it when the Ask tab is first opened. -->
-      <iframe id="bot-frame" class="botframe" title="Sehat Saathi chatbot" data-src="https://app.fastbots.ai/embed/cmx5ozmk304puqt01cbu37j7z" allow="microphone; clipboard-write"></iframe>
+      <!-- FastBots chatbot (bot id cmx5ozmk304puqt01cbu37j7z). The page loads it when the Ask tab is first opened.
+           "credentialless" gives it no saved cookies, so every visit starts with an empty chat (no old messages). -->
+      <iframe id="bot-frame" class="botframe" credentialless title="Sehat Saathi chatbot" data-src="https://app.fastbots.ai/embed/cmx5ozmk304puqt01cbu37j7z" allow="microphone; clipboard-write"></iframe>
     </div>
     <!-- Old built-in "Ask the library" chat, kept hidden so the rest of the page code still works. -->
     <div class="chat" hidden>
