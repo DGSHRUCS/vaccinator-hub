@@ -71,6 +71,34 @@ main { padding-block: 28px 64px; }
 .notice { border: 1px solid var(--line); background: var(--surface); border-radius: var(--radius); padding: 14px 18px; color: var(--ink-soft); }
 .notice.warn { border-color: var(--warn); background: var(--warn-soft); color: var(--ink); }
 
+/* Vaccinator home: three big picture cards */
+.hello { font-size: 24px; margin: 0 0 4px; }
+.hello-sub { margin: 0 0 22px; color: var(--ink-soft); font-size: 16px; }
+.home { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.hcard { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; padding: 26px 20px 24px; border: 1px solid var(--line); border-radius: 22px; background: linear-gradient(180deg, var(--surface) 55%, var(--accent-soft)); box-shadow: 0 6px 18px rgba(18, 48, 45, 0.08); cursor: pointer; color: var(--ink); transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s; }
+.hcard:hover { transform: translateY(-3px); box-shadow: 0 12px 26px rgba(18, 48, 45, 0.14); border-color: var(--accent); }
+.hicon { width: 100%; display: flex; justify-content: center; }
+.hicon svg { width: 100%; max-width: 220px; height: auto; display: block; }
+.htext { display: flex; flex-direction: column; gap: 4px; align-items: center; }
+.htitle { font-family: var(--font-display); font-weight: 700; font-size: 30px; line-height: 1.2; }
+.hsub { color: var(--ink-soft); font-size: 16px; max-width: 24ch; line-height: 1.45; }
+.hgo { width: 50px; height: 50px; border-radius: 50%; background: var(--band); color: var(--band-ink); display: grid; place-items: center; margin-top: 8px; flex: none; }
+html[dir="rtl"] .hgo svg, html[dir="rtl"] .back svg { transform: scaleX(-1); }
+html[lang="ur"] .htitle { font-family: var(--font-urdu), var(--font-display); line-height: 1.9; font-size: 26px; }
+html[lang="ur"] .hsub { line-height: 2; }
+.backbar { margin-bottom: 18px; }
+.btn.back { font-size: 16px; padding: 9px 16px; font-weight: 600; }
+@media (max-width: 760px) {
+  .home { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .hcard { flex-direction: row; text-align: start; padding: 14px; gap: 14px; }
+  .hicon { width: 100px; flex: none; }
+  .htext { flex: 1; min-width: 0; align-items: flex-start; }
+  .htitle { font-size: 22px; }
+  html[lang="ur"] .htitle { font-size: 20px; }
+  .hsub { font-size: 14px; }
+  .hgo { width: 40px; height: 40px; margin: 0; }
+}
+
 /* Sign in */
 .auth { max-width: 420px; margin: 48px auto; }
 .auth .panel { gap: 16px; }
@@ -381,13 +409,75 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
 <main class="wrap">
   <div id="banner" class="notice" hidden style="margin-bottom:20px"></div>
 
+  <!-- Vaccinators: "back to home" button shown above each section -->
+  <div class="backbar" id="backbar" hidden>
+    <button type="button" class="btn back" id="go-home"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t>Home</span></button>
+  </div>
+
+  <!-- Vaccinators: simple home screen with three picture cards -->
+  <section id="view-home" hidden>
+    <h2 class="hello" id="home-hello"></h2>
+    <p class="hello-sub" data-t>What would you like to do today?</p>
+    <div class="home">
+      <button type="button" class="hcard" data-go="library">
+        <span class="hicon"><svg viewBox="0 0 200 160" aria-hidden="true">
+          <g stroke="var(--accent)" stroke-width="5" stroke-linecap="round"><path d="M160 14l-5 13M176 30l-11 7M180 50h-13"/></g>
+          <path d="M26 50a8 8 0 0 1 8-8h24l10 10h34a8 8 0 0 1 8 8v80H34a8 8 0 0 1-8-8z" fill="var(--accent)"/>
+          <path d="M60 22h60l28 28v94a6 6 0 0 1-6 6H60a6 6 0 0 1-6-6V28a6 6 0 0 1 6-6z" fill="var(--surface)" stroke="var(--ink)" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M120 22v22a6 6 0 0 0 6 6h22" fill="none" stroke="var(--ink)" stroke-width="5" stroke-linejoin="round"/>
+          <g stroke="var(--accent)" stroke-width="5" stroke-linecap="round"><path d="M70 60h36M70 74h60M70 88h50M70 102h28"/></g>
+          <rect x="100" y="108" width="36" height="30" rx="4" fill="var(--accent)"/>
+          <path d="M104 134l10-11 7 7 6-6 6 10z" fill="var(--accent-soft)"/><circle cx="127" cy="116" r="4" fill="var(--accent-soft)"/>
+          <path d="M22 86a6 6 0 0 1 6-6h26v70H34a12 12 0 0 1-12-12z" fill="#0d5f54"/>
+        </svg></span>
+        <span class="htext"><span class="htitle" data-t>Library</span><span class="hsub" data-t>Documents, job aids and key resources</span></span>
+        <span class="hgo" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </button>
+      <button type="button" class="hcard" data-go="training">
+        <span class="hicon"><svg viewBox="0 0 200 160" aria-hidden="true">
+          <g stroke="var(--accent)" stroke-width="5" stroke-linecap="round"><path d="M22 40l11 7M38 22l4 12M58 18v12"/></g>
+          <rect x="36" y="52" width="114" height="76" rx="9" fill="var(--surface)" stroke="var(--ink)" stroke-width="6"/>
+          <rect x="48" y="63" width="90" height="46" rx="4" fill="var(--accent)"/>
+          <path d="M86 73v26l22-13z" fill="#fff"/>
+          <path d="M52 118h82" stroke="var(--accent-soft)" stroke-width="4" stroke-linecap="round"/>
+          <path d="M52 118h22" stroke="var(--accent)" stroke-width="4" stroke-linecap="round"/><circle cx="74" cy="118" r="4" fill="var(--accent)"/>
+          <rect x="20" y="130" width="146" height="13" rx="6.5" fill="var(--ink)"/>
+          <path d="M118 44v14c0 7 10 11 24 11s24-4 24-11V44l-24 9z" fill="var(--ink)"/>
+          <path d="M142 20l46 17-46 17-46-17z" fill="var(--accent)" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M142 37l38 6v20" fill="none" stroke="#f2b600" stroke-width="3"/>
+          <path d="M175 62h10l2 13h-14z" fill="#f2b600"/>
+        </svg></span>
+        <span class="htext"><span class="htitle" data-t>Training</span><span class="hsub" data-t>Learning modules and training videos</span></span>
+        <span class="hgo" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </button>
+      <button type="button" class="hcard" data-go="ask">
+        <span class="hicon"><svg viewBox="0 0 200 160" aria-hidden="true">
+          <g stroke="var(--accent)" stroke-width="5" stroke-linecap="round"><path d="M30 62l12 5M34 44l10 10M28 82l13-2"/></g>
+          <path d="M100 26c-27 0-42 21-42 46 0 19 6 33 15 42h54c9-9 15-23 15-42 0-25-15-46-42-46z" fill="#eef3f2" stroke="#c9d6d3" stroke-width="2"/>
+          <path d="M50 152c0-27 19-40 50-40s50 13 50 40z" fill="var(--accent)"/>
+          <path d="M86 112l14 16 14-16 5 40H81z" fill="#eef3f2"/>
+          <ellipse cx="100" cy="76" rx="22" ry="25" fill="#f4c7a1"/>
+          <path d="M77 72c0-17 10-27 23-27s23 10 23 27c-6-9-14-13-23-13s-17 4-23 13z" fill="#1d2a2a"/>
+          <circle cx="92" cy="79" r="2.8" fill="#1d2a2a"/><circle cx="108" cy="79" r="2.8" fill="#1d2a2a"/>
+          <path d="M93 90q7 6 14 0" fill="none" stroke="#1d2a2a" stroke-width="2.6" stroke-linecap="round"/>
+          <circle cx="86" cy="87" r="3.5" fill="#f0a98a" opacity=".6"/><circle cx="114" cy="87" r="3.5" fill="#f0a98a" opacity=".6"/>
+          <path d="M126 132h6v-6h6v6h6v6h-6v6h-6v-6h-6z" fill="#fff"/>
+          <path d="M156 12c17 0 30 11 30 25s-13 25-30 25c-3 0-6 0-9-1l-13 8 4-12c-7-5-12-12-12-20 0-14 13-25 30-25z" fill="var(--accent)"/>
+          <text x="156" y="49" text-anchor="middle" font-size="32" font-weight="700" fill="#fff" font-family="Segoe UI, Arial, sans-serif">?</text>
+        </svg></span>
+        <span class="htext"><span class="htitle" data-t>Sehat Saathi</span><span class="hsub" data-t>Get support, ask questions and find quick help</span></span>
+        <span class="hgo" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </button>
+    </div>
+  </section>
+
   <!-- Sign in / create account / reset password -->
   <section id="view-auth" hidden>
     <div class="auth">
       <form class="panel" id="auth-form">
         <h2 id="auth-title">Sign in</h2>
         <label class="field" for="au-name" id="au-name-wrap" hidden><span data-t>Full name</span><input id="au-name" autocomplete="name"></label>
-        <label class="field" for="au-phone" id="au-phone-wrap" hidden><span data-t>Phone number (optional)</span><input id="au-phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="30" dir="ltr" placeholder="03xx xxxxxxx"></label>
+        <label class="field" for="au-phone" id="au-phone-wrap" hidden><span data-t>Phone number</span><input id="au-phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="30" dir="ltr" placeholder="03xx xxxxxxx"></label>
         <div class="placepick" id="au-place" hidden>
           <label class="field" for="au-district"><span data-t>District</span><select id="au-district"></select></label>
           <label class="field" for="au-uc"><span data-t>UC</span><select id="au-uc"></select></label>
@@ -398,7 +488,7 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
           <label><input type="radio" name="au-wt" value="fixed"><span data-t>Fixed site</span></label>
           <label><input type="radio" name="au-wt" value="outreach"><span data-t>Outreach</span></label>
         </fieldset>
-        <label class="field" for="au-email" id="au-email-wrap"><span data-t>Email</span><input id="au-email" type="email" autocomplete="email" required dir="ltr"></label>
+        <label class="field" for="au-email" id="au-email-wrap"><span id="au-email-lbl">Email</span><input id="au-email" type="text" autocomplete="username" required dir="ltr"></label>
         <label class="field" for="au-pass" id="au-pass-wrap"><span data-t>Password</span><input id="au-pass" type="password" autocomplete="current-password" minlength="6" dir="ltr"></label>
         <p class="err" id="au-err" hidden></p>
         <p class="msg-ok" id="au-ok" hidden></p>
@@ -792,7 +882,24 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
     // added
     "Question in Urdu (optional)": "سوال اردو میں (اختیاری)",
     "Options in Urdu (optional), one per line, in the same order. No * needed.": "آپشن اردو میں (اختیاری)، ہر لائن میں ایک، انگریزی والی ترتیب میں۔ * لگانے کی ضرورت نہیں۔",
-    "Step {n}, question {q}: give the same number of Urdu options as English options, in the same order.": "مرحلہ {n}، سوال {q}: اردو آپشن بھی اتنے ہی لکھیں جتنے انگریزی میں ہیں، اور اسی ترتیب میں۔"
+    "Step {n}, question {q}: give the same number of Urdu options as English options, in the same order.": "مرحلہ {n}، سوال {q}: اردو آپشن بھی اتنے ہی لکھیں جتنے انگریزی میں ہیں، اور اسی ترتیب میں۔",
+    // vaccinator home screen
+    "Home": "مرکزی صفحہ", "What would you like to do today?": "آج آپ کیا کرنا چاہیں گے؟",
+    "Assalam-o-Alaikum, {name}": "السلام علیکم، {name}", "Assalam-o-Alaikum": "السلام علیکم",
+    "Documents, job aids and key resources": "دستاویزات، جاب ایڈز اور اہم معلومات",
+    "Learning modules and training videos": "تربیتی ماڈیول اور ویڈیوز",
+    "Get support, ask questions and find quick help": "مدد لیں، سوال پوچھیں اور فوری رہنمائی پائیں",
+    // phone sign-up and sign-in
+    "Phone number": "فون نمبر", "Email (optional)": "ای میل (اختیاری)", "Phone number or email": "فون نمبر یا ای میل",
+    "Enter your phone number, like 0300 1234567.": "اپنا فون نمبر لکھیں، جیسے 0300 1234567",
+    "Enter a valid email, or leave it empty.": "صحیح ای میل لکھیں، یا خالی چھوڑ دیں۔",
+    "This phone number already has an account. Sign in instead.": "اس فون نمبر پر پہلے سے اکاؤنٹ بنا ہوا ہے۔ لاگ اِن کریں۔",
+    "Your account was created. Sign in with your phone number and password.": "آپ کا اکاؤنٹ بن گیا ہے۔ اپنے فون نمبر اور پاس ورڈ سے لاگ اِن کریں۔",
+    "Wrong phone number or password.": "فون نمبر یا پاس ورڈ غلط ہے۔",
+    "Ask your supervisor to set a new password for you.": "نیا پاس ورڈ لگوانے کے لیے اپنے سپروائزر سے کہیں۔",
+    "New password": "نیا پاس ورڈ", "Set password": "پاس ورڈ لگائیں",
+    "The password must be at least 6 characters.": "پاس ورڈ کم از کم 6 حروف کا ہونا چاہیے۔",
+    "Password changed. Tell them the new password.": "پاس ورڈ بدل دیا گیا۔ انہیں نیا پاس ورڈ بتا دیں۔"
   };
   const SUGGESTIONS = {
     en: [
@@ -876,18 +983,46 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
 
   /* ---------- views ---------- */
   const VIEWS = ["library", "performance", "training", "ask", "manage"];
-  function show(view) {
+  // Vaccinators get a simple home screen with picture cards instead of the tab bar ("simple" mode).
+  function show(view, push) {
     $("view-auth").hidden = true;
-    if (!VIEWS.includes(view) || $("tab-" + view).hidden) view = "library";
+    const simple = !!S.simple;
+    if (view === "home" && !simple) view = "library";
+    if (view !== "home" && (!VIEWS.includes(view) || $("tab-" + view).hidden)) view = simple ? "home" : "library";
+    $("view-home").hidden = view !== "home";
+    $("backbar").hidden = !simple || view === "home";
     for (const v of VIEWS) {
       $("view-" + v).hidden = v !== view;
       $("tab-" + v).setAttribute("aria-selected", String(v === view));
     }
     const bot = $("bot-frame");
     if (view === "ask" && bot && !bot.src) bot.src = bot.dataset.src;
-    try { history.replaceState(null, "", "#" + view); } catch {}
+    try {
+      // Opening a card from home adds a history step, so the phone's Back button returns home.
+      if (push) history.pushState({ vh: 1 }, "", "#" + view); else history.replaceState(history.state, "", "#" + view);
+    } catch {}
+    window.scrollTo(0, 0);
   }
   document.querySelectorAll(".tabs button").forEach((b) => b.addEventListener("click", () => show(b.dataset.view)));
+  document.querySelectorAll("[data-go]").forEach((b) => b.addEventListener("click", () => show(b.dataset.go, true)));
+  $("go-home").onclick = () => { if (history.state && history.state.vh) history.back(); else show("home"); };
+  window.addEventListener("popstate", () => { if (S.started) show((location.hash || "").slice(1) || "home"); });
+  function renderHome() {
+    const first = String(S.me?.full_name || "").trim().split(/\s+/)[0];
+    $("home-hello").textContent = first ? t("Assalam-o-Alaikum, {name}", { name: first }) : t("Assalam-o-Alaikum");
+  }
+
+  // Accounts made with a phone number sign in with a hidden login address built from the number.
+  const PHONE_DOMAIN = "phone.vaccinator-hub.invalid";  // ".invalid" can never receive mail
+  const phoneDigits = (s) => {
+    let d = String(s || "").replace(/\D/g, "");
+    if (d.startsWith("0092")) d = d.slice(2);
+    if (d.startsWith("0")) d = "92" + d.slice(1);
+    else if (d.length === 10 && d.startsWith("3")) d = "92" + d;
+    return d.length >= 11 && d.length <= 15 ? d : "";
+  };
+  const phoneLogin = (s) => { const d = phoneDigits(s); return d ? `p${d}@${PHONE_DOMAIN}` : ""; };
+  const realEmail = (e) => (e && !String(e).endsWith("@" + PHONE_DOMAIN) ? e : "");
 
   document.querySelectorAll("[data-lang]").forEach((b) => b.onclick = () => {
     LANG = b.dataset.lang; store.set("vh-lang", LANG); rerender();
@@ -895,7 +1030,7 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
   function rerender() {
     applyStatic();
     if (!S.started) { if (!$("view-auth").hidden) showAuth(authMode); return; }
-    renderWho(); renderLibrary(); renderScope(); renderManage(); renderPlaces(); renderPeople(); renderChat();
+    renderWho(); renderHome(); renderLibrary(); renderScope(); renderManage(); renderPlaces(); renderPeople(); renderChat();
     if (T.editing) renderEditor(); else renderTraining();
   }
 
@@ -904,6 +1039,7 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
   function showAuth(mode) {
     authMode = mode || "signin";
     for (const v of VIEWS) $("view-" + v).hidden = true;
+    $("view-home").hidden = true; $("backbar").hidden = true;
     $("tabs").hidden = true; $("who").hidden = true;
     $("view-auth").hidden = false;
     const titles = { signin: "Sign in", signup: "Create your account", forgot: "Reset your password", reset: "Choose a new password" };
@@ -916,8 +1052,13 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
     $("au-type").hidden = !su;
     if (hasPl) wirePlaces($("au-district"), $("au-uc"), $("au-center"), $("au-center").value);
     if (su && !S.placesTried) loadPlaces().then(() => { if (authMode === "signup" && !S.started && S.places.length) showAuth("signup"); });
+    $("au-phone").required = su;
     $("au-email-wrap").hidden = authMode === "reset";
-    $("au-email").required = authMode !== "reset";
+    $("au-email").required = authMode === "signin" || authMode === "forgot";
+    $("au-email-lbl").textContent = t(su ? "Email (optional)" : "Phone number or email");
+    $("au-email").type = su ? "email" : "text";
+    $("au-email").autocomplete = su ? "email" : "username";
+    $("au-email").placeholder = su ? "" : "03xx xxxxxxx";
     $("au-pass-wrap").hidden = authMode === "forgot";
     $("au-pass").required = authMode !== "forgot";
     $("au-pass").autocomplete = authMode === "signin" ? "current-password" : "new-password";
@@ -932,26 +1073,37 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
     e.preventDefault();
     const err = $("au-err"), ok = $("au-ok"), btn = $("au-submit");
     err.hidden = true; ok.hidden = true; btn.disabled = true;
-    const email = $("au-email").value.trim(), password = $("au-pass").value;
-    let res;
+    const id = $("au-email").value.trim(), password = $("au-pass").value;
+    const isMail = id.includes("@");
+    const fail = (s) => { err.hidden = false; err.textContent = s; };
+    let res, byPhone = false;
     try {
-      if (authMode === "signin") res = await sb.auth.signInWithPassword({ email, password });
-      else if (authMode === "signup") {
+      if (authMode === "signin") {
+        // Phone number (no @) or email; old accounts made with an email keep signing in with it.
+        const email = isMail ? id : phoneLogin(id);
+        if (!email) return fail(t("Enter your phone number, like 0300 1234567."));
+        byPhone = !isMail;
+        res = await sb.auth.signInWithPassword({ email, password });
+      } else if (authMode === "signup") {
         const phone = $("au-phone").value.trim(), place_id = $("au-center").value || null;
-        if (!phoneOk(phone)) { err.hidden = false; err.textContent = t("Enter a valid phone number, or leave it empty."); return; }
-        if (S.places.length && !place_id) { err.hidden = false; err.textContent = t("Choose your district, UC and center."); return; }
+        const email = phoneLogin(phone);
+        if (!email) return fail(t("Enter your phone number, like 0300 1234567."));
+        if (id && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(id)) return fail(t("Enter a valid email, or leave it empty."));
+        if (S.places.length && !place_id) return fail(t("Choose your district, UC and center."));
         const work_type = document.querySelector('input[name="au-wt"]:checked')?.value;
-        if (!work_type) { err.hidden = false; err.textContent = t("Choose fixed site or outreach."); return; }
-        res = await sb.auth.signUp({ email, password, options: { data: { full_name: $("au-name").value.trim(), phone, place_id, work_type }, emailRedirectTo: location.origin + location.pathname } });
-        if (!res.error && !res.data.session) { ok.hidden = false; ok.textContent = t("Check your email and click the confirmation link, then sign in."); }
+        if (!work_type) return fail(t("Choose fixed site or outreach."));
+        res = await sb.auth.signUp({ email, password, options: { data: { full_name: $("au-name").value.trim(), phone, contact_email: id || null, place_id, work_type } } });
+        if (res.error && /already/i.test(res.error.message)) return fail(t("This phone number already has an account. Sign in instead."));
+        if (!res.error && !res.data.session) { ok.hidden = false; ok.textContent = t("Your account was created. Sign in with your phone number and password."); }
       } else if (authMode === "forgot") {
-        res = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname });
+        if (!isMail) { ok.hidden = false; ok.textContent = t("Ask your supervisor to set a new password for you."); return; }
+        res = await sb.auth.resetPasswordForEmail(id, { redirectTo: location.origin + location.pathname });
         if (!res.error) { ok.hidden = false; ok.textContent = t("If that email has an account, a reset link is on its way."); }
       } else {
         res = await sb.auth.updateUser({ password });
         if (!res.error) { history.replaceState(null, "", location.pathname); startApp(res.data.user); }
       }
-      if (res.error) { err.hidden = false; err.textContent = res.error.message; }
+      if (res && res.error) fail(byPhone && /invalid login/i.test(res.error.message) ? t("Wrong phone number or password.") : res.error.message);
     } finally { btn.disabled = false; }
   };
   $("sign-out").onclick = async () => { await sb.auth.signOut(); location.hash = ""; location.reload(); };
@@ -966,7 +1118,7 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
   });
 
   function renderWho() {
-    $("who-name").textContent = S.me.full_name || S.user.email;
+    $("who-name").textContent = S.me.full_name || S.me.phone || realEmail(S.user.email);
     $("who-role").textContent = t(ROLES[S.role] || "Vaccinator");
   }
 
@@ -980,14 +1132,15 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
     S.role = S.me.role === "editor" ? "admin" : (ROLES[S.me.role] ? S.me.role : "vaccinator");
     S.isStaff = S.role === "supervisor" || S.role === "admin";
     S.isAdmin = S.role === "admin";
-    renderWho();
-    $("who").hidden = false; $("tabs").hidden = false;
+    S.simple = S.role === "vaccinator";
+    renderWho(); renderHome();
+    $("who").hidden = false; $("tabs").hidden = S.simple;
     $("tab-manage").hidden = !S.isStaff;
     $("tab-performance").hidden = !S.isStaff;  // Performance is for supervisors and admins only
     $("people-panel").hidden = !S.isStaff;  // supervisors correct phone and location; admins also change roles
     $("places-panel").hidden = !S.isAdmin;
     S.turns = (store.get("vh-chat") || []).filter((x) => x && x.content);
-    show((location.hash || "").slice(1) || "library");
+    show(S.simple ? "home" : ((location.hash || "").slice(1) || "library"));
     renderChat();
     await Promise.all([loadResources(), loadModules(), loadProgress(), loadScores(), loadPlaces().then(renderPlaces)]);
     if (S.isStaff) loadTeam();
@@ -1518,6 +1671,8 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
         <label class="field"><span>${t("UC")}</span><select data-k="u"></select></label>
         <label class="field"><span>${t("Center")}</span><select data-k="c"></select></label>
         <div class="actions"><button class="btn primary" type="button" data-save>${t("Save")}</button><button class="btn" type="button" data-cancel>${t("Cancel")}</button><span class="err" data-msg></span></div>
+        ${S.isAdmin || role === "vaccinator" ? `<label class="field"><span>${t("New password")}</span><input data-k="pw" type="text" minlength="6" maxlength="72" dir="ltr" autocomplete="off"></label>
+        <div class="actions"><button class="btn" type="button" data-pw>${t("Set password")}</button><span class="small" data-pwmsg></span></div>` : ""}
       </div></td></tr>`;
     }).join("")}</tbody></table>`;
     box.querySelectorAll("[data-role]").forEach((sel) => sel.onchange = async () => {
@@ -1532,6 +1687,18 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
     const k = (n) => f.querySelector(`[data-k="${n}"]`);
     wirePlaces(k("d"), k("u"), k("c"), p.place_id);
     f.querySelector("[data-cancel]").onclick = () => { editPerson = null; renderPeople(); };
+    // Supervisors set a new password for a vaccinator who forgot theirs (admins can for anyone).
+    const pwBtn = f.querySelector("[data-pw]");
+    if (pwBtn) pwBtn.onclick = async () => {
+      const m = f.querySelector("[data-pwmsg]"), pw = k("pw").value;
+      if (pw.length < 6) { m.textContent = t("The password must be at least 6 characters."); m.style.color = "var(--danger)"; return; }
+      pwBtn.disabled = true;
+      const { error } = await sb.rpc("set_person_password", { p_id: p.id, p_password: pw });
+      pwBtn.disabled = false;
+      m.style.color = error ? "var(--danger)" : "var(--ok)";
+      m.textContent = error ? t("Couldn't save: ") + error.message : t("Password changed. Tell them the new password.");
+      if (!error) k("pw").value = "";
+    };
     f.querySelector("[data-save]").onclick = async (e) => {
       const msg = f.querySelector("[data-msg]"), phone = k("phone").value.trim();
       if (!phoneOk(phone)) { msg.textContent = t("Enter a valid phone number, or leave it empty."); return; }
