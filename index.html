@@ -13,7 +13,7 @@
   --bg: #f3f6f5; --surface: #ffffff; --surface-2: #e8eeec; --ink: #12302d; --ink-soft: #4b6461;
   --line: #d3dedb; --accent: #0a7466; --accent-ink: #ffffff; --accent-soft: #d6ece8;
   --band: #12302d; --band-ink: #e9f3f1; --band-soft: #9fbdb8;
-  --warn: #b5651d; --warn-soft: #f8e7d6; --danger: #b3261e; --danger-soft: #f9dedc; --ok: #2e7d32;
+  --warn: #b5651d; --warn-soft: #f8e7d6; --danger: #b3261e; --danger-soft: #f9dedc; --ok: #2e7d32; --ok-soft: #dcefdc;
   --font-display: "Familjen Grotesk", "Segoe UI", system-ui, sans-serif;
   --font-body: "Public Sans", "Segoe UI", system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
@@ -26,7 +26,7 @@
     --bg: #0d1716; --surface: #13211f; --surface-2: #1a2c29; --ink: #e2eeeb; --ink-soft: #9db5b0;
     --line: #2a3f3b; --accent: #3fb8a5; --accent-ink: #062320; --accent-soft: #173b36;
     --band: #091110; --band-ink: #e2eeeb; --band-soft: #85a6a0;
-    --warn: #e6a15c; --warn-soft: #3a2a1a; --danger: #f2948c; --danger-soft: #3d1d1b; --ok: #81c784;
+    --warn: #e6a15c; --warn-soft: #3a2a1a; --danger: #f2948c; --danger-soft: #3d1d1b; --ok: #81c784; --ok-soft: #1c3320;
     color-scheme: dark;
   }
 }
@@ -74,7 +74,64 @@ main { padding-block: 28px 64px; }
 /* Vaccinator home: three big picture cards */
 .hello { font-size: 24px; margin: 0 0 4px; }
 .hello-sub { margin: 0 0 22px; color: var(--ink-soft); font-size: 16px; }
-.home { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.home { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+@media (max-width: 1100px) { .home { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Performance dashboard */
+.pfbar { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: end; margin-bottom: 18px; }
+.pfbar .field { flex: 1 1 150px; max-width: 230px; min-width: 0; }
+.pfbar .pfcheck { display: flex; gap: 8px; align-items: center; font-size: 14px; padding-bottom: 9px; }
+.pfbar .pfcheck input { width: auto; padding: 0; }
+.pfbar select, .pfbar input:not([type=checkbox]) { width: 100%; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+.pfmeta { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: baseline; margin: -6px 0 16px; color: var(--ink-soft); font-size: 13px; }
+.ptiles { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-bottom: 20px; }
+.ptile { text-align: start; display: flex; flex-direction: column; gap: 3px; background: var(--surface); border: 1px solid var(--line); border-top: 5px solid var(--line); border-radius: var(--radius); padding: 12px 14px; cursor: pointer; color: var(--ink); min-width: 0; }
+.ptile:hover { border-color: var(--accent); }
+.ptile.good { border-top-color: var(--ok); } .ptile.watch { border-top-color: var(--warn); } .ptile.low { border-top-color: var(--danger); }
+.ptile[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--accent); }
+.ptile b { font-family: var(--font-display); font-size: 30px; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.pt-l { font-size: 13px; font-weight: 600; color: var(--ink-soft); }
+.pt-s { font-size: 12.5px; color: var(--ink-soft); line-height: 1.4; }
+.pt-ch { font-size: 12px; font-weight: 600; color: var(--ink-soft); }
+.pt-ch.up { color: var(--ok); } .pt-ch.down { color: var(--danger); }
+.spark { width: 100%; height: 30px; margin-top: 4px; overflow: visible; }
+.spark polyline { fill: none; stroke: var(--accent); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.spark circle { fill: var(--accent); }
+.pgrid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 20px; align-items: start; margin-bottom: 20px; }
+.pworst { border-inline-start: 5px solid var(--danger); }
+.pworst-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; counter-reset: w; }
+.pworst-row { counter-increment: w; width: 100%; display: grid; grid-template-columns: 30px minmax(0, 1.3fr) auto minmax(0, 1fr); gap: 12px; align-items: center; text-align: start; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--danger-soft); color: var(--ink); font: inherit; cursor: pointer; }
+.pworst-row::before { content: counter(w); font-weight: 700; color: var(--danger); font-size: 18px; text-align: center; }
+.pworst-row:hover, .pworst-row:focus-visible { border-color: var(--danger); }
+.pw-name { font-weight: 600; display: flex; flex-direction: column; } .pw-name small { font-weight: 400; color: var(--ink-soft); font-size: 12.5px; }
+.pw-sub { font-size: 13px; color: var(--ink-soft); }
+@media (max-width: 640px) { .pworst-row { grid-template-columns: 26px minmax(0, 1fr) auto; } .pw-sub { grid-column: 2 / -1; } }
+.team tr.worst td { background: var(--danger-soft); }
+.team tr.worst td:first-child { box-shadow: inset 4px 0 0 var(--danger); }
+[dir=rtl] .team tr.worst td:first-child { box-shadow: inset -4px 0 0 var(--danger); }
+.team td.sel .chip { outline: 2px solid currentColor; outline-offset: 1px; }
+.pill.low { background: var(--danger); color: #fff; }
+.pt-from { font-size: 12px; font-weight: 600; color: var(--warn); }
+.pchartwrap { overflow-x: auto; }
+.pchart { width: 100%; min-width: 460px; max-width: 760px; height: auto; display: block; }
+.pchart text { fill: var(--ink-soft); font-size: 16px; font-family: var(--font-mono); }
+.pchart .val { fill: var(--ink); font-weight: 600; }
+.pchart .ref { stroke: var(--ink-soft); stroke-dasharray: 4 4; stroke-width: 1; }
+.pchart .pbar { fill: var(--line); } .pchart .pbar.good { fill: var(--ok); } .pchart .pbar.watch { fill: var(--warn); } .pchart .pbar.low { fill: var(--danger); }
+.chip { display: inline-block; min-width: 54px; text-align: center; font-family: var(--font-mono); font-weight: 600; font-size: 13px; padding: 2px 8px; border-radius: 6px; background: var(--surface-2); color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.chip.good { background: var(--ok-soft); color: var(--ok); } .chip.watch { background: var(--warn-soft); color: var(--warn); } .chip.low { background: var(--danger-soft); color: var(--danger); }
+.team th button.sort { all: unset; cursor: pointer; }
+.team th button.sort:focus-visible { outline: 2px solid var(--accent); }
+.hbar { height: 8px; border-radius: 4px; background: var(--surface-2); min-width: 80px; position: relative; overflow: hidden; }
+.hbar i { position: absolute; inset: 0 auto 0 0; border-radius: 4px; background: var(--accent); }
+html[dir="rtl"] .hbar i { inset: 0 0 0 auto; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12.5px; color: var(--ink-soft); }
+.legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-inline-end: 6px; vertical-align: -1px; background: var(--line); }
+.legend .good::before { background: var(--ok); } .legend .watch::before { background: var(--warn); } .legend .low::before { background: var(--danger); }
+.pfimp { border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; background: var(--bg); display: flex; flex-direction: column; gap: 10px; }
+.pfimp ul { margin: 0; padding-inline-start: 18px; display: grid; gap: 2px; font-size: 14px; }
+@media (max-width: 980px) { .ptiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } .pgrid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 560px) { .ptiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ptile b { font-size: 26px; } }
 .hcard { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; padding: 26px 20px 24px; border: 1px solid var(--line); border-radius: 22px; background: linear-gradient(180deg, var(--surface) 55%, var(--accent-soft)); box-shadow: 0 6px 18px rgba(18, 48, 45, 0.08); cursor: pointer; color: var(--ink); transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s; }
 .hcard:hover { transform: translateY(-3px); box-shadow: 0 12px 26px rgba(18, 48, 45, 0.14); border-color: var(--accent); }
 .hicon { width: 100%; display: flex; justify-content: center; }
@@ -468,6 +525,21 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
         <span class="htext"><span class="htitle" data-t>Sehat Saathi</span><span class="hsub" data-t>Get support, ask questions and find quick help</span></span>
         <span class="hgo" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       </button>
+      <button type="button" class="hcard" data-go="performance">
+        <span class="hicon"><svg viewBox="0 0 200 160" aria-hidden="true">
+          <g stroke="var(--accent)" stroke-width="5" stroke-linecap="round"><path d="M24 30l10 8M40 16l4 12M60 14v12"/></g>
+          <rect x="30" y="34" width="140" height="112" rx="12" fill="var(--surface)" stroke="var(--ink)" stroke-width="6"/>
+          <path d="M48 130h104" stroke="var(--line)" stroke-width="3" stroke-linecap="round"/>
+          <rect x="54" y="96" width="18" height="34" rx="3" fill="var(--accent-soft)"/>
+          <rect x="82" y="80" width="18" height="50" rx="3" fill="var(--accent)" opacity=".55"/>
+          <rect x="110" y="66" width="18" height="64" rx="3" fill="var(--accent)" opacity=".8"/>
+          <rect x="138" y="50" width="18" height="80" rx="3" fill="var(--accent)"/>
+          <path d="M52 86l30-18 28 8 40-30" fill="none" stroke="#f2b600" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="150" cy="46" r="7" fill="#f2b600"/>
+        </svg></span>
+        <span class="htext"><span class="htitle" data-t>My performance</span><span class="hsub" data-t>Attendance, coverage, defaulters and zero-dose children</span></span>
+        <span class="hgo" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </button>
     </div>
   </section>
 
@@ -511,11 +583,8 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
   </section>
 
   <section id="view-performance" role="tabpanel" hidden>
-    <div class="tr-head"><div><h2 data-t>Performance</h2><p data-t>Coverage numbers and other performance metrics will appear here.</p></div></div>
-    <div class="mods">
-      <div class="mod soon"><span class="eyebrow" data-t>Coming soon</span><h3 data-t>Coverage</h3><p data-t>Children vaccinated, coverage against targets and dropout rates.</p></div>
-      <div class="mod soon"><span class="eyebrow" data-t>Coming soon</span><h3 data-t>Other metrics</h3><p data-t>Sessions held, defaulters traced and more.</p></div>
-    </div>
+    <!-- Filled by renderPerf(): a vaccinator sees only their own numbers; supervisors see everyone, with filters. -->
+    <div id="perf-root"></div>
   </section>
 
   <section id="view-training" role="tabpanel" hidden>
@@ -587,6 +656,15 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
         <h2 data-t>Edit the directory</h2>
         <p class="hint" data-t>Rename, recategorize, add Urdu titles, replace a file with a newer version, or remove it.</p>
         <div id="edit-rows"></div>
+      </div>
+      <div class="panel full-row" id="perf-panel" hidden>
+        <div class="phead">
+          <div><h2 data-t>Performance data</h2>
+          <p class="hint" style="margin-top:4px" data-t>Upload the consolidated VR Excel file (Attendance, Compliance, Overall Coverage, Detailed Coverage, Defaulter Coverage and ZD Coverage sheets). Every vaccinator and month in the file is added or updated. Then link each name in the report to that vaccinator's account, so they can see their own numbers.</p></div>
+          <div class="actions"><button class="btn primary" type="button" id="pf-upload" data-t>Upload VR Excel file</button><input type="file" id="pf-file" accept=".xlsx,.xls" hidden></div>
+        </div>
+        <div id="pf-imp" aria-live="polite"></div>
+        <div id="pf-links"></div>
       </div>
       <div class="panel full-row" id="places-panel" hidden>
         <div class="phead">
@@ -899,7 +977,53 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
     "Ask your supervisor to set a new password for you.": "نیا پاس ورڈ لگوانے کے لیے اپنے سپروائزر سے کہیں۔",
     "New password": "نیا پاس ورڈ", "Set password": "پاس ورڈ لگائیں",
     "The password must be at least 6 characters.": "پاس ورڈ کم از کم 6 حروف کا ہونا چاہیے۔",
-    "Password changed. Tell them the new password.": "پاس ورڈ بدل دیا گیا۔ انہیں نیا پاس ورڈ بتا دیں۔"
+    "Password changed. Tell them the new password.": "پاس ورڈ بدل دیا گیا۔ انہیں نیا پاس ورڈ بتا دیں۔",
+    // performance dashboard
+    "My performance": "میری کارکردگی", "Attendance, coverage, defaulters and zero-dose children": "حاضری، کوریج، ڈیفالٹر اور زیرو ڈوز بچے",
+    "Attendance": "حاضری", "Compliance": "کمپلائنس", "Coverage": "کوریج", "Defaulter coverage": "ڈیفالٹر کوریج", "Zero-dose coverage": "زیرو ڈوز کوریج",
+    "{n} of {d} days present": "{d} میں سے {n} دن حاضر", "{n} of {d} days compliant": "{d} میں سے {n} دن کمپلائنٹ",
+    "{n} vaccinated of {d} target": "{d} ہدف میں سے {n} کو ٹیکے لگے", "{n} of {d} defaulters vaccinated": "{d} ڈیفالٹرز میں سے {n} کو ٹیکے لگے",
+    "{n} of {d} zero-dose children covered": "{d} زیرو ڈوز بچوں میں سے {n} کو ٹیکے لگے",
+    "No data for this month": "اس مہینے کا ڈیٹا نہیں", "{n} points since last month": "پچھلے مہینے سے {n} پوائنٹ", "Same as last month": "پچھلے مہینے جتنا", "No data yet": "ابھی کوئی ڈیٹا نہیں",
+    "Needs attention: lowest {m}": "توجہ درکار: سب سے کم {m}", "Lowest #{n}": "سب سے کم #{n}",
+    "The 5 lowest in the filters above for {mo}, below {p}%. Tap a box above to check another measure.": "{mo} میں اوپر کے فلٹرز میں سب سے کم 5، جو {p}% سے نیچے ہیں۔ دوسرا پیمانہ دیکھنے کے لیے اوپر کوئی خانہ دبائیں۔",
+    "No one is below {p}% on this measure.": "اس پیمانے پر کوئی بھی {p}% سے نیچے نہیں۔", "Latest figure: {m}": "آخری دستیاب: {m}",
+    "No data yet for this measure.": "اس کا ابھی کوئی ڈیٹا نہیں۔", "{p}% or more": "{p}% یا زیادہ", "{a}–{b}%": "{a}–{b}%", "Below {p}%": "{p}% سے کم",
+    "Dashed line = 100%": "ڈیش والی لکیر = 100%", "Month": "مہینہ", "Data from the VR report, updated {d}": "وی آر رپورٹ کا ڈیٹا، {d} کو اپ ڈیٹ ہوا",
+    "Vaccine": "ویکسین", "Target": "ہدف", "Vaccinated": "ٹیکے لگے", "Dose": "خوراک", "Defaulters found": "ڈیفالٹر ملے", "Still due": "ابھی باقی", "Reached": "پہنچ",
+    "No vaccine-by-vaccine numbers for this month.": "اس مہینے ہر ویکسین کے الگ نمبر نہیں ہیں۔", "No defaulter numbers for this month.": "اس مہینے ڈیفالٹر کے نمبر نہیں ہیں۔",
+    "{m}, month by month": "{m}، مہینہ بہ مہینہ", "Tap a box above to change what this chart shows.": "یہ چارٹ بدلنے کے لیے اوپر کوئی خانہ دبائیں۔",
+    "Defaulters by dose": "ہر خوراک کے ڈیفالٹر", "Children who missed a dose, and how many of them you have now vaccinated.": "وہ بچے جن کی خوراک رہ گئی، اور ان میں سے کتنوں کو اب ٹیکہ لگ گیا۔",
+    "Coverage by vaccine": "ہر ویکسین کی کوریج",
+    "Attendance, compliance, coverage, defaulters and zero-dose children, from the monthly VR report.": "ماہانہ وی آر رپورٹ سے حاضری، کمپلائنس، کوریج، ڈیفالٹر اور زیرو ڈوز بچے۔",
+    "Your attendance, compliance, coverage, defaulters and zero-dose children, from the monthly VR report.": "ماہانہ وی آر رپورٹ سے آپ کی حاضری، کمپلائنس، کوریج، ڈیفالٹر اور زیرو ڈوز بچے۔",
+    "Every vaccinator's attendance, compliance, coverage, defaulters and zero-dose children, from the monthly VR report.": "ماہانہ وی آر رپورٹ سے ہر ویکسینیٹر کی حاضری، کمپلائنس، کوریج، ڈیفالٹر اور زیرو ڈوز بچے۔",
+    "Loading…": "لوڈ ہو رہا ہے…", "Performance data isn't available": "کارکردگی کا ڈیٹا دستیاب نہیں", "Please try again later.": "تھوڑی دیر بعد دوبارہ کوشش کریں۔",
+    "Your numbers aren't linked yet": "آپ کے نمبر ابھی آپ کے اکاؤنٹ سے نہیں جڑے",
+    "Your supervisor links your name in the monthly VR report to your account. Ask them to do this, and your numbers will appear here.": "آپ کے سپروائزر ماہانہ وی آر رپورٹ میں آپ کا نام آپ کے اکاؤنٹ سے جوڑتے ہیں۔ ان سے کہیں، پھر آپ کے نمبر یہاں نظر آئیں گے۔",
+    "All vaccinators": "سب ویکسینیٹر", "Linked to the account of {n}": "{n} کے اکاؤنٹ سے جڑا ہوا", "Not linked to an account": "کسی اکاؤنٹ سے نہیں جڑا",
+    "No performance data yet": "ابھی کارکردگی کا ڈیٹا نہیں", "Go to Manage → Performance data and upload the consolidated VR Excel file.": "انتظام ← کارکردگی کا ڈیٹا میں جا کر وی آر کی ایکسل فائل اپ لوڈ کریں۔",
+    "All districts": "سب اضلاع", "All UCs": "سب یو سی", "All centers": "سب سینٹر", "Account": "اکاؤنٹ", "Everyone": "سب",
+    "Linked to an account": "اکاؤنٹ سے جڑے", "Not linked yet": "ابھی نہیں جڑے", "Not linked": "نہیں جڑا", "Search": "تلاش", "Name or center": "نام یا سینٹر",
+    "{n} vaccinators with data in {m}": "{m} میں {n} ویکسینیٹرز کا ڈیٹا",
+    "For everyone in the filters above. Tap a box to change the measure.": "اوپر چنے گئے سب لوگوں کے لیے۔ پیمانہ بدلنے کے لیے کوئی خانہ دبائیں۔",
+    "Vaccinators": "ویکسینیٹرز", "Click a name to see that vaccinator's full numbers. Click a column heading to sort.": "پوری تفصیل دیکھنے کے لیے نام پر کلک کریں۔ ترتیب بدلنے کے لیے کالم کے عنوان پر کلک کریں۔",
+    "No one matches these filters for this month.": "اس مہینے ان فلٹرز میں کوئی نہیں۔",
+    "Performance data": "کارکردگی کا ڈیٹا", "Upload VR Excel file": "وی آر ایکسل فائل اپ لوڈ کریں",
+    "Upload the consolidated VR Excel file (Attendance, Compliance, Overall Coverage, Detailed Coverage, Defaulter Coverage and ZD Coverage sheets). Every vaccinator and month in the file is added or updated. Then link each name in the report to that vaccinator's account, so they can see their own numbers.": "وی آر کی مکمل ایکسل فائل اپ لوڈ کریں (حاضری، کمپلائنس، اوورآل کوریج، تفصیلی کوریج، ڈیفالٹر کوریج اور زیڈ ڈی کوریج کی شیٹس)۔ فائل میں موجود ہر ویکسینیٹر اور مہینہ شامل یا اپ ڈیٹ ہو جائے گا۔ پھر رپورٹ کے ہر نام کو اس ویکسینیٹر کے اکاؤنٹ سے جوڑیں تاکہ وہ اپنے نمبر دیکھ سکیں۔",
+    "Reading {f}…": "{f} پڑھی جا رہی ہے…", "This file couldn't be read: ": "یہ فائل پڑھی نہیں جا سکی: ", "Missing": "موجود نہیں",
+    "{r} rows, {m}": "{r} قطاریں، {m}", "{p} vaccinators ({n} new), {r} vaccinator-months from {a} to {b}.": "{p} ویکسینیٹرز ({n} نئے)، {a} سے {b} تک {r} ماہانہ ریکارڈ۔",
+    "Skipped {a} rows with no vaccinator name and {b} rows with a month that couldn't be read.": "{a} قطاریں نام نہ ہونے کی وجہ سے اور {b} قطاریں مہینہ نہ پڑھے جانے کی وجہ سے چھوڑ دی گئیں۔",
+    "Importing…": "ڈیٹا ڈالا جا رہا ہے…", "Import now": "ابھی ڈیٹا ڈالیں",
+    "Imported {r} vaccinator-months for {p} vaccinators ({a} to {b}).": "{p} ویکسینیٹرز کے {r} ماہانہ ریکارڈ ڈال دیے گئے ({a} سے {b} تک)۔",
+    "The import stopped: ": "ڈیٹا ڈالنا رک گیا: ", "Performance tables aren't set up yet in the database: ": "ڈیٹا بیس میں کارکردگی کے ٹیبل ابھی نہیں بنے: ",
+    "The database tables for performance haven't been set up yet, or couldn't be reached: ": "کارکردگی کے ڈیٹا بیس ٹیبل ابھی نہیں بنے یا ان تک رسائی نہیں ہو سکی: ",
+    "Link report names to accounts": "رپورٹ کے نام اکاؤنٹس سے جوڑیں",
+    "{a} of {b} names are linked. A vaccinator sees their numbers only after their name is linked to their account.": "{b} میں سے {a} نام جڑ چکے ہیں۔ ویکسینیٹر اپنے نمبر تبھی دیکھ سکتے ہیں جب ان کا نام ان کے اکاؤنٹ سے جڑ جائے۔",
+    "Link {n} suggested matches": "{n} تجویز کردہ نام جوڑیں", "Show only names not linked yet": "صرف وہ نام دکھائیں جو ابھی نہیں جڑے",
+    "Name in report": "رپورٹ میں نام", "— Not linked —": "— نہیں جڑا —", "Account for {n}": "{n} کا اکاؤنٹ", "Link to {n}": "{n} سے جوڑیں",
+    "Showing the first 300. Search to find others.": "پہلے 300 دکھائے جا رہے ہیں۔ باقی کے لیے تلاش کریں۔", "Every name is linked.": "سب نام جڑ چکے ہیں۔", "No names match.": "کوئی نام نہیں ملا۔",
+    "Overall Coverage": "اوورآل کوریج", "Detailed Coverage": "تفصیلی کوریج", "Defaulter Coverage": "ڈیفالٹر کوریج", "ZD Coverage": "زیڈ ڈی کوریج"
   };
   const SUGGESTIONS = {
     en: [
@@ -1030,7 +1154,7 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
   function rerender() {
     applyStatic();
     if (!S.started) { if (!$("view-auth").hidden) showAuth(authMode); return; }
-    renderWho(); renderHome(); renderLibrary(); renderScope(); renderManage(); renderPlaces(); renderPeople(); renderChat();
+    renderWho(); renderHome(); renderPerf(); renderPerfManage(); renderLibrary(); renderScope(); renderManage(); renderPlaces(); renderPeople(); renderChat();
     if (T.editing) renderEditor(); else renderTraining();
   }
 
@@ -1136,12 +1260,15 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
     renderWho(); renderHome();
     $("who").hidden = false; $("tabs").hidden = S.simple;
     $("tab-manage").hidden = !S.isStaff;
-    $("tab-performance").hidden = !S.isStaff;  // Performance is for supervisors and admins only
+    $("tab-performance").hidden = false;  // vaccinators see only their own numbers; supervisors see everyone
+    $("perf-panel").hidden = !S.isStaff;
     $("people-panel").hidden = !S.isStaff;  // supervisors correct phone and location; admins also change roles
     $("places-panel").hidden = !S.isAdmin;
     S.turns = (store.get("vh-chat") || []).filter((x) => x && x.content);
     show(S.simple ? "home" : ((location.hash || "").slice(1) || "library"));
     renderChat();
+    renderPerf();
+    loadPerf();
     await Promise.all([loadResources(), loadModules(), loadProgress(), loadScores(), loadPlaces().then(renderPlaces)]);
     if (S.isStaff) loadTeam();
   }
@@ -1204,7 +1331,7 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
     ]);
     T.all = prog || []; S.people = ppl || [];
     if (!T.editing) renderTraining();
-    renderPeople(); renderPlaces();
+    renderPeople(); renderPlaces(); renderPerfManage(); renderPerf();
   }
   async function loadPlaces() {
     const { data, error } = await sb.from("places").select("*");
@@ -2826,6 +2953,448 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
       if (error) { msg.textContent = error.message; return; }
       await link(row);
     };
+  }
+
+  /* ---------- Performance: VR report dashboard ----------
+     Supervisors upload the one consolidated VR Excel file in Manage → Performance data. Each vaccinator name in it
+     (name + district + UC) becomes a "report person"; a supervisor links that person to the vaccinator's hub account.
+     The database only lets a vaccinator read report people linked to their own account (see supabase/performance.sql). */
+  const PF = { people: [], months: [], uploads: [], by: new Map(), monthList: [], mine: [], loaded: false, err: "",
+    month: "", f: { d: "", u: "", c: "", q: "", link: "" }, sort: "name", dir: 1, person: null, metric: "cov",
+    imp: null, busy: false, lq: "", lopen: true };
+  // Colour bands (as fractions: 0.9 = 90%). At or above "good" is green, at or above "watch" is amber, below is red.
+  const PMET = {
+    att: { label: "Attendance", good: 0.9, watch: 0.75 },
+    comp: { label: "Compliance", good: 0.9, watch: 0.75 },
+    cov: { label: "Coverage", good: 0.9, watch: 0.7 },
+    def: { label: "Defaulter coverage", good: 0.75, watch: 0.5 },
+    zd: { label: "Zero-dose coverage", good: 0.75, watch: 0.5 }
+  };
+  const PKEYS = Object.keys(PMET);
+  const DOSES = ["Penta 1", "Penta 2", "Penta 3", "Measles 1", "Measles 2"];
+  const pfPct = (x) => x == null || !isFinite(x) ? "—" : Math.round(x * 100) + "%";
+  const pfBand = (k, x) => x == null || !isFinite(x) ? "" : x >= PMET[k].good ? "good" : x >= PMET[k].watch ? "watch" : "low";
+  const fmtN = (n) => n == null ? "—" : Number(n).toLocaleString(LANG === "ur" ? "ur-PK" : "en-US", { maximumFractionDigits: 0 });
+  const monthLabel = (m, short) => { const [y, mo] = String(m).split("-").map(Number); return new Date(y, mo - 1, 1).toLocaleDateString(LANG === "ur" ? "ur-PK" : "en-GB", short ? { month: "short", year: "2-digit" } : { month: "long", year: "numeric" }); };
+  const clean = (s) => String(s ?? "").replace(/\s+/g, " ").trim();
+  const lc = (s) => clean(s).toLowerCase();
+
+  async function fetchAll(table, cols, orders) {
+    let out = [], from = 0;
+    for (;;) {
+      let q = sb.from(table).select(cols);
+      for (const o of orders) q = q.order(o);
+      const { data, error } = await q.range(from, from + 999);
+      if (error) throw error;
+      out = out.concat(data || []);
+      if (!data || data.length < 1000) return out;
+      from += 1000;
+    }
+  }
+  async function loadPerf() {
+    try {
+      const [people, months, up] = await Promise.all([
+        fetchAll("perf_people", "*", ["name", "id"]),
+        fetchAll("perf_months", "person_id,month,data", ["month", "person_id"]),
+        sb.from("perf_uploads").select("*").order("uploaded_at", { ascending: false }).limit(1)
+      ]);
+      PF.people = people; PF.months = months; PF.uploads = up.data || []; PF.err = "";
+    } catch (e) { PF.err = e.message || String(e); PF.people = []; PF.months = []; }
+    pfIndex(); PF.loaded = true;
+    renderPerf(); renderPerfManage();
+  }
+  function pfIndex() {
+    PF.by = new Map(); const ms = new Set();
+    for (const r of PF.months) {
+      const m = String(r.month).slice(0, 10); ms.add(m);
+      if (!PF.by.has(r.person_id)) PF.by.set(r.person_id, new Map());
+      PF.by.get(r.person_id).set(m, r.data || {});
+    }
+    PF.monthList = [...ms].sort().reverse();
+    if (!PF.month || !ms.has(PF.month)) PF.month = PF.monthList[0] || "";
+    PF.mine = PF.people.filter((p) => p.profile_id && p.profile_id === S.user?.id);
+  }
+
+  // Adds up one month for a group of report people. A single person keeps the percentage printed in the report;
+  // a group's percentage is total "n" over total "d" (for example all days present over all working days).
+  function pfAgg(ids, m) {
+    const out = { ag: {}, doses: {}, count: 0 }, parts = {};
+    for (const id of ids) {
+      const d = PF.by.get(id)?.get(m);
+      if (!d) continue;
+      out.count++;
+      for (const k of PKEYS) if (d[k]) (parts[k] ||= []).push(d[k]);
+      for (const [a, v] of Object.entries(d.ag || {})) { const x = out.ag[a] ||= [0, 0]; x[0] += v[0] || 0; x[1] += v[1] || 0; }
+      for (const [a, v] of Object.entries(d.def?.doses || {})) { const x = out.doses[a] ||= [0, 0]; x[0] += v[0] || 0; x[1] += v[1] || 0; }
+    }
+    for (const k of PKEYS) {
+      const p = parts[k];
+      if (!p) continue;
+      if (p.length === 1) { out[k] = { ...p[0] }; continue; }
+      const n = p.reduce((s, x) => s + (Number(x.n) || 0), 0), dd = p.reduce((s, x) => s + (Number(x.d) || 0), 0);
+      out[k] = { n, d: dd, pct: dd ? n / dd : null, people: p.length };
+    }
+    return out;
+  }
+  const pfSub = (k, v) => {
+    const o = { n: fmtN(v.n), d: fmtN(v.d) };
+    return t({ att: "{n} of {d} days present", comp: "{n} of {d} days compliant", cov: "{n} vaccinated of {d} target",
+      def: "{n} of {d} defaulters vaccinated", zd: "{n} of {d} zero-dose children covered" }[k], o);
+  };
+  function pfSpark(ids, k) {
+    const ms = PF.monthList.slice(0, 12).reverse();
+    const vals = ms.map((m) => pfAgg(ids, m)[k]?.pct ?? null);
+    const have = vals.filter((v) => v != null);
+    if (have.length < 2) return "";
+    const max = Math.max(1, ...have), W = 100, H = 28, step = W / Math.max(1, ms.length - 1);
+    const pts = vals.map((v, i) => v == null ? null : [i * step, H - 2 - (v / max) * (H - 4)]).filter(Boolean);
+    const last = pts[pts.length - 1];
+    return `<svg class="spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><polyline points="${pts.map((p) => p.join(",")).join(" ")}"/><circle cx="${last[0]}" cy="${last[1]}" r="2.6"/></svg>`;
+  }
+  function pfTiles(ids) {
+    const cur = pfAgg(ids, PF.month), pm = PF.monthList[PF.monthList.indexOf(PF.month) + 1], prev = pm ? pfAgg(ids, pm) : {};
+    return `<div class="ptiles">${PKEYS.map((k) => {
+      let v = cur[k], pv = prev[k], from = "";
+      // Some sheets cover fewer months (ZD: Jun–Aug only). Then show the latest earlier month that has a figure.
+      if (!v) for (const m of PF.monthList.slice(PF.monthList.indexOf(PF.month) + 1)) { const x = pfAgg(ids, m)[k]; if (x) { v = x; from = m; pv = null; break; } }
+      const ch = v?.pct != null && pv?.pct != null ? Math.round(v.pct * 100) - Math.round(pv.pct * 100) : null;
+      return `<button type="button" class="ptile ${pfBand(k, v?.pct)}" data-metric="${k}" aria-pressed="${PF.metric === k}">
+        <span class="pt-l">${t(PMET[k].label)}</span><b>${v ? pfPct(v.pct) : "—"}</b>
+        <span class="pt-s">${v ? esc(pfSub(k, v)) : t("No data yet")}</span>
+        ${from ? `<span class="pt-from">${t("Latest figure: {m}", { m: esc(monthLabel(from)) })}</span>` : ""}
+        ${ch != null ? `<span class="pt-ch ${ch > 0 ? "up" : ch < 0 ? "down" : ""}">${ch === 0 ? t("Same as last month") : (ch > 0 ? "▲ " : "▼ ") + t("{n} points since last month", { n: Math.abs(ch) })}</span>` : ""}
+        ${pfSpark(ids, k)}</button>`;
+    }).join("")}</div>`;
+  }
+  // Bar chart of one measure, month by month. The dashed line marks 100%.
+  function pfChart(ids, k) {
+    const ms = PF.monthList.slice(0, 12).reverse();
+    const vals = ms.map((m) => pfAgg(ids, m)[k]?.pct ?? null);
+    if (!vals.some((v) => v != null)) return `<p class="hint" style="margin:0">${t("No data yet for this measure.")}</p>`;
+    // Fixed drawing width, so the chart keeps the same proportions however many months there are.
+    const max = Math.max(1, ...vals.filter((v) => v != null)), W = 720, L = 4, T = 22, H = 170;
+    const slot = (W - L * 2) / ms.length, bw = Math.min(56, slot * 0.62), gap = slot - bw;
+    const y = (v) => T + H - (v / max) * H;
+    return `<div class="pchartwrap"><svg class="pchart" viewBox="0 0 ${W} ${T + H + 24}" role="img" aria-label="${esc(t(PMET[k].label))}">
+      <line class="ref" x1="0" x2="${W}" y1="${y(1)}" y2="${y(1)}"/>
+      ${ms.map((m, i) => {
+        const v = vals[i], x = L + i * slot + gap / 2;
+        const bar = v == null ? "" : `<rect class="pbar ${pfBand(k, v)}" x="${x}" y="${y(v)}" width="${bw}" height="${Math.max(1, T + H - y(v))}" rx="4"/><text class="val" x="${x + bw / 2}" y="${y(v) - 6}" text-anchor="middle">${Math.round(v * 100)}</text>`;
+        return bar + `<text x="${x + bw / 2}" y="${T + H + 16}" text-anchor="middle">${esc(monthLabel(m, true))}</text>`;
+      }).join("")}</svg></div>`;
+  }
+  const legend = (k) => `<div class="legend"><span class="good">${t("{p}% or more", { p: Math.round(PMET[k].good * 100) })}</span><span class="watch">${t("{a}–{b}%", { a: Math.round(PMET[k].watch * 100), b: Math.round(PMET[k].good * 100) - 1 })}</span><span class="low">${t("Below {p}%", { p: Math.round(PMET[k].watch * 100) })}</span><span>${t("Dashed line = 100%")}</span></div>`;
+  const monthSel = () => `<label class="field" for="pf-m"><span>${t("Month")}</span><select id="pf-m">${PF.monthList.map((m) => `<option value="${m}" ${m === PF.month ? "selected" : ""}>${esc(monthLabel(m))}</option>`).join("")}</select></label>`;
+  const lastUpload = () => PF.uploads[0] ? `<span>${t("Data from the VR report, updated {d}", { d: fmtDate(PF.uploads[0].uploaded_at) })}</span>` : "";
+
+  // One vaccinator's view (also what a supervisor sees after clicking a name).
+  function pfDetail(ids) {
+    const cur = pfAgg(ids, PF.month);
+    const ags = Object.entries(cur.ag);
+    const agTable = ags.length ? `<div class="tablewrap"><table class="team"><thead><tr><th>${t("Vaccine")}</th><th>${t("Target")}</th><th>${t("Vaccinated")}</th><th>${t("Coverage")}</th><th style="width:30%"></th></tr></thead><tbody>${ags.map(([a, [tg, cv]]) => {
+      const p = tg ? cv / tg : null;
+      return `<tr><td>${esc(a)}</td><td class="num">${fmtN(tg)}</td><td class="num">${fmtN(cv)}</td><td><span class="chip ${pfBand("cov", p)}">${pfPct(p)}</span></td><td><div class="hbar"><i style="width:${p == null ? 0 : Math.min(100, p * 100)}%"></i></div></td></tr>`;
+    }).join("")}</tbody></table></div>` : `<p class="hint" style="margin:0">${t("No vaccine-by-vaccine numbers for this month.")}</p>`;
+    const ds = DOSES.filter((x) => cur.doses[x]);
+    const defTable = ds.length ? `<div class="tablewrap"><table class="team"><thead><tr><th>${t("Dose")}</th><th>${t("Defaulters found")}</th><th>${t("Vaccinated")}</th><th>${t("Still due")}</th><th>${t("Reached")}</th></tr></thead><tbody>${ds.map((x) => {
+      const [dd, v] = cur.doses[x], tot = dd + v, p = tot ? v / tot : null;
+      return `<tr><td>${esc(x)}</td><td class="num">${fmtN(tot)}</td><td class="num">${fmtN(v)}</td><td class="num">${fmtN(dd)}</td><td><span class="chip ${pfBand("def", p)}">${pfPct(p)}</span></td></tr>`;
+    }).join("")}</tbody></table></div>` : `<p class="hint" style="margin:0">${t("No defaulter numbers for this month.")}</p>`;
+    return pfTiles(ids) + `<div class="pgrid">
+      <div class="panel"><h2>${t("{m}, month by month", { m: t(PMET[PF.metric].label) })}</h2><p class="hint">${t("Tap a box above to change what this chart shows.")}</p>${pfChart(ids, PF.metric)}${legend(PF.metric)}</div>
+      <div class="panel"><h2>${t("Defaulters by dose")}</h2><p class="hint">${t("Children who missed a dose, and how many of them you have now vaccinated.")}</p>${defTable}</div>
+    </div>
+    <div class="panel"><h2>${t("Coverage by vaccine")}</h2><p class="hint">${esc(monthLabel(PF.month))}</p>${agTable}</div>`;
+  }
+
+  function renderPerf() {
+    const root = $("perf-root");
+    if (!root || !S.started) return;
+    const head = (sub, extra) => `<div class="tr-head"><div><h2>${t(S.isStaff ? "Performance" : "My performance")}</h2><p>${t(sub)}</p></div>${extra || ""}</div>`;
+    if (!PF.loaded) { root.innerHTML = head("Attendance, compliance, coverage, defaulters and zero-dose children, from the monthly VR report.") + `<p class="hint">${t("Loading…")}</p>`; return; }
+    if (PF.err) {
+      root.innerHTML = head("Attendance, compliance, coverage, defaulters and zero-dose children, from the monthly VR report.") + `<div class="empty"><h3>${t("Performance data isn't available")}</h3><p>${S.isStaff ? t("The database tables for performance haven't been set up yet, or couldn't be reached: ") + esc(PF.err) : t("Please try again later.")}</p></div>`;
+      return;
+    }
+    if (!S.isStaff) {
+      if (!PF.mine.length) {
+        root.innerHTML = head("Your attendance, compliance, coverage, defaulters and zero-dose children, from the monthly VR report.") + `<div class="empty"><h3>${t("Your numbers aren't linked yet")}</h3><p>${t("Your supervisor links your name in the monthly VR report to your account. Ask them to do this, and your numbers will appear here.")}</p></div>`;
+        return;
+      }
+      const ids = PF.mine.map((p) => p.id), p = PF.mine[0];
+      root.innerHTML = head("Your attendance, compliance, coverage, defaulters and zero-dose children, from the monthly VR report.")
+        + `<div class="pfbar">${monthSel()}</div><div class="pfmeta"><span>${esc([p.center, p.uc, p.district].filter(Boolean).join(" · "))}</span>${lastUpload()}</div>` + pfDetail(ids);
+      return pfWire(root);
+    }
+    if (PF.person) {
+      const p = PF.people.find((x) => x.id === PF.person);
+      if (p) {
+        const acct = p.profile_id && S.people.find((x) => x.id === p.profile_id);
+        root.innerHTML = `<div class="backbar"><button type="button" class="btn back" data-pfback><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>${t("All vaccinators")}</button></div>`
+          + `<div class="tr-head"><div><span class="eyebrow">${t("Vaccinator")}</span><h2>${esc(p.name)}</h2><p>${esc([p.center, p.uc, p.district].filter(Boolean).join(" · "))}</p></div></div>`
+          + `<div class="pfbar">${monthSel()}</div><div class="pfmeta"><span>${acct ? t("Linked to the account of {n}", { n: esc(acct.full_name || acct.phone || "") }) : `<span class="pill wait">${t("Not linked to an account")}</span>`}</span>${lastUpload()}</div>` + pfDetail([p.id]);
+        return pfWire(root);
+      }
+      PF.person = null;
+    }
+    if (!PF.people.length) {
+      root.innerHTML = head("Every vaccinator's attendance, compliance, coverage, defaulters and zero-dose children, from the monthly VR report.") + `<div class="empty"><h3>${t("No performance data yet")}</h3><p>${t("Go to Manage → Performance data and upload the consolidated VR Excel file.")}</p></div>`;
+      return;
+    }
+    // Supervisor view: filters, totals for the filtered group, and one row per vaccinator.
+    const f = PF.f, uniq = (a) => [...new Set(a.filter(Boolean))].sort((x, y) => x.localeCompare(y));
+    const centerIn = (p) => PF.by.get(p.id)?.get(PF.month)?.center || p.center || "";
+    const inD = PF.people.filter((p) => !f.d || p.district === f.d), inU = inD.filter((p) => !f.u || p.uc === f.u);
+    const sel = (id, label, cur, opts, all) => `<label class="field" for="${id}"><span>${t(label)}</span><select id="${id}"><option value="">${t(all)}</option>${opts.map((o) => `<option ${o === cur ? "selected" : ""}>${esc(o)}</option>`).join("")}</select></label>`;
+    const q = lc(f.q);
+    const list = inU.filter((p) => (!f.c || centerIn(p) === f.c)
+      && (!f.link || (f.link === "yes") === !!p.profile_id)
+      && (!q || lc([p.name, centerIn(p), p.uc, p.district].join(" ")).includes(q)));
+    const withData = list.filter((p) => PF.by.get(p.id)?.get(PF.month));
+    const ids = list.map((p) => p.id);
+    const rows = withData.map((p) => ({ p, center: centerIn(p), d: pfAgg([p.id], PF.month) }));
+    const key = PF.sort, dir = PF.dir;
+    rows.sort((a, b) => {
+      const va = key === "name" ? a.p.name : key === "center" ? a.center : key === "uc" ? a.p.uc : a.d[key]?.pct ?? -1;
+      const vb = key === "name" ? b.p.name : key === "center" ? b.center : key === "uc" ? b.p.uc : b.d[key]?.pct ?? -1;
+      return (typeof va === "string" ? String(va || "").localeCompare(String(vb || "")) : va - vb) * dir;
+    });
+    // Lowest performers on the selected measure, within the current filters. Only people below the green band
+    // are listed, so a team where everyone is doing well shows no names.
+    const mk = PF.metric;
+    const worst = rows.filter((r) => r.d[mk]?.pct != null && r.d[mk].pct < PMET[mk].good)
+      .sort((a, b) => a.d[mk].pct - b.d[mk].pct).slice(0, 5);
+    const worstRank = new Map(worst.map((r, i) => [r.p.id, i + 1]));
+    const worstPanel = `<div class="panel pworst" style="margin-bottom:20px"><h2>${t("Needs attention: lowest {m}", { m: t(PMET[mk].label).toLowerCase() })}</h2>
+      <p class="hint">${t("The 5 lowest in the filters above for {mo}, below {p}%. Tap a box above to check another measure.", { mo: esc(monthLabel(PF.month)), p: Math.round(PMET[mk].good * 100) })}</p>
+      ${worst.length ? `<ol class="pworst-list">${worst.map(({ p, center, d }) => `<li><button type="button" class="pworst-row" data-pfp="${esc(p.id)}"><span class="pw-name">${esc(p.name)}<small>${esc([center, p.uc].filter(Boolean).join(" · "))}</small></span><span class="chip ${pfBand(mk, d[mk].pct)}">${pfPct(d[mk].pct)}</span><span class="pw-sub">${esc(pfSub(mk, d[mk]))}</span></button></li>`).join("")}</ol>`
+        : `<p class="msg-ok" style="margin:0">${t("No one is below {p}% on this measure.", { p: Math.round(PMET[mk].good * 100) })}</p>`}</div>`;
+    const th = (k, label) => `<th aria-sort="${PF.sort === k ? (PF.dir > 0 ? "ascending" : "descending") : "none"}"><button type="button" class="sort" data-sort="${k}">${t(label)}${PF.sort === k ? (PF.dir > 0 ? " ▲" : " ▼") : ""}</button></th>`;
+    root.innerHTML = head("Every vaccinator's attendance, compliance, coverage, defaulters and zero-dose children, from the monthly VR report.",
+      `<span class="actions"><button class="btn" type="button" data-pfxls>${t("Download (Excel)")}</button></span>`)
+      + `<div class="pfbar">${monthSel()}${sel("pf-d", "District", f.d, uniq(PF.people.map((p) => p.district)), "All districts")}${sel("pf-u", "UC", f.u, uniq(inD.map((p) => p.uc)), "All UCs")}${sel("pf-c", "Center", f.c, uniq(inU.map(centerIn)), "All centers")}
+        <label class="field" for="pf-l"><span>${t("Account")}</span><select id="pf-l"><option value="">${t("Everyone")}</option><option value="yes" ${f.link === "yes" ? "selected" : ""}>${t("Linked to an account")}</option><option value="no" ${f.link === "no" ? "selected" : ""}>${t("Not linked yet")}</option></select></label>
+        <label class="field" for="pf-q"><span>${t("Search")}</span><input id="pf-q" type="search" value="${esc(f.q)}" placeholder="${esc(t("Name or center"))}"></label></div>`
+      + `<div class="pfmeta"><span>${t("{n} vaccinators with data in {m}", { n: withData.length, m: esc(monthLabel(PF.month)) })}</span>${lastUpload()}</div>`
+      + pfTiles(ids) + worstPanel
+      + `<div class="panel" style="margin-bottom:20px"><h2>${t("{m}, month by month", { m: t(PMET[PF.metric].label) })}</h2><p class="hint">${t("For everyone in the filters above. Tap a box to change the measure.")}</p>${pfChart(ids, PF.metric)}${legend(PF.metric)}</div>`
+      + `<div class="panel"><h2>${t("Vaccinators")}</h2><p class="hint">${t("Click a name to see that vaccinator's full numbers. Click a column heading to sort.")}</p>
+        ${rows.length ? `<div class="tablewrap"><table class="team"><thead><tr>${th("name", "Vaccinator")}${th("center", "Center")}${th("uc", "UC")}${PKEYS.map((k) => th(k, PMET[k].label)).join("")}</tr></thead><tbody>${rows.map(({ p, center, d }) =>
+          `<tr class="click${worstRank.has(p.id) ? " worst" : ""}" tabindex="0" data-pfp="${esc(p.id)}"><td><span class="link">${esc(p.name)}</span>${worstRank.has(p.id) ? ` <span class="pill low">${t("Lowest #{n}", { n: worstRank.get(p.id) })}</span>` : ""}${p.profile_id ? "" : ` <span class="pill wait">${t("Not linked")}</span>`}</td><td>${esc(center)}</td><td>${esc(p.uc || "")}</td>${PKEYS.map((k) => `<td${k === mk ? ' class="sel"' : ""}><span class="chip ${pfBand(k, d[k]?.pct)}">${pfPct(d[k]?.pct)}</span></td>`).join("")}</tr>`).join("")}</tbody></table></div>`
+          : `<p class="hint" style="margin:0">${t("No one matches these filters for this month.")}</p>`}</div>`;
+    pfWire(root);
+    root.querySelectorAll("[data-sort]").forEach((b) => b.onclick = () => { const k = b.dataset.sort; PF.dir = PF.sort === k ? -PF.dir : (k === "name" || k === "center" || k === "uc" ? 1 : -1); PF.sort = k; renderPerf(); });
+    root.querySelectorAll("[data-pfp]").forEach((r) => { const go = () => { PF.person = r.dataset.pfp; renderPerf(); window.scrollTo(0, 0); }; r.onclick = go; r.onkeydown = (e) => { if (e.key === "Enter") go(); }; });
+    const bind = (id, k, reset) => { const el = $(id); if (el) el.onchange = () => { f[k] = el.value; reset.forEach((r) => f[r] = ""); renderPerf(); }; };
+    bind("pf-d", "d", ["u", "c"]); bind("pf-u", "u", ["c"]); bind("pf-c", "c", []); bind("pf-l", "link", []);
+    const qi = $("pf-q"); if (qi) qi.oninput = () => { f.q = qi.value; clearTimeout(qi._t); qi._t = setTimeout(() => { renderPerf(); const n = $("pf-q"); if (n) { n.focus(); n.setSelectionRange(n.value.length, n.value.length); } }, 250); };
+    root.querySelector("[data-pfxls]").onclick = () => pfDownload(rows);
+  }
+  function pfWire(root) {
+    const m = $("pf-m"); if (m) m.onchange = () => { PF.month = m.value; renderPerf(); };
+    root.querySelectorAll("[data-metric]").forEach((b) => b.onclick = () => { PF.metric = b.dataset.metric; renderPerf(); });
+    const back = root.querySelector("[data-pfback]"); if (back) back.onclick = () => { PF.person = null; renderPerf(); };
+  }
+  async function pfDownload(rows) {
+    const X = await loadXlsx();
+    const head = ["Vaccinator", "District", "UC", "Center", "Linked account", ...PKEYS.flatMap((k) => [PMET[k].label + " %", PMET[k].label + " (done)", PMET[k].label + " (out of)"])];
+    const data = rows.map(({ p, center, d }) => [p.name, p.district || "", p.uc || "", center, (S.people.find((x) => x.id === p.profile_id) || {}).full_name || "",
+      ...PKEYS.flatMap((k) => d[k] ? [d[k].pct == null ? "" : Math.round(d[k].pct * 1000) / 10, d[k].n ?? "", d[k].d ?? ""] : ["", "", ""])]);
+    const wb = X.utils.book_new();
+    X.utils.book_append_sheet(wb, X.utils.aoa_to_sheet([head, ...data]), "Performance");
+    X.writeFile(wb, `performance-${PF.month.slice(0, 7)}.xlsx`);
+  }
+
+  /* Reading the consolidated VR workbook. Sheets are found by name (Attendance, Compliance, Overall Coverage,
+     Detailed Coverage, Defaulter Coverage, ZD Coverage) and columns by heading, so column order does not matter. */
+  function pfParse(X, wb) {
+    // "%" is kept (as "pct") so "Recorded ZD covered" and "Recorded ZD covered%" stay different columns.
+    const H = (s) => String(s ?? "").toLowerCase().replace(/%/g, "pct").replace(/[^a-z0-9]/g, "");
+    const kindOf = (n) => { n = H(n); return n.includes("attend") ? "att" : n.includes("complian") ? "comp" : n.includes("detail") ? "ag" : n.includes("overall") ? "cov" : n.includes("default") ? "def" : (n.startsWith("zd") || n.includes("zerodose")) ? "zd" : null; };
+    const sheets = {};
+    for (const name of wb.SheetNames) {
+      const k = kindOf(name);
+      if (!k || sheets[k]) continue;
+      const rows = X.utils.sheet_to_json(wb.Sheets[name], { defval: "" });
+      const map = {}; Object.keys(rows[0] || {}).forEach((c) => { if (!(H(c) in map)) map[H(c)] = c; });
+      sheets[k] = { name, rows, get: (r, ...alts) => { for (const a of alts) { const c = map[H(a)]; if (c !== undefined) return r[c]; } return ""; }, count: 0, months: new Set() };
+    }
+    const MON = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
+    const ym = (y, m) => `${y}-${String(m).padStart(2, "0")}-01`;
+    const month = (v) => {
+      if (v instanceof Date) return ym(v.getFullYear(), v.getMonth() + 1);
+      if (typeof v === "number" && v > 20000) { const d = new Date(Math.round((v - 25569) * 864e5)); return ym(d.getUTCFullYear(), d.getUTCMonth() + 1); }
+      const m = clean(v).match(/^([A-Za-z]+)\.?[\s,-]*(\d{4})$/);
+      if (!m) return null;
+      const i = MON.indexOf(m[1].slice(0, 3).toLowerCase());
+      return i < 0 ? null : ym(+m[2], i + 1);
+    };
+    const num = (v) => { if (v === "" || v == null) return null; const n = Number(String(v).replace(/[,%\s]/g, "")); return isFinite(n) ? n : null; };
+    const frac = (v) => { const n = num(v); return n == null ? null : /%/.test(String(v)) ? n / 100 : n; };
+    // East's coverage sheets put the zone (e.g. "Gujro Zone A") under Town; the other sheets call it the UC.
+    const knownUC = new Set();
+    for (const k of ["att", "comp", "def", "zd"]) for (const r of sheets[k]?.rows || []) { const u = lc(sheets[k].get(r, "UC")); if (u) knownUC.add(u); }
+    const people = new Map(), data = new Map(), warn = { name: 0, month: 0 };
+    const touch = (k, r) => {
+      const s = sheets[k], name = clean(s.get(r, "Vaccinator", "Vaccinator Name", "Name"));
+      if (!name || /^(nan|null|n\/a|-)$/i.test(name)) { warn.name++; return null; }
+      const m = month(s.get(r, "Month"));
+      if (!m) { warn.month++; return null; }
+      const district = clean(s.get(r, "District")), town = clean(s.get(r, "Town")), ucRaw = clean(s.get(r, "UC"));
+      const uc = town && knownUC.has(lc(town)) ? town : ucRaw || town;
+      const center = clean(s.get(r, "Center", "Centre", "Health Facility"));
+      const key = [lc(name), lc(district), lc(uc)].join("|");
+      let p = people.get(key);
+      if (!p) people.set(key, p = { key, name, district, uc, center: "", cm: "" });
+      if (center && m >= p.cm) { p.center = center; p.cm = m; }
+      let d = data.get(key + "#" + m);
+      if (!d) data.set(key + "#" + m, d = { key, month: m, data: {} });
+      if (center && !d.data.center) d.data.center = center;
+      s.count++; s.months.add(m);
+      return d.data;
+    };
+    // Adds counts; if the same person appears twice in one month, the counts are summed and the percentage recalculated.
+    const put = (d, k, n, dd, pct, extra) => {
+      if (n == null && dd == null && pct == null) return;
+      const x = d[k];
+      if (!x) { d[k] = { n, d: dd, pct: pct ?? (dd ? n / dd : null), ...(extra || {}) }; return; }
+      x.n = (x.n || 0) + (n || 0); x.d = (x.d || 0) + (dd || 0); x.pct = x.d ? x.n / x.d : x.pct;
+      if (extra?.leave != null) x.leave = (x.leave || 0) + extra.leave;
+    };
+    for (const r of sheets.att?.rows || []) { const d = touch("att", r); if (d) put(d, "att", num(sheets.att.get(r, "PRESENTS", "Presents", "Present")), num(sheets.att.get(r, "TOTALWORKINGDAYS", "Total Working Days")), frac(sheets.att.get(r, "Attendance %", "Attendance")), { leave: num(sheets.att.get(r, "LEAVES", "Leaves")) }); }
+    for (const r of sheets.comp?.rows || []) { const d = touch("comp", r); if (d) put(d, "comp", num(sheets.comp.get(r, "Working Days")), num(sheets.comp.get(r, "Total Working Days")), frac(sheets.comp.get(r, "Compliance %", "Compliance")), { leave: num(sheets.comp.get(r, "Leave Days")) }); }
+    for (const r of sheets.cov?.rows || []) { const d = touch("cov", r); if (d) put(d, "cov", num(sheets.cov.get(r, "Overall Coverage", "Coverage")), num(sheets.cov.get(r, "Overall Targets", "Target", "Targets")), frac(sheets.cov.get(r, "Overall Percentage", "Percentage"))); }
+    for (const r of sheets.ag?.rows || []) {
+      const d = touch("ag", r); if (!d) continue;
+      const a = clean(sheets.ag.get(r, "Antigen", "Vaccine")); if (!a) continue;
+      const x = (d.ag ||= {})[a] ||= [0, 0];
+      x[0] += num(sheets.ag.get(r, "Target")) || 0; x[1] += num(sheets.ag.get(r, "Coverage", "Covered")) || 0;
+    }
+    for (const r of sheets.def?.rows || []) {
+      const d = touch("def", r); if (!d) continue;
+      const g = (c) => num(sheets.def.get(r, c));
+      const doses = {}; for (const x of DOSES) { const a = g(x + " Defaulted"), b = g(x + " Vaccinated"); if (a != null || b != null) doses[x] = [a || 0, b || 0]; }
+      const tv = g("Total Vaccinated"), td = g("Total Defaulters"), pop = g("Total Population") ?? ((td || 0) + (tv || 0));
+      const had = d.def;
+      put(d, "def", tv, pop, frac(sheets.def.get(r, "Defaulter Coverage")));
+      if (had) for (const [x, v] of Object.entries(doses)) { const y = d.def.doses[x] ||= [0, 0]; y[0] += v[0]; y[1] += v[1]; }
+      else d.def.doses = doses;
+    }
+    for (const r of sheets.zd?.rows || []) { const d = touch("zd", r); if (d) put(d, "zd", num(sheets.zd.get(r, "Recorded ZD covered", "ZD covered")), num(sheets.zd.get(r, "Recorded ZD", "ZD")), frac(sheets.zd.get(r, "Recorded ZD covered%", "Recorded ZD covered %", "ZD covered %"))); }
+    // Rows without a center (coverage, defaulter and ZD sheets) take the person's center from the other sheets.
+    for (const d of data.values()) if (!d.data.center) { const p = people.get(d.key); if (p?.center) d.data.center = p.center; }
+    const missing = ["att", "comp", "cov", "ag", "def", "zd"].filter((k) => !sheets[k]);
+    return { people: [...people.values()].map(({ cm, ...p }) => p), rows: [...data.values()], sheets, missing, warn };
+  }
+  const SHEETNAMES = { att: "Attendance", comp: "Compliance", cov: "Overall Coverage", ag: "Detailed Coverage", def: "Defaulter Coverage", zd: "ZD Coverage" };
+
+  $("pf-upload").onclick = () => { $("pf-file").value = ""; $("pf-file").click(); };
+  $("pf-file").onchange = async () => {
+    const file = $("pf-file").files[0]; if (!file) return;
+    PF.imp = { file: file.name, reading: true }; renderPerfManage();
+    try {
+      const X = await loadXlsx();
+      const wb = X.read(await file.arrayBuffer(), { cellDates: true });
+      PF.imp = { file: file.name, ...pfParse(X, wb) };
+    } catch (e) { PF.imp = { file: file.name, error: e.message || String(e) }; }
+    renderPerfManage();
+  };
+  async function pfImport() {
+    const I = PF.imp; if (!I || PF.busy) return;
+    PF.busy = true; renderPerfManage();
+    try {
+      const now = new Date().toISOString(), ids = new Map(PF.people.map((p) => [p.key, p.id]));
+      // 1. people: add new names, refresh district/UC/center of known ones (their account link is kept)
+      for (let i = 0; i < I.people.length; i += 300) {
+        const chunk = I.people.slice(i, i + 300).map((p) => ({ ...p, updated_at: now }));
+        const { data, error } = await sb.from("perf_people").upsert(chunk, { onConflict: "key" }).select("id,key");
+        if (error) throw error;
+        (data || []).forEach((r) => ids.set(r.key, r.id));
+      }
+      // 2. months: each person's month is replaced with the numbers in this file
+      const rows = I.rows.filter((r) => ids.has(r.key)).map((r) => ({ person_id: ids.get(r.key), month: r.month, data: r.data, updated_at: now }));
+      for (let i = 0; i < rows.length; i += 400) {
+        const { error } = await sb.from("perf_months").upsert(rows.slice(i, i + 400), { onConflict: "person_id,month" });
+        if (error) throw error;
+      }
+      const months = [...new Set(I.rows.map((r) => r.month))].sort();
+      await sb.from("perf_uploads").insert({ file_name: I.file, months, people: I.people.length, rows: rows.length, uploaded_by: S.user.id, uploaded_by_name: S.me.full_name || "" });
+      PF.imp = { done: t("Imported {r} vaccinator-months for {p} vaccinators ({a} to {b}).", { r: rows.length, p: I.people.length, a: monthLabel(months[0]), b: monthLabel(months[months.length - 1]) }) };
+    } catch (e) {
+      PF.imp = { ...I, error: t("The import stopped: ") + (e.message || String(e)) };
+    }
+    PF.busy = false;
+    await loadPerf();
+  }
+
+  // A report name is "suggested" for an account when exactly one vaccinator account has the same name.
+  function pfSuggest(p) {
+    const n = lc(p.name), hits = S.people.filter((x) => lc(x.full_name) === n);
+    return hits.length === 1 ? hits[0] : null;
+  }
+  function renderPerfManage() {
+    const panel = $("perf-panel");
+    if (!panel) return;
+    panel.hidden = !S.isStaff;
+    if (!S.isStaff) return;
+    const I = PF.imp, box = $("pf-imp");
+    if (!I) box.innerHTML = "";
+    else if (I.reading) box.innerHTML = `<p class="hint" style="margin:0">${t("Reading {f}…", { f: esc(I.file) })}</p>`;
+    else if (I.done) box.innerHTML = `<p class="msg-ok">${esc(I.done)}</p>`;
+    else if (I.error && !I.people) box.innerHTML = `<p class="err">${t("This file couldn't be read: ")}${esc(I.error)}</p>`;
+    else {
+      const known = new Set(PF.people.map((p) => p.key)), fresh = I.people.filter((p) => !known.has(p.key)).length;
+      const months = [...new Set(I.rows.map((r) => r.month))].sort();
+      box.innerHTML = `<div class="pfimp"><strong>${esc(I.file)}</strong>
+        <ul>${Object.entries(SHEETNAMES).map(([k, n]) => {
+          const s = I.sheets[k];
+          return s ? `<li>${t(n)}: ${t("{r} rows, {m}", { r: fmtN(s.count), m: [...s.months].sort().map((m) => monthLabel(m, true)).join(", ") })}</li>` : `<li><span class="pill wait">${t("Missing")}</span> ${t(n)}</li>`;
+        }).join("")}</ul>
+        <p style="margin:0">${t("{p} vaccinators ({n} new), {r} vaccinator-months from {a} to {b}.", { p: I.people.length, n: fresh, r: I.rows.length, a: months[0] ? monthLabel(months[0]) : "—", b: months.length ? monthLabel(months[months.length - 1]) : "—" })}</p>
+        ${I.warn.name || I.warn.month ? `<p class="hint" style="margin:0">${t("Skipped {a} rows with no vaccinator name and {b} rows with a month that couldn't be read.", { a: I.warn.name, b: I.warn.month })}</p>` : ""}
+        ${I.error ? `<p class="err" style="margin:0">${esc(I.error)}</p>` : ""}
+        <div class="actions" style="justify-content:flex-start"><button class="btn primary" type="button" data-pfgo ${PF.busy || !I.rows.length ? "disabled" : ""}>${PF.busy ? t("Importing…") : t("Import now")}</button><button class="btn" type="button" data-pfcancel ${PF.busy ? "disabled" : ""}>${t("Cancel")}</button></div></div>`;
+      box.querySelector("[data-pfgo]").onclick = pfImport;
+      box.querySelector("[data-pfcancel]").onclick = () => { PF.imp = null; renderPerfManage(); };
+    }
+    // Linking report names to accounts
+    const lb = $("pf-links");
+    if (PF.err) { lb.innerHTML = `<p class="err">${t("Performance tables aren't set up yet in the database: ")}${esc(PF.err)}</p>`; return; }
+    if (!PF.people.length) { lb.innerHTML = ""; return; }
+    const linked = PF.people.filter((p) => p.profile_id).length;
+    const sugg = PF.people.filter((p) => !p.profile_id && pfSuggest(p));
+    const q = lc(PF.lq);
+    const list = PF.people.filter((p) => (!PF.lopen || !p.profile_id) && (!q || lc([p.name, p.center, p.uc, p.district].join(" ")).includes(q)));
+    const accts = [...S.people].sort((a, b) => (a.role === "vaccinator" ? 0 : 1) - (b.role === "vaccinator" ? 0 : 1) || String(a.full_name || "").localeCompare(String(b.full_name || "")));
+    const opt = (sel) => `<option value="">${t("— Not linked —")}</option>` + accts.map((a) => `<option value="${esc(a.id)}" ${a.id === sel ? "selected" : ""}>${esc([a.full_name || "—", a.phone, placeText(a.place_id)].filter(Boolean).join(" · "))}</option>`).join("");
+    lb.innerHTML = `<div class="phead" style="margin-top:6px"><div><h3 style="font-size:17px">${t("Link report names to accounts")}</h3>
+        <p class="hint" style="margin-top:4px">${t("{a} of {b} names are linked. A vaccinator sees their numbers only after their name is linked to their account.", { a: linked, b: PF.people.length })}</p></div>
+        <div class="actions">${sugg.length ? `<button class="btn primary" type="button" data-pfauto>${t("Link {n} suggested matches", { n: sugg.length })}</button>` : ""}</div></div>
+      <div class="pfbar" style="margin:4px 0 0"><label class="field" for="pf-lq"><span>${t("Search")}</span><input id="pf-lq" type="search" value="${esc(PF.lq)}"></label>
+        <label class="pfcheck"><input type="checkbox" id="pf-lopen" ${PF.lopen ? "checked" : ""}>${t("Show only names not linked yet")}</label></div>
+      ${list.length ? `<div class="tablewrap"><table class="team"><thead><tr><th>${t("Name in report")}</th><th>${t("Center")}</th><th>${t("UC")}</th><th>${t("District")}</th><th>${t("Account")}</th><th></th></tr></thead><tbody>${list.slice(0, 300).map((p) => {
+        const s = !p.profile_id && pfSuggest(p);
+        return `<tr><td>${esc(p.name)}</td><td>${esc(p.center || "")}</td><td>${esc(p.uc || "")}</td><td>${esc(p.district || "")}</td>
+          <td><select data-pflink="${esc(p.id)}" aria-label="${esc(t("Account for {n}", { n: p.name }))}">${opt(p.profile_id)}</select></td>
+          <td>${s ? `<button class="btn" type="button" data-pfsug="${esc(p.id)}" data-acct="${esc(s.id)}">${t("Link to {n}", { n: esc(s.full_name) })}</button>` : ""}</td></tr>`;
+      }).join("")}</tbody></table></div>${list.length > 300 ? `<p class="hint">${t("Showing the first 300. Search to find others.")}</p>` : ""}`
+      : `<p class="hint" style="margin:0">${PF.lopen ? t("Every name is linked.") : t("No names match.")}</p>`}`;
+    const setLink = async (id, acct) => {
+      const { error } = await sb.from("perf_people").update({ profile_id: acct || null }).eq("id", id);
+      if (error) { flash(t("Couldn't save: ") + error.message); return; }
+      const p = PF.people.find((x) => x.id === id); if (p) p.profile_id = acct || null;
+      pfIndex(); renderPerfManage(); renderPerf();
+    };
+    lb.querySelectorAll("[data-pflink]").forEach((s) => s.onchange = () => setLink(s.dataset.pflink, s.value));
+    lb.querySelectorAll("[data-pfsug]").forEach((b) => b.onclick = () => setLink(b.dataset.pfsug, b.dataset.acct));
+    const auto = lb.querySelector("[data-pfauto]");
+    if (auto) auto.onclick = async () => {
+      auto.disabled = true;
+      for (const p of sugg) { const a = pfSuggest(p); const { error } = await sb.from("perf_people").update({ profile_id: a.id }).eq("id", p.id); if (!error) p.profile_id = a.id; }
+      pfIndex(); renderPerfManage(); renderPerf();
+    };
+    const lq = $("pf-lq"); lq.oninput = () => { PF.lq = lq.value; clearTimeout(lq._t); lq._t = setTimeout(() => { renderPerfManage(); const n = $("pf-lq"); n.focus(); n.setSelectionRange(n.value.length, n.value.length); }, 250); };
+    $("pf-lopen").onchange = (e) => { PF.lopen = e.target.checked; renderPerfManage(); };
   }
 
   let xlsxReady = null;
