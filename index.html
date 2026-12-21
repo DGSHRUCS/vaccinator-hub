@@ -56,7 +56,7 @@ html[lang="ur"] .rail h2, html[lang="ur"] .team th { text-transform: none; lette
 .brand h1 { font-size: 20px; font-weight: 700; color: var(--band-ink); }
 .brand p { margin: 0; font-size: 12px; color: var(--band-soft); font-family: var(--font-mono); }
 .tabs { display: flex; gap: 4px; background: rgba(255,255,255,0.07); padding: 4px; border-radius: 999px; }
-.tabs button { border: 0; background: transparent; color: var(--band-soft); padding: 7px 15px; border-radius: 999px; cursor: pointer; font-weight: 600; font-size: 14px; }
+.tabs button { border: 0; background: transparent; color: var(--band-soft); padding: 7px 15px; border-radius: 999px; cursor: pointer; font-weight: 600; font-size: 14px; white-space: nowrap; }
 .tabs button:hover { color: var(--band-ink); }
 .tabs button[aria-selected="true"] { background: var(--band-ink); color: var(--band); }
 .who { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--band-soft); }
@@ -74,8 +74,70 @@ main { padding-block: 28px 64px; }
 /* Vaccinator home: three big picture cards */
 .hello { font-size: 24px; margin: 0 0 4px; }
 .hello-sub { margin: 0 0 22px; color: var(--ink-soft); font-size: 16px; }
-.home { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.home { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
 @media (max-width: 1100px) { .home { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Performance: switch between the VR report and training quiz scores */
+.seg { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--line); margin: 0 0 18px; }
+.seg button { border: 0; background: transparent; padding: 8px 16px; border-radius: 999px; font: inherit; font-weight: 600; font-size: 14px; color: var(--ink-soft); cursor: pointer; }
+.seg button[aria-selected="true"] { background: var(--band); color: var(--band-ink); }
+.ptile.static { cursor: default; } .ptile.static:hover { border-color: var(--line); }
+.ptiles.three { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+.qcell { display: flex; flex-direction: column; gap: 2px; align-items: flex-start; }
+.qcell small { color: var(--ink-soft); font-size: 11.5px; }
+
+/* Well-being survey */
+.wbpanel { max-width: 820px; }
+.wbform { display: flex; flex-direction: column; gap: 14px; }
+.wbq { border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px 16px; margin: 0; background: var(--surface); min-width: 0; }
+.wbq.bad { border-color: var(--danger); box-shadow: 0 0 0 1px var(--danger); }
+.wbq legend { padding: 0 6px; font-weight: 600; font-size: 16px; line-height: 1.5; display: flex; gap: 10px; align-items: baseline; }
+.wbq legend small { font-weight: 400; color: var(--ink-soft); }
+.wbn { flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); display: inline-grid; place-items: center; font-size: 13px; font-weight: 700; }
+.wbscale { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin-top: 10px; max-width: 420px; }
+.wbscale label, .wbopts label { cursor: pointer; }
+.wbscale input, .wbopts input { position: absolute; opacity: 0; pointer-events: none; }
+.wbscale span { display: grid; place-items: center; height: 48px; border: 2px solid var(--line); border-radius: 12px; font-weight: 700; font-size: 18px; background: var(--bg); }
+.wbscale input:checked + span, .wbopts input:checked + span { background: var(--band); border-color: var(--band); color: var(--band-ink); }
+.wbscale input:focus-visible + span, .wbopts input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+.wbends { display: flex; justify-content: space-between; max-width: 420px; font-size: 13px; color: var(--ink-soft); margin-top: 6px; }
+.wbopts { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+.wbopts.row { flex-direction: row; flex-wrap: wrap; }
+.wbopts.row label { flex: 0 1 140px; }
+.wbopts span { display: block; padding: 11px 14px; border: 2px solid var(--line); border-radius: 10px; background: var(--bg); font-weight: 500; }
+.wbopts.row span { text-align: center; font-weight: 700; }
+.wbq textarea { width: 100%; margin-top: 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); font: inherit; min-height: 90px; }
+.wbq .err { margin: 8px 0 0; }
+.wbans { margin: 0; display: grid; gap: 0; }
+.wbans div { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 4px 16px; padding: 9px 0; border-bottom: 1px solid var(--line); }
+.wbans dt { color: var(--ink-soft); font-size: 14px; } .wbans dd { margin: 0; font-weight: 600; white-space: pre-wrap; }
+.wbans .flag dd { color: var(--danger); }
+@media (max-width: 640px) { .wbans div { grid-template-columns: minmax(0, 1fr); } }
+.wbpast { border-bottom: 1px solid var(--line); padding: 10px 0; } .wbpast summary { cursor: pointer; font-weight: 600; }
+.wbdone { max-width: 820px; margin: 0 0 20px; }
+.wbsum { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+.wbsum .card { border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; background: var(--surface); }
+.wbsum h3 { font-size: 15px; margin: 0 0 10px; line-height: 1.5; }
+.wbdist { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(60px, 2fr) 34px; gap: 6px 10px; align-items: center; font-size: 13.5px; }
+.wbdist .hbar i.alert { background: var(--danger); }
+.wbdist b { text-align: end; font-variant-numeric: tabular-nums; }
+.wbtext { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 14px; max-height: 260px; overflow: auto; }
+.wbtext li { background: var(--bg); border-radius: 8px; padding: 8px 10px; white-space: pre-wrap; } .wbtext small { display: block; color: var(--ink-soft); margin-top: 2px; }
+.wbflag { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.wbflag span { font-size: 12.5px; background: var(--danger-soft); color: var(--danger); border-radius: 6px; padding: 2px 8px; }
+.wbcell details summary { cursor: pointer; color: var(--accent); font-weight: 600; }
+.wbcell details[open] { min-width: 320px; }
+.wbfu { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.wbfu li { border: 1px solid var(--line); border-radius: 10px; background: var(--danger-soft); padding: 10px 12px; }
+.wbfu summary { cursor: pointer; display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; }
+.wbfu summary strong { font-size: 15px; } .wbfu summary small { color: var(--ink-soft); }
+.wbfu .wbans { margin-top: 8px; background: var(--surface); border-radius: 8px; padding: 0 10px; }
+.wbqe { border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; margin-bottom: 12px; background: var(--bg); }
+.wbqe .shd { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+.wbqe-grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1.2fr); gap: 10px 12px; align-items: end; }
+.wbqe-grid .wide { grid-column: 1 / -1; }
+.wbqe-grid .check { padding-bottom: 8px; }
+@media (max-width: 820px) { .wbqe-grid { grid-template-columns: minmax(0, 1fr); } }
 
 /* Performance dashboard */
 .pfbar { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: end; margin-bottom: 18px; }
@@ -458,6 +520,7 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
       <button role="tab" id="tab-performance" data-view="performance" aria-selected="false" hidden data-t>Performance</button>
       <button role="tab" id="tab-training" data-view="training" aria-selected="false" data-t>Training</button>
       <button role="tab" id="tab-ask" data-view="ask" aria-selected="false" data-t>Ask</button>
+      <button role="tab" id="tab-wellbeing" data-view="wellbeing" aria-selected="false" hidden data-t>Well-being</button>
       <button role="tab" id="tab-manage" data-view="manage" aria-selected="false" hidden data-t>Manage</button>
     </nav>
   </div>
@@ -540,6 +603,20 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
         <span class="htext"><span class="htitle" data-t>My performance</span><span class="hsub" data-t>Attendance, coverage, defaulters and zero-dose children</span></span>
         <span class="hgo" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       </button>
+      <button type="button" class="hcard" data-go="wellbeing">
+        <span class="hicon"><svg viewBox="0 0 200 160" aria-hidden="true">
+          <g stroke="var(--accent)" stroke-width="5" stroke-linecap="round"><path d="M24 34l11 7M40 18l4 12M60 14v12"/></g>
+          <path d="M100 146C58 118 34 94 34 66c0-20 15-34 33-34 14 0 26 8 33 20 7-12 19-20 33-20 18 0 33 14 33 34 0 28-24 52-66 80z" fill="var(--accent)" stroke="var(--ink)" stroke-width="5" stroke-linejoin="round"/>
+          <circle cx="84" cy="78" r="5" fill="#fff"/><circle cx="116" cy="78" r="5" fill="#fff"/>
+          <path d="M82 96q18 16 36 0" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+          <path d="M150 20c10 2 18 10 18 22-12 0-20-8-18-22z" fill="#f2b600"/>
+          <rect x="136" y="96" width="42" height="50" rx="6" fill="var(--surface)" stroke="var(--ink)" stroke-width="4"/>
+          <path d="M144 110l4 4 7-8M144 126l4 4 7-8" fill="none" stroke="var(--accent)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M160 112h10M160 128h10" stroke="var(--line)" stroke-width="3.5" stroke-linecap="round"/>
+        </svg></span>
+        <span class="htext"><span class="htitle" data-t>Well-being</span><span class="hsub" data-t>Tell us how you are feeling this month</span></span>
+        <span class="hgo" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </button>
     </div>
   </section>
 
@@ -585,6 +662,11 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
   <section id="view-performance" role="tabpanel" hidden>
     <!-- Filled by renderPerf(): a vaccinator sees only their own numbers; supervisors see everyone, with filters. -->
     <div id="perf-root"></div>
+  </section>
+
+  <section id="view-wellbeing" role="tabpanel" hidden>
+    <!-- Filled by renderWb(): vaccinators fill in the monthly survey; supervisors see everyone's answers, with filters. -->
+    <div id="wb-root"></div>
   </section>
 
   <section id="view-training" role="tabpanel" hidden>
@@ -665,6 +747,11 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
         </div>
         <div id="pf-imp" aria-live="polite"></div>
         <div id="pf-links"></div>
+      </div>
+      <div class="panel full-row" id="wbq-panel" hidden>
+        <h2 data-t>Well-being survey questions</h2>
+        <p class="hint" data-t>Vaccinators answer these questions once a month. Changes apply from the next time someone opens the survey; answers already sent keep the questions as they were.</p>
+        <div id="wbq-root"></div>
       </div>
       <div class="panel full-row" id="places-panel" hidden>
         <div class="phead">
@@ -1023,7 +1110,11 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
     "Link {n} suggested matches": "{n} تجویز کردہ نام جوڑیں", "Show only names not linked yet": "صرف وہ نام دکھائیں جو ابھی نہیں جڑے",
     "Name in report": "رپورٹ میں نام", "— Not linked —": "— نہیں جڑا —", "Account for {n}": "{n} کا اکاؤنٹ", "Link to {n}": "{n} سے جوڑیں",
     "Showing the first 300. Search to find others.": "پہلے 300 دکھائے جا رہے ہیں۔ باقی کے لیے تلاش کریں۔", "Every name is linked.": "سب نام جڑ چکے ہیں۔", "No names match.": "کوئی نام نہیں ملا۔",
-    "Overall Coverage": "اوورآل کوریج", "Detailed Coverage": "تفصیلی کوریج", "Defaulter Coverage": "ڈیفالٹر کوریج", "ZD Coverage": "زیڈ ڈی کوریج"
+    "Overall Coverage": "اوورآل کوریج", "Detailed Coverage": "تفصیلی کوریج", "Defaulter Coverage": "ڈیفالٹر کوریج", "ZD Coverage": "زیڈ ڈی کوریج",
+    // well-being survey (static text)
+    "Well-being": "خیریت", "Well-being survey": "خیریت کا سروے", "Tell us how you are feeling this month": "ہمیں بتائیں کہ اس مہینے آپ کیسا محسوس کر رہے ہیں",
+    "Well-being survey questions": "خیریت کے سروے کے سوال",
+    "Vaccinators answer these questions once a month. Changes apply from the next time someone opens the survey; answers already sent keep the questions as they were.": "ویکسینیٹرز مہینے میں ایک بار یہ سوال بھرتے ہیں۔ تبدیلیاں اگلی بار سروے کھولنے پر لاگو ہوں گی؛ پہلے بھیجے گئے جواب پرانے سوالوں کے ساتھ محفوظ رہتے ہیں۔"
   };
   const SUGGESTIONS = {
     en: [
@@ -1106,7 +1197,7 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
   };
 
   /* ---------- views ---------- */
-  const VIEWS = ["library", "performance", "training", "ask", "manage"];
+  const VIEWS = ["library", "performance", "training", "ask", "wellbeing", "manage"];
   // Vaccinators get a simple home screen with picture cards instead of the tab bar ("simple" mode).
   function show(view, push) {
     $("view-auth").hidden = true;
@@ -1154,7 +1245,7 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
   function rerender() {
     applyStatic();
     if (!S.started) { if (!$("view-auth").hidden) showAuth(authMode); return; }
-    renderWho(); renderHome(); renderPerf(); renderPerfManage(); renderLibrary(); renderScope(); renderManage(); renderPlaces(); renderPeople(); renderChat();
+    renderWho(); renderHome(); renderPerf(); renderPerfManage(); renderWb(); renderWbManage(); renderLibrary(); renderScope(); renderManage(); renderPlaces(); renderPeople(); renderChat();
     if (T.editing) renderEditor(); else renderTraining();
   }
 
@@ -1262,14 +1353,17 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
     $("tab-manage").hidden = !S.isStaff;
     $("tab-performance").hidden = false;  // vaccinators see only their own numbers; supervisors see everyone
     $("perf-panel").hidden = !S.isStaff;
+    $("tab-wellbeing").hidden = false;  // vaccinators fill in the survey; supervisors see everyone's answers
+    $("wbq-panel").hidden = !S.isStaff;
     $("people-panel").hidden = !S.isStaff;  // supervisors correct phone and location; admins also change roles
     $("places-panel").hidden = !S.isAdmin;
     S.turns = (store.get("vh-chat") || []).filter((x) => x && x.content);
     show(S.simple ? "home" : ((location.hash || "").slice(1) || "library"));
     renderChat();
-    renderPerf();
-    loadPerf();
+    renderPerf(); renderWb();
+    loadPerf(); loadWb();
     await Promise.all([loadResources(), loadModules(), loadProgress(), loadScores(), loadPlaces().then(renderPlaces)]);
+    renderPerf(); renderWb();  // quiz scores and places are needed by both
     if (S.isStaff) loadTeam();
   }
 
@@ -1323,6 +1417,7 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
       sign(SBUCKET, T.subs.flatMap((x) => Object.values(x.answers || {}).filter((v) => v && v.path).map((v) => v.path)))
     ]);
     if (!quiet && !T.editing) renderTraining();
+    renderPerf();
   }
   async function loadTeam() {
     const [{ data: prog }, { data: ppl }] = await Promise.all([
@@ -1331,7 +1426,7 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
     ]);
     T.all = prog || []; S.people = ppl || [];
     if (!T.editing) renderTraining();
-    renderPeople(); renderPlaces(); renderPerfManage(); renderPerf();
+    renderPeople(); renderPlaces(); renderPerfManage(); renderPerf(); renderWb();
   }
   async function loadPlaces() {
     const { data, error } = await sb.from("places").select("*");
@@ -2961,7 +3056,9 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
      The database only lets a vaccinator read report people linked to their own account (see supabase/performance.sql). */
   const PF = { people: [], months: [], uploads: [], by: new Map(), monthList: [], mine: [], loaded: false, err: "",
     month: "", f: { d: "", u: "", c: "", q: "", link: "" }, sort: "name", dir: 1, person: null, metric: "cov",
-    imp: null, busy: false, lq: "", lopen: true };
+    imp: null, busy: false, lq: "", lopen: true, tab: "vr" };
+  const pfSwitch = () => `<div class="seg" role="tablist" aria-label="${esc(t("Show"))}">${[["vr", "VR report"], ["quiz", "Training quiz scores"]].map(([k, l]) =>
+    `<button type="button" role="tab" data-pftab="${k}" aria-selected="${PF.tab === k}">${t(l)}</button>`).join("")}</div>`;
   // Colour bands (as fractions: 0.9 = 90%). At or above "good" is green, at or above "watch" is amber, below is red.
   const PMET = {
     att: { label: "Attendance", good: 0.9, watch: 0.75 },
@@ -3110,7 +3207,9 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
   function renderPerf() {
     const root = $("perf-root");
     if (!root || !S.started) return;
-    const head = (sub, extra) => `<div class="tr-head"><div><h2>${t(S.isStaff ? "Performance" : "My performance")}</h2><p>${t(sub)}</p></div>${extra || ""}</div>`;
+    root.onclick = (e) => { const b = e.target.closest("[data-pftab]"); if (b) { PF.tab = b.dataset.pftab; PF.person = null; renderPerf(); } };
+    if (PF.tab === "quiz") return renderPerfQuiz(root);
+    const head = (sub, extra) => `<div class="tr-head"><div><h2>${t(S.isStaff ? "Performance" : "My performance")}</h2><p>${t(sub)}</p></div>${extra || ""}</div>` + pfSwitch();
     if (!PF.loaded) { root.innerHTML = head("Attendance, compliance, coverage, defaulters and zero-dose children, from the monthly VR report.") + `<p class="hint">${t("Loading…")}</p>`; return; }
     if (PF.err) {
       root.innerHTML = head("Attendance, compliance, coverage, defaulters and zero-dose children, from the monthly VR report.") + `<div class="empty"><h3>${t("Performance data isn't available")}</h3><p>${S.isStaff ? t("The database tables for performance haven't been set up yet, or couldn't be reached: ") + esc(PF.err) : t("Please try again later.")}</p></div>`;
@@ -3395,6 +3494,418 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
     };
     const lq = $("pf-lq"); lq.oninput = () => { PF.lq = lq.value; clearTimeout(lq._t); lq._t = setTimeout(() => { renderPerfManage(); const n = $("pf-lq"); n.focus(); n.setSelectionRange(n.value.length, n.value.length); }, 250); };
     $("pf-lopen").onchange = (e) => { PF.lopen = e.target.checked; renderPerfManage(); };
+  }
+
+  Object.assign(UR, {
+    // performance → quiz scores
+    "Show": "دکھائیں", "VR report": "وی آر رپورٹ", "Training quiz scores": "تربیتی کوئز کے اسکور", "Name or phone": "نام یا فون",
+    "Every vaccinator's scores in the quizzes in the Training section.": "تربیت کے حصے کے کوئز میں ہر ویکسینیٹر کے اسکور۔",
+    "Your scores in the quizzes in the Training section.": "تربیت کے حصے کے کوئز میں آپ کے اسکور۔",
+    "No quizzes yet": "ابھی کوئی کوئز نہیں", "Quizzes added to training modules will show here.": "تربیتی ماڈیولز میں ڈالے گئے کوئز یہاں نظر آئیں گے۔",
+    "Quizzes taken": "دیے گئے کوئز", "Pre-tests and post-tests included": "پری ٹیسٹ اور پوسٹ ٹیسٹ سمیت", "Average score": "اوسط اسکور",
+    "Best score in each quiz (first score for a pre-test)": "ہر کوئز کا بہترین اسکور (پری ٹیسٹ کا پہلا اسکور)", "Quizzes passed": "پاس کیے گئے کوئز",
+    "Pre-tests have no pass mark": "پری ٹیسٹ میں پاس یا فیل نہیں", "My quiz scores": "میرے کوئز کے اسکور", "Not taken yet": "ابھی نہیں دیا",
+    "To take a quiz, open Training.": "کوئز دینے کے لیے «تربیت» کھولیں۔", "In the filters above": "اوپر کے فلٹرز میں",
+    "Took at least one quiz": "کم از کم ایک کوئز دیا", "{n} have not taken any quiz yet": "{n} نے ابھی کوئی کوئز نہیں دیا",
+    "Of everyone who took a quiz": "کوئز دینے والے سب کا", "Needs attention: lowest quiz scores": "توجہ کی ضرورت: سب سے کم کوئز اسکور",
+    "Average score below 60%, lowest first.": "اوسط اسکور 60٪ سے کم، سب سے کم پہلے۔", "{a} of {b} quizzes taken": "{b} میں سے {a} کوئز دیے",
+    "Quiz scores": "کوئز کے اسکور", "Green: passed. Red: not passed yet. Grey: pre-test (no pass mark). Click a column heading to sort.": "سبز: پاس۔ سرخ: ابھی پاس نہیں۔ سلیٹی: پری ٹیسٹ (پاس یا فیل نہیں)۔ ترتیب بدلنے کے لیے کالم کے عنوان پر کلک کریں۔",
+    "Taken": "دیے", "No one matches these filters.": "ان فلٹرز میں کوئی نہیں۔",
+    // well-being survey
+    "Scale from 1 to 5": "1 سے 5 تک پیمانہ", "Multiple choice (pick one)": "کئی آپشنز (ایک چنیں)", "Yes / No": "ہاں / نہیں", "Written answer": "لکھا ہوا جواب",
+    "optional": "اختیاری", "Answers can't be sent from the preview.": "نمونے سے جواب نہیں بھیجے جا سکتے۔",
+    "Save my changes": "میری تبدیلیاں محفوظ کریں", "Send my answers": "میرے جواب بھیجیں",
+    "A few questions about how you are feeling. Please fill it in once a month. Only you and your supervisors can see your answers.": "آپ کی کیفیت کے بارے میں چند سوال۔ مہینے میں ایک بار بھریں۔ آپ کے جواب صرف آپ اور آپ کے سپروائزر دیکھ سکتے ہیں۔",
+    "The survey isn't available": "سروے دستیاب نہیں", "The survey tables haven't been set up in the database yet: ": "سروے کے ٹیبل ابھی ڈیٹا بیس میں نہیں بنے: ",
+    "Back to results": "نتائج پر واپس", "This is a preview of what vaccinators see.": "یہ اس کا نمونہ ہے جو ویکسینیٹرز دیکھتے ہیں۔",
+    "No questions yet": "ابھی کوئی سوال نہیں", "Your supervisor hasn't added any survey questions yet.": "آپ کے سپروائزر نے ابھی سروے کے سوال نہیں ڈالے۔",
+    "Thank you! You have filled in this month's survey.": "شکریہ! آپ نے اس مہینے کا سروے بھر دیا ہے۔",
+    "Sent on {d}. You can change your answers until the end of {m}.": "{d} کو بھیجا۔ آپ {m} کے آخر تک اپنے جواب بدل سکتے ہیں۔",
+    "Change my answers": "میرے جواب بدلیں", "Your answers for {m}": "{m} کے لیے آپ کے جواب", "Survey for {m}": "{m} کا سروے",
+    "There are no right or wrong answers. Please answer honestly.": "کوئی جواب صحیح یا غلط نہیں۔ براہِ کرم سچ سچ بتائیں۔",
+    "Your earlier answers": "آپ کے پچھلے جواب", "Please answer this question.": "براہِ کرم اس سوال کا جواب دیں۔", "Sending…": "بھیجا جا رہا ہے…",
+    "Your answers couldn't be sent: ": "آپ کے جواب نہیں بھیجے جا سکے: ", "Thank you! Your answers have been sent.": "شکریہ! آپ کے جواب بھیج دیے گئے۔",
+    "No answers yet.": "ابھی کوئی جواب نہیں۔", "Average {a} out of 5 · 1 = {l}, 5 = {h}": "اوسط 5 میں سے {a} · 1 = {l}، 5 = {h}",
+    "How vaccinators say they are feeling. Each vaccinator fills in the survey once a month.": "ویکسینیٹرز اپنی کیفیت کیسی بتاتے ہیں۔ ہر ویکسینیٹر مہینے میں ایک بار سروے بھرتا ہے۔",
+    "Preview the survey": "سروے کا نمونہ دیکھیں", "Answered": "جواب دیا", "{n} have not answered yet": "{n} نے ابھی جواب نہیں دیا",
+    "Need follow-up": "رابطے کی ضرورت", "Gave at least one answer marked for follow-up": "کم از کم ایک ایسا جواب دیا جس پر رابطہ کرنا ہے",
+    "Questions": "سوال", "Edit them in Manage": "انہیں «انتظام» میں بدلیں", "Needs follow-up": "رابطے کی ضرورت",
+    "These vaccinators gave answers marked for follow-up. Tap a name to see all their answers.": "ان ویکسینیٹرز نے ایسے جواب دیے جن پر رابطہ کرنا ہے۔ سب جواب دیکھنے کے لیے نام پر دبائیں۔",
+    "Answers by question": "ہر سوال کے جواب", "For everyone in the filters above, {m}. Red bars are answers marked for follow-up.": "اوپر کے فلٹرز میں سب کے لیے، {m}۔ سرخ پٹیاں وہ جواب ہیں جن پر رابطہ کرنا ہے۔",
+    "No questions yet.": "ابھی کوئی سوال نہیں۔", "Tap “See answers” to read one person's answers.": "کسی کے جواب پڑھنے کے لیے «جواب دیکھیں» دبائیں۔",
+    "Answers": "جواب", "Answered {d}": "{d} کو جواب دیا", "Follow up": "رابطہ کریں", "Not answered yet": "ابھی جواب نہیں دیا", "See answers": "جواب دیکھیں",
+    "When the answer is Yes": "جب جواب «ہاں» ہو", "When the answer is No": "جب جواب «نہیں» ہو", "When the answer is 1 or 2": "جب جواب 1 یا 2 ہو",
+    "When the answer is 4 or 5": "جب جواب 4 یا 5 ہو", "Not available for this type": "اس قسم کے لیے نہیں",
+    "Label for 1": "1 کا مطلب", "Label for 5": "5 کا مطلب", "Label for 1 in Urdu": "1 کا مطلب اردو میں", "Label for 5 in Urdu": "5 کا مطلب اردو میں",
+    "Options, one per line. Add the Urdu after a | sign, for example: Workload | کام کا بوجھ": "آپشنز، ہر لائن میں ایک۔ اردو | کے نشان کے بعد لکھیں، مثلاً: Workload | کام کا بوجھ",
+    "Question {n}": "سوال {n}", "Move up": "اوپر کریں", "Move down": "نیچے کریں", "Answer type": "جواب کی قسم", "Mark for follow-up": "رابطے کے لیے نشان لگائیں",
+    "Must be answered": "جواب دینا لازمی ہے", "No questions yet. Add the first one below.": "ابھی کوئی سوال نہیں۔ نیچے پہلا سوال ڈالیں۔",
+    "+ Add a question": "+ سوال ڈالیں", "Save changes": "تبدیلیاں محفوظ کریں", "Undo changes": "تبدیلیاں واپس لیں",
+    "You have changes that aren't saved yet.": "آپ کی کچھ تبدیلیاں ابھی محفوظ نہیں ہوئیں۔",
+    "Question {n} needs some text (and at least 2 options for multiple choice).": "سوال {n} میں عبارت لکھیں (اور کئی آپشنز والے سوال میں کم از کم 2 آپشن)۔",
+    "Couldn't save: ": "محفوظ نہیں ہو سکا: ", "Survey questions saved.": "سروے کے سوال محفوظ ہو گئے۔"
+  });
+
+  /* ---------- shared: filters by the district, UC and center on each account ---------- */
+  // Returns the filter bar HTML and the people who match. f = { d, u, c, q } is kept in the caller's state.
+  function placeFilter(people, f, prefix) {
+    const pl = (p) => placeOf(p.place_id) || {};
+    const opts = (rows, key) => { const m = new Map(); for (const r of rows) if (r[key] && !m.has(r[key])) m.set(r[key], plName(r, key)); return [...m].sort((a, b) => a[1].localeCompare(b[1])); };
+    const sel = (id, label, cur, list, all) => `<label class="field" for="${id}"><span>${t(label)}</span><select id="${id}"><option value="">${t(all)}</option>${list.map(([v, l]) => `<option value="${esc(v)}" ${v === cur ? "selected" : ""}>${esc(l)}</option>`).join("")}</select></label>`;
+    const P = people.map(pl), inD = people.filter((p) => !f.d || pl(p).district === f.d), inU = inD.filter((p) => !f.u || pl(p).uc === f.u);
+    const q = lc(f.q);
+    const list = inU.filter((p) => (!f.c || pl(p).center === f.c) && (!q || lc([p.full_name, p.phone, pl(p).center, pl(p).uc, pl(p).district].join(" ")).includes(q)));
+    const bar = sel(prefix + "-d", "District", f.d, opts(P, "district"), "All districts") + sel(prefix + "-u", "UC", f.u, opts(inD.map(pl), "uc"), "All UCs")
+      + sel(prefix + "-c", "Center", f.c, opts(inU.map(pl), "center"), "All centers")
+      + `<label class="field" for="${prefix}-q"><span>${t("Search")}</span><input id="${prefix}-q" type="search" value="${esc(f.q)}" placeholder="${esc(t("Name or phone"))}"></label>`;
+    return { bar, list, pl };
+  }
+  function wirePlaceFilter(prefix, f, redraw) {
+    const bind = (id, k, reset) => { const el = $(prefix + "-" + id); if (el) el.onchange = () => { f[k] = el.value; reset.forEach((r) => f[r] = ""); redraw(); }; };
+    bind("d", "d", ["u", "c"]); bind("u", "u", ["c"]); bind("c", "c", []);
+    const qi = $(prefix + "-q");
+    if (qi) qi.oninput = () => { f.q = qi.value; clearTimeout(qi._t); qi._t = setTimeout(() => { redraw(); const n = $(prefix + "-q"); if (n) { n.focus(); n.setSelectionRange(n.value.length, n.value.length); } }, 250); };
+  }
+  const placeLine = (pl) => [plName(pl, "center"), plName(pl, "uc"), plName(pl, "district")].filter(Boolean).join(" · ");
+  // People a supervisor reports on: every vaccinator account, plus anyone else who has answered.
+  const teamOf = (has) => S.people.filter((p) => p.role === "vaccinator" || has(p.id));
+
+  /* ---------- Performance → Training quiz scores ---------- */
+  const QZ = { f: { d: "", u: "", c: "", q: "" }, sort: "name", dir: 1 };
+  const pqSteps = () => T.modules.flatMap((m) => (m.steps || []).filter((s) => s.kind === "quiz").map((s) => ({ m, s, key: m.id + ":" + s.id })));
+  const qBand = (x) => x == null ? "" : x >= 80 ? "good" : x >= 60 ? "watch" : "low";
+  function pqRow(uid, steps) {
+    const by = new Map(T.quiz.filter((r) => r.user_id === uid).map((r) => [r.module_id + ":" + r.step_id, r]));
+    const sc = steps.map((x) => { const r = by.get(x.key); return r ? { r, v: qScore(r, x.s) } : null; });
+    const taken = sc.filter(Boolean);
+    return {
+      sc, taken: taken.length,
+      avg: taken.length ? Math.round(taken.reduce((a, x) => a + (Number(x.v) || 0), 0) / taken.length) : null,
+      passed: steps.filter((x, i) => sc[i] && !x.s.pretest && sc[i].r.passed).length,
+      graded: steps.filter((x) => !x.s.pretest).length,
+      last: taken.reduce((a, x) => (!a || x.r.last_at > a ? x.r.last_at : a), null)
+    };
+  }
+  const qChip = (x, s) => x ? `<span class="chip ${s.pretest ? "" : x.r.passed ? "good" : "low"}">${x.v}%</span>` : `<span class="small">—</span>`;
+  const qTitle = (x) => `${esc(L(x.s, "title"))}<small>${esc(L(x.m, "title"))}</small>`;
+  function renderPerfQuiz(root) {
+    const steps = pqSteps();
+    const head = `<div class="tr-head"><div><h2>${t(S.isStaff ? "Performance" : "My performance")}</h2><p>${t(S.isStaff ? "Every vaccinator's scores in the quizzes in the Training section." : "Your scores in the quizzes in the Training section.")}</p></div>${S.isStaff ? `<span class="actions"><button class="btn" type="button" data-qzxls>${t("Download (Excel)")}</button></span>` : ""}</div>` + pfSwitch();
+    if (!T.loaded && !steps.length) { root.innerHTML = head + `<p class="hint">${t("Loading…")}</p>`; return; }
+    if (!steps.length) { root.innerHTML = head + `<div class="empty"><h3>${t("No quizzes yet")}</h3><p>${t("Quizzes added to training modules will show here.")}</p></div>`; return; }
+    if (!S.isStaff) {
+      const q = pqRow(S.user.id, steps);
+      root.innerHTML = head + `<div class="ptiles three">
+          <div class="ptile static ${q.taken === steps.length ? "good" : ""}"><span class="pt-l">${t("Quizzes taken")}</span><b>${q.taken} / ${steps.length}</b><span class="pt-s">${t("Pre-tests and post-tests included")}</span></div>
+          <div class="ptile static ${qBand(q.avg)}"><span class="pt-l">${t("Average score")}</span><b>${q.avg == null ? "—" : q.avg + "%"}</b><span class="pt-s">${t("Best score in each quiz (first score for a pre-test)")}</span></div>
+          <div class="ptile static ${q.graded && q.passed === q.graded ? "good" : ""}"><span class="pt-l">${t("Quizzes passed")}</span><b>${q.passed} / ${q.graded}</b><span class="pt-s">${t("Pre-tests have no pass mark")}</span></div>
+        </div>
+        <div class="panel"><h2>${t("My quiz scores")}</h2><div class="tablewrap"><table class="team"><thead><tr><th>${t("Quiz")}</th><th>${t("Score")}</th><th>${t("Result")}</th><th>${t("Attempts")}</th><th>${t("Last attempt")}</th></tr></thead><tbody>${steps.map((x, i) => {
+          const s = q.sc[i];
+          return `<tr><td class="wrap"><span class="qcell">${qTitle(x)}</span></td><td>${qChip(s, x.s)}</td>
+            <td>${!s ? `<span class="pill wait">${t("Not taken yet")}</span>` : x.s.pretest ? `<span class="pill">${t("Pre-test")}</span>` : s.r.passed ? `<span class="pill done">${t("Passed")}</span>` : `<span class="pill fail">${t("Not passed yet")}</span>`}</td>
+            <td class="num">${s ? s.r.attempts : "—"}</td><td class="num">${s ? fmtDate(s.r.last_at) : "—"}</td></tr>`;
+        }).join("")}</tbody></table></div>
+        <p class="hint" style="margin:12px 0 0">${t("To take a quiz, open Training.")}</p></div>`;
+      return;
+    }
+    const f = QZ.f, { bar, list, pl } = placeFilter(teamOf((id) => T.quiz.some((r) => r.user_id === id)), f, "qz");
+    const rows = list.map((p) => ({ p, pl: pl(p), ...pqRow(p.id, steps) }));
+    const val = (r, k) => k === "name" ? r.p.full_name || "" : k === "center" ? plName(r.pl, "center") : k === "uc" ? plName(r.pl, "uc") : k === "avg" ? r.avg ?? -1 : k === "taken" ? r.taken : (r.sc[+k]?.v ?? -1);
+    rows.sort((a, b) => { const va = val(a, QZ.sort), vb = val(b, QZ.sort); return (typeof va === "string" ? va.localeCompare(vb) : va - vb) * QZ.dir; });
+    const took = rows.filter((r) => r.taken), avgs = took.map((r) => r.avg);
+    const teamAvg = avgs.length ? Math.round(avgs.reduce((a, b) => a + b, 0) / avgs.length) : null;
+    const low = took.filter((r) => r.avg < 60).sort((a, b) => a.avg - b.avg).slice(0, 5);
+    const th = (k, label, raw) => `<th aria-sort="${QZ.sort === k ? (QZ.dir > 0 ? "ascending" : "descending") : "none"}"><button type="button" class="sort" data-qsort="${k}">${raw || t(label)}${QZ.sort === k ? (QZ.dir > 0 ? " ▲" : " ▼") : ""}</button></th>`;
+    root.innerHTML = head + `<div class="pfbar">${bar}</div>
+      <div class="ptiles three">
+        <div class="ptile static"><span class="pt-l">${t("Vaccinators")}</span><b>${rows.length}</b><span class="pt-s">${t("In the filters above")}</span></div>
+        <div class="ptile static ${rows.length && took.length === rows.length ? "good" : took.length ? "watch" : ""}"><span class="pt-l">${t("Took at least one quiz")}</span><b>${took.length}</b><span class="pt-s">${t("{n} have not taken any quiz yet", { n: rows.length - took.length })}</span></div>
+        <div class="ptile static ${qBand(teamAvg)}"><span class="pt-l">${t("Average score")}</span><b>${teamAvg == null ? "—" : teamAvg + "%"}</b><span class="pt-s">${t("Of everyone who took a quiz")}</span></div>
+      </div>
+      ${low.length ? `<div class="panel pworst" style="margin-bottom:20px"><h2>${t("Needs attention: lowest quiz scores")}</h2><p class="hint">${t("Average score below 60%, lowest first.")}</p>
+        <ol class="pworst-list">${low.map((r) => `<li><div class="pworst-row" style="cursor:default"><span class="pw-name">${esc(r.p.full_name || r.p.phone || "—")}<small>${esc(placeLine(r.pl))}</small></span><span class="chip low">${r.avg}%</span><span class="pw-sub">${t("{a} of {b} quizzes taken", { a: r.taken, b: steps.length })}</span></div></li>`).join("")}</ol></div>` : ""}
+      <div class="panel"><h2>${t("Quiz scores")}</h2><p class="hint">${t("Green: passed. Red: not passed yet. Grey: pre-test (no pass mark). Click a column heading to sort.")}</p>
+      ${rows.length ? `<div class="tablewrap"><table class="team"><thead><tr>${th("name", "Vaccinator")}${th("center", "Center")}${th("uc", "UC")}${steps.map((x, i) => th(String(i), "", `<span class="qcell">${qTitle(x)}</span>`)).join("")}${th("avg", "Average")}${th("taken", "Taken")}<th>${t("Last attempt")}</th></tr></thead><tbody>${rows.map((r) => `
+        <tr${r.avg != null && r.avg < 60 ? ' class="worst"' : ""}><td>${esc(r.p.full_name || "—")}${r.p.phone ? `<div class="small">${esc(r.p.phone)}</div>` : ""}</td><td>${esc(plName(r.pl, "center")) || "—"}</td><td>${esc(plName(r.pl, "uc")) || "—"}</td>
+        ${steps.map((x, i) => `<td>${qChip(r.sc[i], x.s)}</td>`).join("")}<td><span class="chip ${qBand(r.avg)}">${r.avg == null ? "—" : r.avg + "%"}</span></td><td class="num">${r.taken} / ${steps.length}</td><td class="num">${r.last ? fmtDate(r.last) : "—"}</td></tr>`).join("")}</tbody></table></div>`
+        : `<p class="hint" style="margin:0">${t("No one matches these filters.")}</p>`}</div>`;
+    wirePlaceFilter("qz", f, renderPerf);
+    root.querySelectorAll("[data-qsort]").forEach((b) => b.onclick = () => { const k = b.dataset.qsort; QZ.dir = QZ.sort === k ? -QZ.dir : (["name", "center", "uc"].includes(k) ? 1 : -1); QZ.sort = k; renderPerf(); });
+    root.querySelector("[data-qzxls]").onclick = async () => {
+      const X = await loadXlsx();
+      const headRow = ["Vaccinator", "Phone", "District", "UC", "Center", ...steps.map((x) => `${x.m.title}: ${x.s.title} (%)`), "Average (%)", "Quizzes taken", "Last attempt"];
+      const data = rows.map((r) => [r.p.full_name || "", r.p.phone || "", r.pl.district || "", r.pl.uc || "", r.pl.center || "", ...r.sc.map((s) => s ? s.v : ""), r.avg ?? "", r.taken, r.last ? String(r.last).slice(0, 10) : ""]);
+      const wb = X.utils.book_new();
+      X.utils.book_append_sheet(wb, X.utils.aoa_to_sheet([headRow, ...data]), "Quiz scores");
+      X.writeFile(wb, `quiz-scores-${today()}.xlsx`);
+    };
+  }
+
+  /* ---------- Well-being survey ----------
+     Questions live in wb_questions (edited in Manage). Each vaccinator sends one set of answers a month (wb_responses,
+     one row per person per month) and can change it until the month ends. Supervisors and admins see everyone's
+     answers, with names; the database lets a vaccinator read only their own (see supabase/wellbeing.sql). */
+  const WB = { qs: [], resp: [], loaded: false, err: "", editing: false, preview: false, month: "", f: { d: "", u: "", c: "", q: "" }, draft: null, saving: false, dirty: false };
+  const WBKINDS = { scale: "Scale from 1 to 5", choice: "Multiple choice (pick one)", yesno: "Yes / No", text: "Written answer" };
+  const ymNow = () => { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-01`; };
+  const mkey = (m) => String(m || "").slice(0, 10);
+  const wbOpt = (o) => (LANG === "ur" && o.ur) || o.en || "";
+  const wbScale = (q) => (q.options && !Array.isArray(q.options) ? q.options : {});
+  const wbChoices = (q) => (Array.isArray(q.options) ? q.options : []);
+
+  async function loadWb() {
+    try {
+      const [q, r] = await Promise.all([sb.from("wb_questions").select("*").order("position"), fetchAll("wb_responses", "*", ["month", "user_id"])]);
+      if (q.error) throw q.error;
+      WB.qs = (q.data || []).filter((x) => x.active !== false).sort((a, b) => (a.position || 0) - (b.position || 0));
+      WB.resp = r; WB.err = "";
+    } catch (e) { WB.err = e.message || String(e); }
+    WB.loaded = true;
+    if (!WB.month) WB.month = ymNow();
+    if (!WB.dirty) WB.draft = null;
+    renderWb(); renderWbManage();
+  }
+  function wbAns(q, v) {
+    if (v == null || v === "") return "—";
+    if (q.kind === "scale") return `${v} / 5`;
+    if (q.kind === "yesno") return t(v === "yes" ? "Yes" : "No");
+    if (q.kind === "choice") { const o = wbChoices(q).find((x) => x.en === v); return o ? wbOpt(o) : String(v); }
+    return String(v);
+  }
+  const wbHit = (q, v) => !!q.alert && v != null && v !== "" && (q.kind === "yesno" ? v === q.alert : q.kind === "scale" ? (q.alert === "low" ? +v <= 2 : q.alert === "high" ? +v >= 4 : false) : false);
+  const wbQsOf = (r) => (Array.isArray(r.questions) && r.questions.length ? r.questions : WB.qs);
+  const wbFlags = (r) => wbQsOf(r).filter((q) => wbHit(q, r.answers?.[q.id])).map((q) => ({ q, v: r.answers[q.id] }));
+  // Answers marked for follow-up are shown in red to supervisors only.
+  const wbAnswers = (r) => `<dl class="wbans">${wbQsOf(r).map((q) => `<div${S.isStaff && wbHit(q, r.answers?.[q.id]) ? ' class="flag"' : ""}><dt>${esc(L(q, "text"))}</dt><dd dir="auto">${esc(wbAns(q, r.answers?.[q.id]))}</dd></div>`).join("")}</dl>`;
+
+  function wbForm(prev, preview) {
+    const a = prev?.answers || {};
+    return `<form id="wb-form" class="wbform" novalidate>${WB.qs.map((q, i) => {
+      const n = "wbq-" + q.id, v = a[q.id];
+      let input = "";
+      if (q.kind === "scale") {
+        const s = wbScale(q);
+        input = `<div class="wbscale">${[1, 2, 3, 4, 5].map((k) => `<label><input type="radio" name="${n}" value="${k}" ${+v === k ? "checked" : ""}><span>${k}</span></label>`).join("")}</div>
+          <div class="wbends"><span>1 = ${esc(L(s, "low"))}</span><span>5 = ${esc(L(s, "high"))}</span></div>`;
+      } else if (q.kind === "yesno") {
+        input = `<div class="wbopts row">${["yes", "no"].map((k) => `<label><input type="radio" name="${n}" value="${k}" ${v === k ? "checked" : ""}><span>${t(k === "yes" ? "Yes" : "No")}</span></label>`).join("")}</div>`;
+      } else if (q.kind === "choice") {
+        input = `<div class="wbopts">${wbChoices(q).map((o) => `<label><input type="radio" name="${n}" value="${esc(o.en)}" ${v === o.en ? "checked" : ""}><span>${esc(wbOpt(o))}</span></label>`).join("")}</div>`;
+      } else {
+        input = `<textarea name="${n}" rows="3" dir="auto" aria-label="${esc(L(q, "text"))}">${esc(v || "")}</textarea>`;
+      }
+      return `<fieldset class="wbq" data-q="${esc(q.id)}"><legend><span class="wbn">${i + 1}</span><span>${esc(L(q, "text"))}${q.required ? "" : ` <small>(${t("optional")})</small>`}</span></legend>${input}<p class="err" hidden></p></fieldset>`;
+    }).join("")}
+      <div class="actions">${preview ? `<span class="hint" style="margin:0">${t("Answers can't be sent from the preview.")}</span>`
+        : `<button class="btn primary" type="submit" id="wb-send" style="font-size:16px;padding:11px 22px">${t(prev ? "Save my changes" : "Send my answers")}</button>${prev ? `<button class="btn" type="button" data-wbcancel>${t("Cancel")}</button>` : ""}`}</div></form>`;
+  }
+  function wbCollect(form) {
+    const ans = {}, missing = [];
+    for (const q of WB.qs) {
+      const sel = `[name="wbq-${q.id}"]`;
+      let v = q.kind === "text" ? (form.querySelector(sel)?.value || "").trim() : (form.querySelector(sel + ":checked")?.value || "");
+      if (q.kind === "scale" && v) v = Number(v);
+      if (v !== "") ans[q.id] = v; else if (q.required) missing.push(q.id);
+    }
+    return { ans, missing };
+  }
+
+  function renderWb() {
+    const root = $("wb-root");
+    if (!root || !S.started) return;
+    const head = (h, p, extra) => `<div class="tr-head"><div><h2>${t(h)}</h2><p>${t(p)}</p></div>${extra || ""}</div>`;
+    const intro = "A few questions about how you are feeling. Please fill it in once a month. Only you and your supervisors can see your answers.";
+    if (!WB.loaded) { root.innerHTML = head("Well-being survey", intro) + `<p class="hint">${t("Loading…")}</p>`; return; }
+    if (WB.err) {
+      root.innerHTML = head("Well-being survey", intro) + `<div class="empty"><h3>${t("The survey isn't available")}</h3><p>${S.isStaff ? t("The survey tables haven't been set up in the database yet: ") + esc(WB.err) : t("Please try again later.")}</p></div>`;
+      return;
+    }
+    if (S.isStaff && !WB.preview) return renderWbTeam(root);
+    const mon = ymNow();
+    const mine = WB.resp.filter((r) => r.user_id === S.user.id).sort((a, b) => mkey(b.month).localeCompare(mkey(a.month)));
+    const cur = mine.find((r) => mkey(r.month) === mon);
+    let html = head("Well-being survey", intro, S.isStaff ? `<span class="actions"><button class="btn" type="button" data-wbprev>${t("Back to results")}</button></span>` : "");
+    if (S.isStaff) html += `<div class="notice" style="margin-bottom:18px">${t("This is a preview of what vaccinators see.")}</div>`;
+    if (!WB.qs.length) html += `<div class="empty"><h3>${t("No questions yet")}</h3><p>${t("Your supervisor hasn't added any survey questions yet.")}</p></div>`;
+    else if (cur && !WB.editing && !S.isStaff) {
+      html += `<div class="complete-card wbdone"><div style="flex:1;min-width:220px"><h3 style="margin:0 0 4px;font-size:20px">${t("Thank you! You have filled in this month's survey.")}</h3>
+          <p style="margin:0">${t("Sent on {d}. You can change your answers until the end of {m}.", { d: fmtDate(cur.updated_at || cur.submitted_at), m: esc(monthLabel(mon)) })}</p></div>
+          <button class="btn" type="button" data-wbedit>${t("Change my answers")}</button></div>
+        <div class="panel wbpanel"><h2>${t("Your answers for {m}", { m: esc(monthLabel(mon)) })}</h2>${wbAnswers(cur)}</div>`;
+    } else {
+      html += `<div class="panel wbpanel"><h2>${t("Survey for {m}", { m: esc(monthLabel(mon)) })}</h2><p class="hint">${t("There are no right or wrong answers. Please answer honestly.")}</p>${wbForm(S.isStaff ? null : cur, S.isStaff)}</div>`;
+    }
+    const past = S.isStaff ? [] : mine.filter((r) => r !== cur);
+    if (past.length) html += `<div class="panel wbpanel" style="margin-top:20px"><h2>${t("Your earlier answers")}</h2>${past.map((r) => `<details class="wbpast"><summary>${esc(monthLabel(r.month))}</summary>${wbAnswers(r)}</details>`).join("")}</div>`;
+    root.innerHTML = html;
+    const pv = root.querySelector("[data-wbprev]"); if (pv) pv.onclick = () => { WB.preview = false; renderWb(); };
+    const ed = root.querySelector("[data-wbedit]"); if (ed) ed.onclick = () => { WB.editing = true; renderWb(); };
+    const cc = root.querySelector("[data-wbcancel]"); if (cc) cc.onclick = () => { WB.editing = false; renderWb(); };
+    const form = $("wb-form");
+    if (!form || S.isStaff) { if (form) form.onsubmit = (e) => e.preventDefault(); return; }
+    form.onchange = (e) => { const fs = e.target.closest(".wbq"); if (fs) { fs.classList.remove("bad"); fs.querySelector(".err").hidden = true; } };
+    form.onsubmit = async (e) => {
+      e.preventDefault();
+      if (WB.saving) return;
+      const { ans, missing } = wbCollect(form);
+      form.querySelectorAll(".wbq").forEach((fs) => { const m = missing.includes(fs.dataset.q); fs.classList.toggle("bad", m); const er = fs.querySelector(".err"); er.hidden = !m; er.textContent = m ? t("Please answer this question.") : ""; });
+      if (missing.length) { form.querySelector(".wbq.bad")?.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+      const btn = $("wb-send"); WB.saving = true; btn.disabled = true; btn.textContent = t("Sending…");
+      const now = new Date().toISOString();
+      const row = { user_id: S.user.id, month: mon, answers: ans, updated_at: now,
+        questions: WB.qs.map(({ id, kind, text, text_ur, options, alert }) => ({ id, kind, text, text_ur, options, alert })) };
+      if (!cur) row.submitted_at = now;
+      const { error } = await sb.from("wb_responses").upsert(row, { onConflict: "user_id,month" });
+      WB.saving = false;
+      if (error) { btn.disabled = false; btn.textContent = t(cur ? "Save my changes" : "Send my answers"); flash(t("Your answers couldn't be sent: ") + error.message); return; }
+      WB.editing = false;
+      flash(t("Thank you! Your answers have been sent."));
+      await loadWb(); window.scrollTo(0, 0);
+    };
+  }
+
+  // Supervisors and admins: everyone's answers for one month, with filters.
+  function renderWbTeam(root) {
+    const now = ymNow();
+    const months = [...new Set([now, ...WB.resp.map((r) => mkey(r.month))])].sort().reverse();
+    if (!months.includes(WB.month)) WB.month = now;
+    const f = WB.f, { bar, list, pl } = placeFilter(teamOf((id) => WB.resp.some((r) => r.user_id === id)), f, "wb");
+    const ids = new Set(list.map((p) => p.id)), pById = new Map(S.people.map((p) => [p.id, p]));
+    const resp = WB.resp.filter((r) => mkey(r.month) === WB.month && ids.has(r.user_id));
+    const byUser = new Map(resp.map((r) => [r.user_id, r]));
+    const nm = (p) => esc(p?.full_name || p?.phone || "—");
+    const flagged = resp.map((r) => ({ r, p: pById.get(r.user_id), fl: wbFlags(r) })).filter((x) => x.fl.length).sort((a, b) => b.fl.length - a.fl.length);
+    const reasons = (fl) => `<span class="wbflag">${fl.map(({ q, v }) => `<span>${esc(L(q, "text"))} — ${esc(wbAns(q, v))}</span>`).join("")}</span>`;
+    // One summary card per question.
+    const dist = (rows) => { const max = Math.max(1, ...rows.map((x) => x[1])); return `<div class="wbdist">${rows.map(([label, n, alert]) => `<span>${esc(label)}</span><div class="hbar"><i class="${alert ? "alert" : ""}" style="width:${(n / max) * 100}%"></i></div><b>${n}</b>`).join("")}</div>`; };
+    const cards = WB.qs.map((q) => {
+      const vals = resp.map((r) => ({ v: r.answers?.[q.id], p: pById.get(r.user_id) })).filter((x) => x.v != null && x.v !== "");
+      let body = "";
+      if (!vals.length) body = `<p class="hint" style="margin:0">${t("No answers yet.")}</p>`;
+      else if (q.kind === "scale") {
+        const s = wbScale(q), avg = vals.reduce((a, x) => a + +x.v, 0) / vals.length;
+        body = `<p class="small" style="margin:0 0 8px">${t("Average {a} out of 5 · 1 = {l}, 5 = {h}", { a: avg.toFixed(1), l: esc(L(s, "low")), h: esc(L(s, "high")) })}</p>`
+          + dist([1, 2, 3, 4, 5].map((k) => [String(k), vals.filter((x) => +x.v === k).length, wbHit(q, k)]));
+      } else if (q.kind === "yesno") body = dist(["yes", "no"].map((k) => [t(k === "yes" ? "Yes" : "No"), vals.filter((x) => x.v === k).length, wbHit(q, k)]));
+      else if (q.kind === "choice") body = dist(wbChoices(q).map((o) => [wbOpt(o), vals.filter((x) => x.v === o.en).length, false]));
+      else body = `<ul class="wbtext">${vals.map((x) => `<li dir="auto">${esc(x.v)}<small>${nm(x.p)}</small></li>`).join("")}</ul>`;
+      return `<div class="card"><h3>${esc(L(q, "text"))}</h3>${body}</div>`;
+    }).join("");
+    const rows = list.map((p) => ({ p, r: byUser.get(p.id) })).sort((a, b) => (!!b.r - !!a.r) || (a.p.full_name || "").localeCompare(b.p.full_name || ""));
+    root.innerHTML = `<div class="tr-head"><div><h2>${t("Well-being survey")}</h2><p>${t("How vaccinators say they are feeling. Each vaccinator fills in the survey once a month.")}</p></div>
+        <span class="actions"><button class="btn" type="button" data-wbprev>${t("Preview the survey")}</button><button class="btn" type="button" data-wbxls>${t("Download (Excel)")}</button></span></div>
+      <div class="pfbar"><label class="field" for="wb-m"><span>${t("Month")}</span><select id="wb-m">${months.map((m) => `<option value="${m}" ${m === WB.month ? "selected" : ""}>${esc(monthLabel(m))}</option>`).join("")}</select></label>${bar}</div>
+      <div class="ptiles three">
+        <div class="ptile static ${list.length && resp.length === list.length ? "good" : resp.length ? "watch" : ""}"><span class="pt-l">${t("Answered")}</span><b>${resp.length} / ${list.length}</b><span class="pt-s">${t("{n} have not answered yet", { n: list.length - resp.length })}</span></div>
+        <div class="ptile static ${flagged.length ? "low" : resp.length ? "good" : ""}"><span class="pt-l">${t("Need follow-up")}</span><b>${flagged.length}</b><span class="pt-s">${t("Gave at least one answer marked for follow-up")}</span></div>
+        <div class="ptile static"><span class="pt-l">${t("Questions")}</span><b>${WB.qs.length}</b><span class="pt-s">${t("Edit them in Manage")}</span></div>
+      </div>
+      ${flagged.length ? `<div class="panel pworst" style="margin-bottom:20px"><h2>${t("Needs follow-up")}</h2><p class="hint">${t("These vaccinators gave answers marked for follow-up. Tap a name to see all their answers.")}</p>
+        <ul class="wbfu">${flagged.map(({ r, p, fl }) => `<li><details><summary><strong>${nm(p)}</strong><small>${esc(placeLine(pl(p || {})))}${p?.phone ? " · " + esc(p.phone) : ""}</small>${reasons(fl)}</summary>${wbAnswers(r)}</details></li>`).join("")}</ul></div>` : ""}
+      <div class="panel" style="margin-bottom:20px"><h2>${t("Answers by question")}</h2><p class="hint">${t("For everyone in the filters above, {m}. Red bars are answers marked for follow-up.", { m: esc(monthLabel(WB.month)) })}</p><div class="wbsum">${cards || `<p class="hint">${t("No questions yet.")}</p>`}</div></div>
+      <div class="panel"><h2>${t("Vaccinators")}</h2><p class="hint">${t("Tap “See answers” to read one person's answers.")}</p>
+        ${rows.length ? `<div class="tablewrap"><table class="team"><thead><tr><th>${t("Vaccinator")}</th><th>${t("Center")}</th><th>${t("UC")}</th><th>${t("Status")}</th><th>${t("Answers")}</th></tr></thead><tbody>${rows.map(({ p, r }) => {
+          const fl = r ? wbFlags(r) : [];
+          return `<tr${fl.length ? ' class="worst"' : ""}><td>${nm(p)}${p.phone ? `<div class="small">${esc(p.phone)}</div>` : ""}</td><td>${esc(plName(pl(p), "center")) || "—"}</td><td>${esc(plName(pl(p), "uc")) || "—"}</td>
+            <td>${r ? `<span class="pill done">${t("Answered {d}", { d: fmtDate(r.updated_at || r.submitted_at) })}</span>${fl.length ? ` <span class="pill low">${t("Follow up")}</span>` : ""}` : `<span class="pill wait">${t("Not answered yet")}</span>`}</td>
+            <td class="wbcell">${r ? `<details><summary>${t("See answers")}</summary>${wbAnswers(r)}</details>` : "—"}</td></tr>`;
+        }).join("")}</tbody></table></div>` : `<p class="hint" style="margin:0">${t("No one matches these filters.")}</p>`}</div>`;
+    const m = $("wb-m"); if (m) m.onchange = () => { WB.month = m.value; renderWb(); };
+    wirePlaceFilter("wb", f, renderWb);
+    root.querySelector("[data-wbprev]").onclick = () => { WB.preview = true; renderWb(); window.scrollTo(0, 0); };
+    root.querySelector("[data-wbxls]").onclick = async () => {
+      const X = await loadXlsx();
+      const headRow = ["Vaccinator", "Phone", "District", "UC", "Center", "Month", "Sent", "Follow up", ...WB.qs.map((q) => q.text)];
+      const data = resp.map((r) => { const p = pById.get(r.user_id) || {}, x = pl(p), fl = wbFlags(r);
+        return [p.full_name || "", p.phone || "", x.district || "", x.uc || "", x.center || "", mkey(r.month).slice(0, 7), String(r.updated_at || r.submitted_at || "").slice(0, 10),
+          fl.map(({ q, v }) => `${q.text}: ${wbAns(q, v)}`).join("; "), ...WB.qs.map((q) => { const v = r.answers?.[q.id]; return v == null ? "" : q.kind === "scale" ? +v : wbAns(q, v); })]; });
+      const wb = X.utils.book_new();
+      X.utils.book_append_sheet(wb, X.utils.aoa_to_sheet([headRow, ...data]), "Well-being");
+      X.writeFile(wb, `wellbeing-${WB.month.slice(0, 7)}.xlsx`);
+    };
+  }
+
+  /* Manage → Well-being survey questions. Edits stay in WB.draft until "Save changes". */
+  const wbDefaults = (kind) => kind === "scale" ? { low: "Not at all", high: "Very much", low_ur: "بالکل نہیں", high_ur: "بہت زیادہ" }
+    : kind === "choice" ? [{ en: "Option 1", ur: "" }, { en: "Option 2", ur: "" }] : [];
+  function renderWbManage() {
+    const root = $("wbq-root");
+    if (!root || !S.isStaff) return;
+    if (!WB.loaded) { root.innerHTML = `<p class="hint">${t("Loading…")}</p>`; return; }
+    if (WB.err) { root.innerHTML = `<p class="err">${t("The survey tables haven't been set up in the database yet: ")}${esc(WB.err)}</p>`; return; }
+    if (!WB.draft) WB.draft = WB.qs.map((q) => ({ ...q, options: JSON.parse(JSON.stringify(q.options ?? [])) }));
+    const D = WB.draft;
+    const alertOpts = (q) => q.kind === "yesno" ? [["", "No"], ["yes", "When the answer is Yes"], ["no", "When the answer is No"]]
+      : q.kind === "scale" ? [["", "No"], ["low", "When the answer is 1 or 2"], ["high", "When the answer is 4 or 5"]] : [["", "Not available for this type"]];
+    root.innerHTML = (D.length ? "" : `<p class="hint">${t("No questions yet. Add the first one below.")}</p>`) + D.map((q, i) => {
+      const s = wbScale(q);
+      const extra = q.kind === "scale" ? `
+          <label class="field"><span>${t("Label for 1")}</span><input data-s="low" value="${esc(s.low || "")}"></label>
+          <label class="field"><span>${t("Label for 5")}</span><input data-s="high" value="${esc(s.high || "")}"></label>
+          <label class="field"><span>${t("Label for 1 in Urdu")}</span><input data-s="low_ur" lang="ur" dir="rtl" value="${esc(s.low_ur || "")}"></label>
+          <label class="field"><span>${t("Label for 5 in Urdu")}</span><input data-s="high_ur" lang="ur" dir="rtl" value="${esc(s.high_ur || "")}"></label>`
+        : q.kind === "choice" ? `<label class="field wide"><span>${t("Options, one per line. Add the Urdu after a | sign, for example: Workload | کام کا بوجھ")}</span>
+          <textarea data-k="opts" rows="${Math.max(3, wbChoices(q).length + 1)}" dir="auto">${esc(wbChoices(q).map((o) => o.ur ? `${o.en} | ${o.ur}` : o.en).join("\n"))}</textarea></label>` : "";
+      return `<div class="wbqe" data-i="${i}">
+        <div class="shd"><strong>${t("Question {n}", { n: i + 1 })}</strong><span class="actions">
+          <button class="btn" type="button" data-mv="-1" ${i === 0 ? "disabled" : ""} aria-label="${esc(t("Move up"))}">↑</button>
+          <button class="btn" type="button" data-mv="1" ${i === D.length - 1 ? "disabled" : ""} aria-label="${esc(t("Move down"))}">↓</button>
+          <button class="btn danger" type="button" data-del>${t("Remove")}</button></span></div>
+        <div class="wbqe-grid">
+          <label class="field"><span>${t("Question")}</span><input data-k="text" value="${esc(q.text || "")}"></label>
+          <label class="field"><span>${t("Question in Urdu (optional)")}</span><input data-k="text_ur" lang="ur" dir="rtl" value="${esc(q.text_ur || "")}"></label>
+          <label class="field"><span>${t("Answer type")}</span><select data-k="kind">${Object.entries(WBKINDS).map(([k, l]) => `<option value="${k}" ${q.kind === k ? "selected" : ""}>${t(l)}</option>`).join("")}</select></label>
+          <label class="field"><span>${t("Mark for follow-up")}</span><select data-k="alert" ${q.kind === "yesno" || q.kind === "scale" ? "" : "disabled"}>${alertOpts(q).map(([v, l]) => `<option value="${v}" ${(q.alert || "") === v ? "selected" : ""}>${t(l)}</option>`).join("")}</select></label>
+          ${extra}
+          <label class="check wide"><input type="checkbox" data-k="required" ${q.required ? "checked" : ""}> ${t("Must be answered")}</label>
+        </div></div>`;
+    }).join("") + `<div class="actions" style="margin-top:6px"><button class="btn" type="button" data-wbadd>${t("+ Add a question")}</button>
+      <button class="btn primary" type="button" data-wbsave ${WB.dirty ? "" : "disabled"}>${t("Save changes")}</button>
+      <button class="btn" type="button" data-wbundo ${WB.dirty ? "" : "disabled"}>${t("Undo changes")}</button>
+      <span class="small" id="wbq-msg" aria-live="polite">${WB.dirty ? t("You have changes that aren't saved yet.") : ""}</span></div>`;
+    const touched = () => { if (!WB.dirty) { WB.dirty = true; root.querySelector("[data-wbsave]").disabled = false; root.querySelector("[data-wbundo]").disabled = false; $("wbq-msg").textContent = t("You have changes that aren't saved yet."); } };
+    root.querySelectorAll(".wbqe").forEach((card) => {
+      const q = D[+card.dataset.i];
+      card.querySelectorAll("[data-k]").forEach((el) => {
+        const k = el.dataset.k;
+        const ev = el.tagName === "SELECT" || el.type === "checkbox" ? "onchange" : "oninput";
+        el[ev] = () => {
+          if (k === "required") q.required = el.checked;
+          else if (k === "opts") q.options = el.value.split("\n").map((l) => l.trim()).filter(Boolean).map((l) => { const [en, ur] = l.split("|").map((x) => x.trim()); return { en, ur: ur || "" }; });
+          else if (k === "kind") { q.kind = el.value; q.options = wbDefaults(q.kind); q.alert = null; WB.dirty = true; return renderWbManage(); }
+          else q[k] = el.value || (k === "alert" ? null : "");
+          touched();
+        };
+      });
+      card.querySelectorAll("[data-s]").forEach((el) => el.oninput = () => { q.options = { ...wbScale(q), [el.dataset.s]: el.value }; touched(); });
+      card.querySelectorAll("[data-mv]").forEach((b) => b.onclick = () => { const i = +card.dataset.i, j = i + +b.dataset.mv; [D[i], D[j]] = [D[j], D[i]]; WB.dirty = true; renderWbManage(); });
+      card.querySelector("[data-del]").onclick = () => { D.splice(+card.dataset.i, 1); WB.dirty = true; renderWbManage(); };
+    });
+    root.querySelector("[data-wbadd]").onclick = () => {
+      D.push({ id: crypto.randomUUID(), kind: "scale", text: "", text_ur: "", options: wbDefaults("scale"), required: true, alert: null, isNew: true });
+      WB.dirty = true; renderWbManage();
+      const all = root.querySelectorAll(".wbqe"); all[all.length - 1]?.querySelector("[data-k=text]")?.focus();
+    };
+    root.querySelector("[data-wbundo]").onclick = () => { WB.draft = null; WB.dirty = false; renderWbManage(); };
+    root.querySelector("[data-wbsave]").onclick = async (e) => {
+      const btn = e.currentTarget, msg = $("wbq-msg");
+      const bad = D.findIndex((q) => !String(q.text || "").trim() || (q.kind === "choice" && wbChoices(q).length < 2));
+      if (bad >= 0) { msg.textContent = t("Question {n} needs some text (and at least 2 options for multiple choice).", { n: bad + 1 }); msg.className = "err"; return; }
+      btn.disabled = true; msg.className = "small"; msg.textContent = t("Saving…");
+      const now = new Date().toISOString();
+      const rows = D.map((q, i) => ({ id: q.id || crypto.randomUUID(), position: i + 1, kind: q.kind, text: q.text.trim(), text_ur: (q.text_ur || "").trim() || null,
+        options: q.options ?? [], required: !!q.required, alert: q.kind === "yesno" || q.kind === "scale" ? q.alert || null : null, active: true, updated_at: now }));
+      let { error } = rows.length ? await sb.from("wb_questions").upsert(rows, { onConflict: "id" }) : { error: null };
+      if (!error) for (const old of WB.qs.filter((q) => !rows.some((r) => r.id === q.id))) {
+        ({ error } = await sb.from("wb_questions").delete().eq("id", old.id));
+        if (error) break;
+      }
+      if (error) { btn.disabled = false; msg.className = "err"; msg.textContent = t("Couldn't save: ") + error.message; return; }
+      WB.dirty = false; WB.draft = null;
+      await loadWb();
+      flash(t("Survey questions saved."));
+    };
   }
 
   let xlsxReady = null;
