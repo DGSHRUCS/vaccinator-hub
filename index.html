@@ -55,7 +55,8 @@ html[lang="ur"] .rail h2, html[lang="ur"] .team th { text-transform: none; lette
 .brand { display: flex; align-items: center; gap: 12px; margin-inline-end: auto; min-width: 0; }
 .brand h1 { font-size: 20px; font-weight: 700; color: var(--band-ink); }
 .brand p { margin: 0; font-size: 12px; color: var(--band-soft); font-family: var(--font-mono); }
-.tabs { display: flex; gap: 4px; background: rgba(255,255,255,0.07); padding: 4px; border-radius: 999px; }
+.tabs { display: flex; gap: 4px; background: rgba(255,255,255,0.07); padding: 4px; border-radius: 999px; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+.tabs::-webkit-scrollbar { display: none; }
 .tabs button { border: 0; background: transparent; color: var(--band-soft); padding: 7px 15px; border-radius: 999px; cursor: pointer; font-weight: 600; font-size: 14px; white-space: nowrap; }
 .tabs button:hover { color: var(--band-ink); }
 .tabs button[aria-selected="true"] { background: var(--band-ink); color: var(--band); }
@@ -85,6 +86,10 @@ main { padding-block: 28px 64px; }
 .ptiles.three { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
 .qcell { display: flex; flex-direction: column; gap: 2px; align-items: flex-start; }
 .qcell small { color: var(--ink-soft); font-size: 11.5px; }
+
+.linkbtn { all: unset; cursor: pointer; color: var(--accent); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.linkbtn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.wbpast summary .chip, .wbpast summary .pill { margin-inline-start: 6px; }
 
 /* Well-being survey */
 .wbpanel { max-width: 820px; }
@@ -521,6 +526,7 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
       <button role="tab" id="tab-training" data-view="training" aria-selected="false" data-t>Training</button>
       <button role="tab" id="tab-ask" data-view="ask" aria-selected="false" data-t>Ask</button>
       <button role="tab" id="tab-wellbeing" data-view="wellbeing" aria-selected="false" hidden data-t>Well-being</button>
+      <button role="tab" id="tab-supervision" data-view="supervision" aria-selected="false" hidden data-t>Supervision</button>
       <button role="tab" id="tab-manage" data-view="manage" aria-selected="false" hidden data-t>Manage</button>
     </nav>
   </div>
@@ -669,6 +675,11 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
     <div id="wb-root"></div>
   </section>
 
+  <section id="view-supervision" role="tabpanel" hidden>
+    <!-- Filled by renderSv(): supervisors and admins only. -->
+    <div id="sv-root"></div>
+  </section>
+
   <section id="view-training" role="tabpanel" hidden>
     <div id="training-root"></div>
   </section>
@@ -752,6 +763,11 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
         <h2 data-t>Well-being survey questions</h2>
         <p class="hint" data-t>Vaccinators answer these questions once a month. Changes apply from the next time someone opens the survey; answers already sent keep the questions as they were.</p>
         <div id="wbq-root"></div>
+      </div>
+      <div class="panel full-row" id="svq-panel" hidden>
+        <h2 data-t>Supervision checklist</h2>
+        <p class="hint" data-t>Supervisors fill in this checklist when they visit a vaccinator. For yes/no items, choose which answer counts as a problem: it is shown in red and lowers the visit score. Visits already submitted keep the checklist as it was.</p>
+        <div id="svq-root"></div>
       </div>
       <div class="panel full-row" id="places-panel" hidden>
         <div class="phead">
@@ -1113,7 +1129,7 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
     "Overall Coverage": "اوورآل کوریج", "Detailed Coverage": "تفصیلی کوریج", "Defaulter Coverage": "ڈیفالٹر کوریج", "ZD Coverage": "زیڈ ڈی کوریج",
     // well-being survey (static text)
     "Well-being": "خیریت", "Well-being survey": "خیریت کا سروے", "Tell us how you are feeling this month": "ہمیں بتائیں کہ اس مہینے آپ کیسا محسوس کر رہے ہیں",
-    "Well-being survey questions": "خیریت کے سروے کے سوال",
+    "Well-being survey questions": "خیریت کے سروے کے سوال", "Supervision": "نگرانی", "Supervision checklist": "نگرانی کی چیک لسٹ",
     "Vaccinators answer these questions once a month. Changes apply from the next time someone opens the survey; answers already sent keep the questions as they were.": "ویکسینیٹرز مہینے میں ایک بار یہ سوال بھرتے ہیں۔ تبدیلیاں اگلی بار سروے کھولنے پر لاگو ہوں گی؛ پہلے بھیجے گئے جواب پرانے سوالوں کے ساتھ محفوظ رہتے ہیں۔"
   };
   const SUGGESTIONS = {
@@ -1197,7 +1213,7 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
   };
 
   /* ---------- views ---------- */
-  const VIEWS = ["library", "performance", "training", "ask", "wellbeing", "manage"];
+  const VIEWS = ["library", "performance", "training", "ask", "wellbeing", "supervision", "manage"];
   // Vaccinators get a simple home screen with picture cards instead of the tab bar ("simple" mode).
   function show(view, push) {
     $("view-auth").hidden = true;
@@ -1245,7 +1261,7 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
   function rerender() {
     applyStatic();
     if (!S.started) { if (!$("view-auth").hidden) showAuth(authMode); return; }
-    renderWho(); renderHome(); renderPerf(); renderPerfManage(); renderWb(); renderWbManage(); renderLibrary(); renderScope(); renderManage(); renderPlaces(); renderPeople(); renderChat();
+    renderWho(); renderHome(); renderPerf(); renderPerfManage(); renderWb(); renderWbManage(); renderSv(); renderSvManage(); renderLibrary(); renderScope(); renderManage(); renderPlaces(); renderPeople(); renderChat();
     if (T.editing) renderEditor(); else renderTraining();
   }
 
@@ -1355,13 +1371,15 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
     $("perf-panel").hidden = !S.isStaff;
     $("tab-wellbeing").hidden = false;  // vaccinators fill in the survey; supervisors see everyone's answers
     $("wbq-panel").hidden = !S.isStaff;
+    $("tab-supervision").hidden = !S.isStaff;  // supervision visits: supervisors and admins only
+    $("svq-panel").hidden = !S.isStaff;
     $("people-panel").hidden = !S.isStaff;  // supervisors correct phone and location; admins also change roles
     $("places-panel").hidden = !S.isAdmin;
     S.turns = (store.get("vh-chat") || []).filter((x) => x && x.content);
     show(S.simple ? "home" : ((location.hash || "").slice(1) || "library"));
     renderChat();
     renderPerf(); renderWb();
-    loadPerf(); loadWb();
+    loadPerf(); loadWb(); loadSv();
     await Promise.all([loadResources(), loadModules(), loadProgress(), loadScores(), loadPlaces().then(renderPlaces)]);
     renderPerf(); renderWb();  // quiz scores and places are needed by both
     if (S.isStaff) loadTeam();
@@ -1426,7 +1444,7 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
     ]);
     T.all = prog || []; S.people = ppl || [];
     if (!T.editing) renderTraining();
-    renderPeople(); renderPlaces(); renderPerfManage(); renderPerf(); renderWb();
+    renderPeople(); renderPlaces(); renderPerfManage(); renderPerf(); renderWb(); renderSv();
   }
   async function loadPlaces() {
     const { data, error } = await sb.from("places").select("*");
@@ -3543,7 +3561,23 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
     "+ Add a question": "+ سوال ڈالیں", "Save changes": "تبدیلیاں محفوظ کریں", "Undo changes": "تبدیلیاں واپس لیں",
     "You have changes that aren't saved yet.": "آپ کی کچھ تبدیلیاں ابھی محفوظ نہیں ہوئیں۔",
     "Question {n} needs some text (and at least 2 options for multiple choice).": "سوال {n} میں عبارت لکھیں (اور کئی آپشنز والے سوال میں کم از کم 2 آپشن)۔",
-    "Couldn't save: ": "محفوظ نہیں ہو سکا: ", "Survey questions saved.": "سروے کے سوال محفوظ ہو گئے۔"
+    "Couldn't save: ": "محفوظ نہیں ہو سکا: ", "Survey questions saved.": "سروے کے سوال محفوظ ہو گئے۔",
+    // supervision visits
+    "Supervision visits": "نگرانی کے دورے", "Choose a vaccinator, fill in the checklist during your visit and submit it.": "ویکسینیٹر چنیں، دورے کے دوران چیک لسٹ بھریں اور جمع کریں۔",
+    "Supervision visits aren't available": "نگرانی کے دورے دستیاب نہیں", "The supervision tables haven't been set up in the database yet: ": "نگرانی کے ٹیبل ابھی ڈیٹا بیس میں نہیں بنے: ",
+    "Not visited this month": "اس مہینے دورہ نہیں ہوا", "Visited this month": "اس مہینے دورہ ہوا", "Visited": "دورہ ہوا",
+    "Vaccinators visited in {m}": "{m} میں جن ویکسینیٹرز کا دورہ ہوا", "Visits": "دورے", "Checklists submitted in {m}": "{m} میں جمع کی گئی چیک لسٹیں",
+    "Average checklist score": "چیک لسٹ کا اوسط اسکور", "Share of checklist items done correctly": "چیک لسٹ کے کتنے نکات صحیح تھے",
+    "Visits with problems": "مسائل والے دورے", "At least one item needing action": "کم از کم ایک نکتہ جس پر کام کی ضرورت ہے",
+    "People not visited this month are listed first. Tap “Start visit” to fill in the checklist, or a name to see past visits.": "جن کا اس مہینے دورہ نہیں ہوا وہ پہلے دکھائے گئے ہیں۔ چیک لسٹ بھرنے کے لیے «دورہ شروع کریں» دبائیں، یا پچھلے دورے دیکھنے کے لیے نام پر دبائیں۔",
+    "Visits this month": "اس مہینے کے دورے", "Last visit": "آخری دورہ", "Not visited": "دورہ نہیں ہوا", "{n} problems": "{n} مسائل",
+    "Start visit": "دورہ شروع کریں", "The checklist has no items yet": "چیک لسٹ میں ابھی کوئی نکتہ نہیں",
+    "Add checklist items in Manage → Supervision checklist.": "انتظام ← نگرانی کی چیک لسٹ میں نکات ڈالیں۔",
+    "Date of visit": "دورے کی تاریخ", "Submit visit": "دورہ جمع کریں", "The visit couldn't be saved: ": "دورہ محفوظ نہیں ہو سکا: ",
+    "Visit saved for {n}.": "{n} کا دورہ محفوظ ہو گیا۔", "Start a new visit": "نیا دورہ شروع کریں", "Past visits": "پچھلے دورے",
+    "No problems": "کوئی مسئلہ نہیں", "Delete this visit": "یہ دورہ حذف کریں", "Click again to delete": "حذف کرنے کے لیے دوبارہ دبائیں",
+    "Couldn't delete: ": "حذف نہیں ہو سکا: ", "No visits yet.": "ابھی کوئی دورہ نہیں۔", "Checklist saved.": "چیک لسٹ محفوظ ہو گئی۔",
+    "Item {n}": "نکتہ {n}", "Counts as a problem": "مسئلہ کب سمجھا جائے"
   });
 
   /* ---------- shared: filters by the district, UC and center on each account ---------- */
@@ -3680,8 +3714,14 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
   const wbAnswers = (r) => `<dl class="wbans">${wbQsOf(r).map((q) => `<div${S.isStaff && wbHit(q, r.answers?.[q.id]) ? ' class="flag"' : ""}><dt>${esc(L(q, "text"))}</dt><dd dir="auto">${esc(wbAns(q, r.answers?.[q.id]))}</dd></div>`).join("")}</dl>`;
 
   function wbForm(prev, preview) {
-    const a = prev?.answers || {};
-    return `<form id="wb-form" class="wbform" novalidate>${WB.qs.map((q, i) => {
+    return `<form id="wb-form" class="wbform" novalidate>${qFields(WB.qs, prev?.answers)}
+      <div class="actions">${preview ? `<span class="hint" style="margin:0">${t("Answers can't be sent from the preview.")}</span>`
+        : `<button class="btn primary" type="submit" id="wb-send" style="font-size:16px;padding:11px 22px">${t(prev ? "Save my changes" : "Send my answers")}</button>${prev ? `<button class="btn" type="button" data-wbcancel>${t("Cancel")}</button>` : ""}`}</div></form>`;
+  }
+  // One fieldset per question (shared by the well-being survey and the supervision checklist).
+  function qFields(qs, answers) {
+    const a = answers || {};
+    return qs.map((q, i) => {
       const n = "wbq-" + q.id, v = a[q.id];
       let input = "";
       if (q.kind === "scale") {
@@ -3696,13 +3736,11 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
         input = `<textarea name="${n}" rows="3" dir="auto" aria-label="${esc(L(q, "text"))}">${esc(v || "")}</textarea>`;
       }
       return `<fieldset class="wbq" data-q="${esc(q.id)}"><legend><span class="wbn">${i + 1}</span><span>${esc(L(q, "text"))}${q.required ? "" : ` <small>(${t("optional")})</small>`}</span></legend>${input}<p class="err" hidden></p></fieldset>`;
-    }).join("")}
-      <div class="actions">${preview ? `<span class="hint" style="margin:0">${t("Answers can't be sent from the preview.")}</span>`
-        : `<button class="btn primary" type="submit" id="wb-send" style="font-size:16px;padding:11px 22px">${t(prev ? "Save my changes" : "Send my answers")}</button>${prev ? `<button class="btn" type="button" data-wbcancel>${t("Cancel")}</button>` : ""}`}</div></form>`;
+    }).join("");
   }
-  function wbCollect(form) {
+  function wbCollect(form, qs) {
     const ans = {}, missing = [];
-    for (const q of WB.qs) {
+    for (const q of qs || WB.qs) {
       const sel = `[name="wbq-${q.id}"]`;
       let v = q.kind === "text" ? (form.querySelector(sel)?.value || "").trim() : (form.querySelector(sel + ":checked")?.value || "");
       if (q.kind === "scale" && v) v = Number(v);
@@ -3829,13 +3867,14 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
   /* Manage → Well-being survey questions. Edits stay in WB.draft until "Save changes". */
   const wbDefaults = (kind) => kind === "scale" ? { low: "Not at all", high: "Very much", low_ur: "بالکل نہیں", high_ur: "بہت زیادہ" }
     : kind === "choice" ? [{ en: "Option 1", ur: "" }, { en: "Option 2", ur: "" }] : [];
-  function renderWbManage() {
-    const root = $("wbq-root");
+  // Shared question editor (well-being survey and supervision checklist). Q holds qs, draft, dirty, loaded, err.
+  function qEditor(Q, root, table, reload, savedMsg, errMsg, itemLabel, alertLabel) {
     if (!root || !S.isStaff) return;
-    if (!WB.loaded) { root.innerHTML = `<p class="hint">${t("Loading…")}</p>`; return; }
-    if (WB.err) { root.innerHTML = `<p class="err">${t("The survey tables haven't been set up in the database yet: ")}${esc(WB.err)}</p>`; return; }
-    if (!WB.draft) WB.draft = WB.qs.map((q) => ({ ...q, options: JSON.parse(JSON.stringify(q.options ?? [])) }));
-    const D = WB.draft;
+    const redraw = () => qEditor(Q, root, table, reload, savedMsg, errMsg, itemLabel, alertLabel);
+    if (!Q.loaded) { root.innerHTML = `<p class="hint">${t("Loading…")}</p>`; return; }
+    if (Q.err) { root.innerHTML = `<p class="err">${t(errMsg)}${esc(Q.err)}</p>`; return; }
+    if (!Q.draft) Q.draft = Q.qs.map((q) => ({ ...q, options: JSON.parse(JSON.stringify(q.options ?? [])) }));
+    const D = Q.draft;
     const alertOpts = (q) => q.kind === "yesno" ? [["", "No"], ["yes", "When the answer is Yes"], ["no", "When the answer is No"]]
       : q.kind === "scale" ? [["", "No"], ["low", "When the answer is 1 or 2"], ["high", "When the answer is 4 or 5"]] : [["", "Not available for this type"]];
     root.innerHTML = (D.length ? "" : `<p class="hint">${t("No questions yet. Add the first one below.")}</p>`) + D.map((q, i) => {
@@ -3848,7 +3887,7 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
         : q.kind === "choice" ? `<label class="field wide"><span>${t("Options, one per line. Add the Urdu after a | sign, for example: Workload | کام کا بوجھ")}</span>
           <textarea data-k="opts" rows="${Math.max(3, wbChoices(q).length + 1)}" dir="auto">${esc(wbChoices(q).map((o) => o.ur ? `${o.en} | ${o.ur}` : o.en).join("\n"))}</textarea></label>` : "";
       return `<div class="wbqe" data-i="${i}">
-        <div class="shd"><strong>${t("Question {n}", { n: i + 1 })}</strong><span class="actions">
+        <div class="shd"><strong>${t(itemLabel || "Question {n}", { n: i + 1 })}</strong><span class="actions">
           <button class="btn" type="button" data-mv="-1" ${i === 0 ? "disabled" : ""} aria-label="${esc(t("Move up"))}">↑</button>
           <button class="btn" type="button" data-mv="1" ${i === D.length - 1 ? "disabled" : ""} aria-label="${esc(t("Move down"))}">↓</button>
           <button class="btn danger" type="button" data-del>${t("Remove")}</button></span></div>
@@ -3856,15 +3895,15 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
           <label class="field"><span>${t("Question")}</span><input data-k="text" value="${esc(q.text || "")}"></label>
           <label class="field"><span>${t("Question in Urdu (optional)")}</span><input data-k="text_ur" lang="ur" dir="rtl" value="${esc(q.text_ur || "")}"></label>
           <label class="field"><span>${t("Answer type")}</span><select data-k="kind">${Object.entries(WBKINDS).map(([k, l]) => `<option value="${k}" ${q.kind === k ? "selected" : ""}>${t(l)}</option>`).join("")}</select></label>
-          <label class="field"><span>${t("Mark for follow-up")}</span><select data-k="alert" ${q.kind === "yesno" || q.kind === "scale" ? "" : "disabled"}>${alertOpts(q).map(([v, l]) => `<option value="${v}" ${(q.alert || "") === v ? "selected" : ""}>${t(l)}</option>`).join("")}</select></label>
+          <label class="field"><span>${t(alertLabel || "Mark for follow-up")}</span><select data-k="alert" ${q.kind === "yesno" || q.kind === "scale" ? "" : "disabled"}>${alertOpts(q).map(([v, l]) => `<option value="${v}" ${(q.alert || "") === v ? "selected" : ""}>${t(l)}</option>`).join("")}</select></label>
           ${extra}
           <label class="check wide"><input type="checkbox" data-k="required" ${q.required ? "checked" : ""}> ${t("Must be answered")}</label>
         </div></div>`;
     }).join("") + `<div class="actions" style="margin-top:6px"><button class="btn" type="button" data-wbadd>${t("+ Add a question")}</button>
-      <button class="btn primary" type="button" data-wbsave ${WB.dirty ? "" : "disabled"}>${t("Save changes")}</button>
-      <button class="btn" type="button" data-wbundo ${WB.dirty ? "" : "disabled"}>${t("Undo changes")}</button>
-      <span class="small" id="wbq-msg" aria-live="polite">${WB.dirty ? t("You have changes that aren't saved yet.") : ""}</span></div>`;
-    const touched = () => { if (!WB.dirty) { WB.dirty = true; root.querySelector("[data-wbsave]").disabled = false; root.querySelector("[data-wbundo]").disabled = false; $("wbq-msg").textContent = t("You have changes that aren't saved yet."); } };
+      <button class="btn primary" type="button" data-wbsave ${Q.dirty ? "" : "disabled"}>${t("Save changes")}</button>
+      <button class="btn" type="button" data-wbundo ${Q.dirty ? "" : "disabled"}>${t("Undo changes")}</button>
+      <span class="small" data-qmsg aria-live="polite">${Q.dirty ? t("You have changes that aren't saved yet.") : ""}</span></div>`;
+    const touched = () => { if (!Q.dirty) { Q.dirty = true; root.querySelector("[data-wbsave]").disabled = false; root.querySelector("[data-wbundo]").disabled = false; root.querySelector("[data-qmsg]").textContent = t("You have changes that aren't saved yet."); } };
     root.querySelectorAll(".wbqe").forEach((card) => {
       const q = D[+card.dataset.i];
       card.querySelectorAll("[data-k]").forEach((el) => {
@@ -3873,40 +3912,173 @@ label.field input, label.field select, label.field textarea { font-weight: 400; 
         el[ev] = () => {
           if (k === "required") q.required = el.checked;
           else if (k === "opts") q.options = el.value.split("\n").map((l) => l.trim()).filter(Boolean).map((l) => { const [en, ur] = l.split("|").map((x) => x.trim()); return { en, ur: ur || "" }; });
-          else if (k === "kind") { q.kind = el.value; q.options = wbDefaults(q.kind); q.alert = null; WB.dirty = true; return renderWbManage(); }
+          else if (k === "kind") { q.kind = el.value; q.options = wbDefaults(q.kind); q.alert = null; Q.dirty = true; return redraw(); }
           else q[k] = el.value || (k === "alert" ? null : "");
           touched();
         };
       });
       card.querySelectorAll("[data-s]").forEach((el) => el.oninput = () => { q.options = { ...wbScale(q), [el.dataset.s]: el.value }; touched(); });
-      card.querySelectorAll("[data-mv]").forEach((b) => b.onclick = () => { const i = +card.dataset.i, j = i + +b.dataset.mv; [D[i], D[j]] = [D[j], D[i]]; WB.dirty = true; renderWbManage(); });
-      card.querySelector("[data-del]").onclick = () => { D.splice(+card.dataset.i, 1); WB.dirty = true; renderWbManage(); };
+      card.querySelectorAll("[data-mv]").forEach((b) => b.onclick = () => { const i = +card.dataset.i, j = i + +b.dataset.mv; [D[i], D[j]] = [D[j], D[i]]; Q.dirty = true; redraw(); });
+      card.querySelector("[data-del]").onclick = () => { D.splice(+card.dataset.i, 1); Q.dirty = true; redraw(); };
     });
     root.querySelector("[data-wbadd]").onclick = () => {
       D.push({ id: crypto.randomUUID(), kind: "scale", text: "", text_ur: "", options: wbDefaults("scale"), required: true, alert: null, isNew: true });
-      WB.dirty = true; renderWbManage();
+      Q.dirty = true; redraw();
       const all = root.querySelectorAll(".wbqe"); all[all.length - 1]?.querySelector("[data-k=text]")?.focus();
     };
-    root.querySelector("[data-wbundo]").onclick = () => { WB.draft = null; WB.dirty = false; renderWbManage(); };
+    root.querySelector("[data-wbundo]").onclick = () => { Q.draft = null; Q.dirty = false; redraw(); };
     root.querySelector("[data-wbsave]").onclick = async (e) => {
-      const btn = e.currentTarget, msg = $("wbq-msg");
+      const btn = e.currentTarget, msg = root.querySelector("[data-qmsg]");
       const bad = D.findIndex((q) => !String(q.text || "").trim() || (q.kind === "choice" && wbChoices(q).length < 2));
       if (bad >= 0) { msg.textContent = t("Question {n} needs some text (and at least 2 options for multiple choice).", { n: bad + 1 }); msg.className = "err"; return; }
       btn.disabled = true; msg.className = "small"; msg.textContent = t("Saving…");
       const now = new Date().toISOString();
       const rows = D.map((q, i) => ({ id: q.id || crypto.randomUUID(), position: i + 1, kind: q.kind, text: q.text.trim(), text_ur: (q.text_ur || "").trim() || null,
         options: q.options ?? [], required: !!q.required, alert: q.kind === "yesno" || q.kind === "scale" ? q.alert || null : null, active: true, updated_at: now }));
-      let { error } = rows.length ? await sb.from("wb_questions").upsert(rows, { onConflict: "id" }) : { error: null };
-      if (!error) for (const old of WB.qs.filter((q) => !rows.some((r) => r.id === q.id))) {
-        ({ error } = await sb.from("wb_questions").delete().eq("id", old.id));
+      let { error } = rows.length ? await sb.from(table).upsert(rows, { onConflict: "id" }) : { error: null };
+      if (!error) for (const old of Q.qs.filter((q) => !rows.some((r) => r.id === q.id))) {
+        ({ error } = await sb.from(table).delete().eq("id", old.id));
         if (error) break;
       }
       if (error) { btn.disabled = false; msg.className = "err"; msg.textContent = t("Couldn't save: ") + error.message; return; }
-      WB.dirty = false; WB.draft = null;
-      await loadWb();
-      flash(t("Survey questions saved."));
+      Q.dirty = false; Q.draft = null;
+      await reload();
+      flash(t(savedMsg));
     };
   }
+  const renderWbManage = () => qEditor(WB, $("wbq-root"), "wb_questions", loadWb, "Survey questions saved.", "The survey tables haven't been set up in the database yet: ", "Question {n}");
+
+  /* ---------- Supervision visits (supervisors and admins only) ----------
+     A supervisor picks a vaccinator from the list, fills in the checklist during the visit and submits it.
+     Checklist items live in sv_questions (Manage → Supervision checklist); visits in sv_visits (see supabase/supervision.sql). */
+  const SV = { qs: [], visits: [], loaded: false, err: "", draft: null, dirty: false, f: { d: "", u: "", c: "", q: "" }, month: "", show: "", mode: "list", person: null, saving: false };
+  async function loadSv() {
+    if (!S.isStaff) return;
+    try {
+      const [q, v] = await Promise.all([sb.from("sv_questions").select("*").order("position"), fetchAll("sv_visits", "*", ["visit_date", "id"])]);
+      if (q.error) throw q.error;
+      SV.qs = (q.data || []).filter((x) => x.active !== false).sort((a, b) => (a.position || 0) - (b.position || 0));
+      SV.visits = v; SV.err = "";
+    } catch (e) { SV.err = e.message || String(e); }
+    SV.loaded = true;
+    if (!SV.month) SV.month = ymNow();
+    if (!SV.dirty) SV.draft = null;
+    renderSv(); renderSvManage();
+  }
+  const svQs = (r) => (Array.isArray(r.questions) && r.questions.length ? r.questions : SV.qs);
+  // Score: share of yes/no items answered the good way (the opposite of the answer marked as a problem).
+  const svScore = (qs, ans) => { const yn = qs.filter((q) => q.kind === "yesno" && q.alert && ans[q.id]); return yn.length ? Math.round(100 * yn.filter((q) => ans[q.id] !== q.alert).length / yn.length) : null; };
+  const svIssues = (r) => svQs(r).filter((q) => wbHit(q, r.answers?.[q.id])).map((q) => ({ q, v: r.answers[q.id] }));
+  const svAnswers = (r) => `<dl class="wbans">${svQs(r).map((q) => `<div${wbHit(q, r.answers?.[q.id]) ? ' class="flag"' : ""}><dt>${esc(L(q, "text"))}</dt><dd dir="auto">${esc(wbAns(q, r.answers?.[q.id]))}</dd></div>`).join("")}</dl>`;
+  const scoreChip = (s) => `<span class="chip ${qBand(s)}">${s == null ? "—" : s + "%"}</span>`;
+  const backBtn = (attr, label) => `<div class="backbar"><button type="button" class="btn back" ${attr}><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>${t(label)}</button></div>`;
+
+  function renderSv() {
+    const root = $("sv-root");
+    if (!root || !S.started || !S.isStaff) return;
+    const head = (sub, extra) => `<div class="tr-head"><div><h2>${t("Supervision visits")}</h2><p>${t(sub)}</p></div>${extra || ""}</div>`;
+    const intro = "Choose a vaccinator, fill in the checklist during your visit and submit it.";
+    if (!SV.loaded) { root.innerHTML = head(intro) + `<p class="hint">${t("Loading…")}</p>`; return; }
+    if (SV.err) { root.innerHTML = head(intro) + `<div class="empty"><h3>${t("Supervision visits aren't available")}</h3><p>${t("The supervision tables haven't been set up in the database yet: ") + esc(SV.err)}</p></div>`; return; }
+    const p = SV.person && S.people.find((x) => x.id === SV.person);
+    if (SV.mode !== "list" && !p) SV.mode = "list";
+    if (SV.mode === "visit") return renderSvVisit(root, p);
+    if (SV.mode === "person") return renderSvPerson(root, p);
+    // List of vaccinators, with filters.
+    const now = ymNow();
+    const months = [...new Set([now, ...SV.visits.map((v) => mkey(v.visit_date).slice(0, 7) + "-01")])].sort().reverse();
+    if (!months.includes(SV.month)) SV.month = now;
+    const inMonth = (v) => mkey(v.visit_date).slice(0, 7) === SV.month.slice(0, 7);
+    const f = SV.f, { bar, list, pl } = placeFilter(teamOf((id) => SV.visits.some((v) => v.vaccinator_id === id)), f, "sv");
+    const rows = list.map((x) => {
+      const vs = SV.visits.filter((v) => v.vaccinator_id === x.id).sort((a, b) => mkey(b.visit_date).localeCompare(mkey(a.visit_date)) || String(b.created_at).localeCompare(String(a.created_at)));
+      return { p: x, pl: pl(x), all: vs, month: vs.filter(inMonth), last: vs[0] };
+    }).filter((r) => SV.show === "not" ? !r.month.length : SV.show === "yes" ? r.month.length : true)
+      .sort((a, b) => (!!a.month.length - !!b.month.length) || (a.p.full_name || "").localeCompare(b.p.full_name || ""));
+    const mv = rows.flatMap((r) => r.month), scores = mv.map((v) => v.score).filter((s) => s != null);
+    const avg = scores.length ? Math.round(scores.reduce((a, b) => a + b, 0) / scores.length) : null;
+    const withIssues = mv.filter((v) => svIssues(v).length).length;
+    const visited = rows.filter((r) => r.month.length).length;
+    root.innerHTML = head(intro, `<span class="actions"><button class="btn" type="button" data-svxls>${t("Download (Excel)")}</button></span>`)
+      + `<div class="pfbar"><label class="field" for="sv-m"><span>${t("Month")}</span><select id="sv-m">${months.map((m) => `<option value="${m}" ${m === SV.month ? "selected" : ""}>${esc(monthLabel(m))}</option>`).join("")}</select></label>${bar}
+        <label class="field" for="sv-s"><span>${t("Show")}</span><select id="sv-s"><option value="">${t("Everyone")}</option><option value="not" ${SV.show === "not" ? "selected" : ""}>${t("Not visited this month")}</option><option value="yes" ${SV.show === "yes" ? "selected" : ""}>${t("Visited this month")}</option></select></label></div>
+      <div class="ptiles three">
+        <div class="ptile static ${rows.length && visited === rows.length ? "good" : visited ? "watch" : ""}"><span class="pt-l">${t("Visited")}</span><b>${visited} / ${rows.length}</b><span class="pt-s">${t("Vaccinators visited in {m}", { m: esc(monthLabel(SV.month)) })}</span></div>
+        <div class="ptile static"><span class="pt-l">${t("Visits")}</span><b>${mv.length}</b><span class="pt-s">${t("Checklists submitted in {m}", { m: esc(monthLabel(SV.month)) })}</span></div>
+        <div class="ptile static ${qBand(avg)}"><span class="pt-l">${t("Average checklist score")}</span><b>${avg == null ? "—" : avg + "%"}</b><span class="pt-s">${t("Share of checklist items done correctly")}</span></div>
+        <div class="ptile static ${withIssues ? "low" : mv.length ? "good" : ""}"><span class="pt-l">${t("Visits with problems")}</span><b>${withIssues}</b><span class="pt-s">${t("At least one item needing action")}</span></div>
+      </div>
+      <div class="panel"><h2>${t("Vaccinators")}</h2><p class="hint">${t("People not visited this month are listed first. Tap “Start visit” to fill in the checklist, or a name to see past visits.")}</p>
+      ${rows.length ? `<div class="tablewrap"><table class="team"><thead><tr><th>${t("Vaccinator")}</th><th>${t("Center")}</th><th>${t("UC")}</th><th>${t("District")}</th><th>${t("Visits this month")}</th><th>${t("Last visit")}</th><th></th></tr></thead><tbody>${rows.map((r) => `
+        <tr><td><button type="button" class="linkbtn" data-svp="${esc(r.p.id)}">${esc(r.p.full_name || r.p.phone || "—")}</button>${r.p.phone ? `<div class="small">${esc(r.p.phone)}</div>` : ""}</td>
+        <td>${esc(plName(r.pl, "center")) || "—"}</td><td>${esc(plName(r.pl, "uc")) || "—"}</td><td>${esc(plName(r.pl, "district")) || "—"}</td>
+        <td>${r.month.length ? `<span class="pill done">${r.month.length}</span>` : `<span class="pill wait">${t("Not visited")}</span>`}</td>
+        <td>${r.last ? `${fmtDate(r.last.visit_date)} ${scoreChip(r.last.score)}${svIssues(r.last).length ? ` <span class="pill low">${t("{n} problems", { n: svIssues(r.last).length })}</span>` : ""}` : "—"}</td>
+        <td><button class="btn primary" type="button" data-svv="${esc(r.p.id)}">${t("Start visit")}</button></td></tr>`).join("")}</tbody></table></div>`
+        : `<p class="hint" style="margin:0">${t("No one matches these filters.")}</p>`}</div>`;
+    $("sv-m").onchange = (e) => { SV.month = e.target.value; renderSv(); };
+    $("sv-s").onchange = (e) => { SV.show = e.target.value; renderSv(); };
+    wirePlaceFilter("sv", f, renderSv);
+    root.querySelectorAll("[data-svv]").forEach((b) => b.onclick = () => { SV.person = b.dataset.svv; SV.mode = "visit"; renderSv(); window.scrollTo(0, 0); });
+    root.querySelectorAll("[data-svp]").forEach((b) => b.onclick = () => { SV.person = b.dataset.svp; SV.mode = "person"; renderSv(); window.scrollTo(0, 0); });
+    root.querySelector("[data-svxls]").onclick = async () => {
+      const X = await loadXlsx();
+      const headRow = ["Vaccinator", "Phone", "District", "UC", "Center", "Visit date", "Supervisor", "Score (%)", "Problems", ...SV.qs.map((q) => q.text)];
+      const data = rows.flatMap((r) => r.month.map((v) => [r.p.full_name || "", r.p.phone || "", r.pl.district || "", r.pl.uc || "", r.pl.center || "", mkey(v.visit_date), v.supervisor_name || "", v.score ?? "",
+        svIssues(v).map(({ q, v: a }) => `${q.text}: ${wbAns(q, a)}`).join("; "), ...SV.qs.map((q) => { const a = v.answers?.[q.id]; return a == null ? "" : q.kind === "scale" ? +a : wbAns(q, a); })]));
+      const wb = X.utils.book_new();
+      X.utils.book_append_sheet(wb, X.utils.aoa_to_sheet([headRow, ...data]), "Supervision visits");
+      X.writeFile(wb, `supervision-${SV.month.slice(0, 7)}.xlsx`);
+    };
+  }
+  const svWho = (p) => { const x = placeOf(p.place_id) || {}; return `<div class="tr-head"><div><span class="eyebrow">${t("Vaccinator")}</span><h2>${esc(p.full_name || p.phone || "—")}</h2><p>${esc([placeLine(x), p.phone, wtype(p)].filter(Boolean).join(" · ")) || "—"}</p></div></div>`; };
+
+  function renderSvVisit(root, p) {
+    if (!SV.qs.length) { root.innerHTML = backBtn("data-svback", "All vaccinators") + svWho(p) + `<div class="empty"><h3>${t("The checklist has no items yet")}</h3><p>${t("Add checklist items in Manage → Supervision checklist.")}</p></div>`; root.querySelector("[data-svback]").onclick = () => { SV.mode = "list"; renderSv(); }; return; }
+    root.innerHTML = backBtn("data-svback", "All vaccinators") + svWho(p) + `<div class="panel wbpanel"><h2>${t("Supervision checklist")}</h2>
+      <form id="sv-form" class="wbform" novalidate>
+        <label class="field" for="sv-date" style="max-width:220px"><span>${t("Date of visit")}</span><input type="date" id="sv-date" value="${today()}" max="${today()}" required></label>
+        ${qFields(SV.qs, {})}
+        <div class="actions"><button class="btn primary" type="submit" id="sv-send" style="font-size:16px;padding:11px 22px">${t("Submit visit")}</button><button class="btn" type="button" data-svback>${t("Cancel")}</button></div>
+      </form></div>`;
+    root.querySelectorAll("[data-svback]").forEach((b) => b.onclick = () => { SV.mode = "list"; renderSv(); window.scrollTo(0, 0); });
+    const form = $("sv-form");
+    form.onchange = (e) => { const fs = e.target.closest(".wbq"); if (fs) { fs.classList.remove("bad"); fs.querySelector(".err").hidden = true; } };
+    form.onsubmit = async (e) => {
+      e.preventDefault();
+      if (SV.saving) return;
+      const { ans, missing } = wbCollect(form, SV.qs);
+      form.querySelectorAll(".wbq").forEach((fs) => { const m = missing.includes(fs.dataset.q); fs.classList.toggle("bad", m); const er = fs.querySelector(".err"); er.hidden = !m; er.textContent = m ? t("Please answer this question.") : ""; });
+      const date = $("sv-date").value;
+      if (missing.length) { form.querySelector(".wbq.bad")?.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+      if (!date) { $("sv-date").focus(); return; }
+      const btn = $("sv-send"); SV.saving = true; btn.disabled = true; btn.textContent = t("Sending…");
+      const qs = SV.qs.map(({ id, kind, text, text_ur, options, alert }) => ({ id, kind, text, text_ur, options, alert }));
+      const { error } = await sb.from("sv_visits").insert({ vaccinator_id: p.id, supervisor_id: S.user.id, supervisor_name: S.me.full_name || S.me.phone || "", visit_date: date, answers: ans, questions: qs, score: svScore(qs, ans) });
+      SV.saving = false;
+      if (error) { btn.disabled = false; btn.textContent = t("Submit visit"); flash(t("The visit couldn't be saved: ") + error.message); return; }
+      flash(t("Visit saved for {n}.", { n: p.full_name || p.phone || "" }));
+      SV.mode = "person";
+      await loadSv(); window.scrollTo(0, 0);
+    };
+  }
+
+  function renderSvPerson(root, p) {
+    const vs = SV.visits.filter((v) => v.vaccinator_id === p.id).sort((a, b) => mkey(b.visit_date).localeCompare(mkey(a.visit_date)) || String(b.created_at).localeCompare(String(a.created_at)));
+    root.innerHTML = backBtn("data-svback", "All vaccinators") + svWho(p)
+      + `<div class="actions" style="margin-bottom:18px"><button class="btn primary" type="button" data-svnew>${t("Start a new visit")}</button></div>
+      <div class="panel wbpanel"><h2>${t("Past visits")}</h2>${vs.length ? vs.map((v, i) => { const is = svIssues(v); return `<details class="wbpast" ${i === 0 ? "open" : ""}><summary>${fmtDate(v.visit_date)} · ${esc(v.supervisor_name || "")} ${scoreChip(v.score)}${is.length ? ` <span class="pill low">${t("{n} problems", { n: is.length })}</span>` : ` <span class="pill done">${t("No problems")}</span>`}</summary>
+          ${svAnswers(v)}<div class="actions" style="margin-top:10px"><button class="btn danger" type="button" data-svdel="${esc(v.id)}">${t("Delete this visit")}</button></div></details>`; }).join("")
+        : `<p class="hint" style="margin:0">${t("No visits yet.")}</p>`}</div>`;
+    root.querySelector("[data-svback]").onclick = () => { SV.mode = "list"; renderSv(); window.scrollTo(0, 0); };
+    root.querySelector("[data-svnew]").onclick = () => { SV.mode = "visit"; renderSv(); window.scrollTo(0, 0); };
+    root.querySelectorAll("[data-svdel]").forEach((b) => armDelete(b, t("Delete this visit"), t("Click again to delete"), async () => {
+      const { error } = await sb.from("sv_visits").delete().eq("id", b.dataset.svdel);
+      if (error) { flash(t("Couldn't delete: ") + error.message); b.disabled = false; return; }
+      await loadSv();
+    }));
+  }
+  const renderSvManage = () => qEditor(SV, $("svq-root"), "sv_questions", loadSv, "Checklist saved.", "The supervision tables haven't been set up in the database yet: ", "Item {n}", "Counts as a problem");
 
   let xlsxReady = null;
   const loadXlsx = () => (xlsxReady ||= loadScript("https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js").then(() => window.XLSX));
